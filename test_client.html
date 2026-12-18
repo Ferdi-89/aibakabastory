@@ -25,7 +25,7 @@
   <fieldset>
     <legend>1. URL Backend Colab (Cloudflare Tunnel)</legend>
     <label>API Base URL:
-      <input id="apiUrl" type="text" size="55" placeholder="https://xxxx-xxxx.trycloudflare.com" />
+      <input id="apiUrl" type="text" size="55" value="https://blrag-34-125-91-195.run.pinggy-free.link" placeholder="https://xxxx.run.pinggy-free.link" />
     </label>
     <button onclick="checkHealth()">Cek /api/health</button>
     <button onclick="loadPresets()">Ambil /api/presets</button>
@@ -142,20 +142,35 @@
     let autoPlay = false;
 
     function baseUrl() {
-      return document.getElementById("apiUrl").value.trim().replace(/\/+$/, "");
+      const el = document.getElementById("apiUrl");
+      const raw = el.value.trim() || (el.placeholder.startsWith("https://") && !el.placeholder.includes("xxxx") ? el.placeholder.trim() : "");
+      return raw.replace(/\/+$/, "");
+    }
+
+    const API_HEADERS = {};
+
+    function apiEndpoint(path) {
+      const target = baseUrl() + path;
+      if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
+        return "/proxy?url=" + encodeURIComponent(target);
+      }
+      return target;
     }
 
     function fullAssetUrl(path) {
       if (!path) return "";
-      if (path.startsWith("http")) return path;
-      return baseUrl() + path;
+      const target = path.startsWith("http") ? path : baseUrl() + path;
+      if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
+        return "/proxy?url=" + encodeURIComponent(target);
+      }
+      return target;
     }
 
     async function checkHealth() {
       const out = document.getElementById("healthOut");
       out.textContent = "Mengecek...";
       try {
-        const res = await fetch(baseUrl() + "/api/health");
+        const res = await fetch(apiEndpoint("/api/health"));
         const data = await res.json();
         out.textContent = JSON.stringify(data, null, 2);
       } catch (err) {
@@ -167,7 +182,7 @@
       const box = document.getElementById("presetsList");
       box.innerHTML = "Memuat presets...";
       try {
-        const res = await fetch(baseUrl() + "/api/presets");
+        const res = await fetch(apiEndpoint("/api/presets"));
         const data = await res.json();
         const presets = data.presets || [];
         if (!presets.length) {
@@ -200,7 +215,7 @@
           voice_engine: document.getElementById("voiceEngine").value,
           enable_branching: document.getElementById("enableBranching").checked,
         };
-        const res = await fetch(baseUrl() + "/api/generate", {
+        const res = await fetch(apiEndpoint("/api/generate"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
@@ -340,7 +355,7 @@
       const st = document.getElementById("branchStatus");
       st.textContent = "Generating lanjutan Scene 3-4 di Colab (~15 detik)...";
       try {
-        const res = await fetch(baseUrl() + "/api/branch", {
+        const res = await fetch(apiEndpoint("/api/branch"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
