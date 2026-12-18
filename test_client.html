@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>KabaAI - Plain API Test Client (Testing Only)</title>
+  <style>
+    /* Minimal layout hanya untuk posisi hotspot di atas gambar (tanpa styling UI) */
+    .stage { position: relative; display: inline-block; max-width: 896px; width: 100%; }
+    .stage img { width: 100%; display: block; border: 1px solid #000; }
+    .pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      padding: 2px 6px;
+      background: yellow;
+      border: 1px solid red;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <h1>KabaAI - Plain API Test Client (Untuk Tes Output Colab)</h1>
+
+  <!-- 1. Koneksi Server -->
+  <fieldset>
+    <legend>1. URL Backend Colab (Cloudflare Tunnel)</legend>
+    <label>API Base URL:
+      <input id="apiUrl" type="text" size="55" placeholder="https://xxxx-xxxx.trycloudflare.com" />
+    </label>
+    <button onclick="checkHealth()">Cek /api/health</button>
+    <button onclick="loadPresets()">Ambil /api/presets</button>
+    <pre id="healthOut"></pre>
+    <div id="presetsList"></div>
+  </fieldset>
+
+  <br />
+
+  <!-- 2. Form Generate -->
+  <fieldset>
+    <legend>2. Tes Generate Cerita (POST /api/generate)</legend>
+    <div>
+      <label>Cerita Mentah:</label><br />
+      <textarea id="storyInput" rows="3" cols="75">Kisah seorang anak muda dari Agam yang hendak merantau meninggalkan ibunya di Rumah Gadang.</textarea>
+    </div>
+    <br />
+    <label>Dialek:
+      <select id="dialect">
+        <option value="agam">Agam (Bukittinggi)</option>
+        <option value="tanah_datar">Tanah Datar</option>
+        <option value="limapuluh_kota">Limapuluh Kota (Payakumbuh)</option>
+        <option value="pesisir">Pesisir (Padang)</option>
+      </select>
+    </label>
+    &nbsp;
+    <label>Suara TTS:
+      <select id="voiceEngine">
+        <option value="mms_min">mms_min (Meta Minang CPU)</option>
+        <option value="edge_warm">edge_warm (Edge Neural ID-Minang)</option>
+      </select>
+    </label>
+    &nbsp;
+    <label>
+      <input id="enableBranching" type="checkbox" checked /> Aktifkan Cabang Kato Nan Ampek
+    </label>
+    <br /><br />
+    <button id="btnGen" onclick="generateStory()">Generate Cerita</button>
+    <span id="statusText"></span>
+  </fieldset>
+
+  <br />
+
+  <!-- 3. Output Player Sederhana -->
+  <fieldset id="playerBox" style="display:none;">
+    <legend>3. Output Cerita & Tes Interaksi</legend>
+    <h2 id="storyTitle"></h2>
+    <p>
+      <b>Dialek:</b> <span id="storyDialect"></span> |
+      <b>Petatah-Petitih:</b> <span id="storyPP"></span>
+    </p>
+
+    <div>
+      <button onclick="prevScene()">&lt; Scene Sebelumnya</button>
+      <b>Scene <span id="sceneCounter">1/1</span></b>
+      <button onclick="nextScene()">Scene Berikutnya &gt;</button>
+      &nbsp;|&nbsp;
+      <button onclick="playAutoSequence()">Putar Berurutan (Auto)</button>
+      <span> | Mood: <b id="sceneMood"></b> | Kato: <b id="sceneKato"></b></span>
+    </div>
+
+    <br />
+
+    <!-- Gambar + Hotspot X-Ray -->
+    <div class="stage" id="stage">
+      <img id="sceneImg" alt="Scene Illustration" />
+      <div id="hotspotLayer"></div>
+    </div>
+
+    <!-- Info Hotspot / Idiom yang Diklik -->
+    <div id="inspectBox" style="border:1px dashed #333; padding:8px; margin-top:8px; display:none;">
+      <b id="inspectTitle"></b> (<span id="inspectCat"></span>)<br />
+      <span id="inspectDesc"></span><br />
+      <button onclick="closeInspect()">Tutup & Lanjut Audio</button>
+    </div>
+
+    <br />
+    <!-- Audio Voice-Over -->
+    <div>
+      <label><b>Audio Narasi Minang:</b></label><br />
+      <audio id="sceneAudio" controls></audio>
+    </div>
+
+    <!-- Subtitle & Idioms -->
+    <p><b>Minang:</b> <span id="subMinang"></span></p>
+    <p><b>Indonesia:</b> <span id="subIndo"></span></p>
+    <div id="idiomButtons"></div>
+
+    <!-- Branch Choice (Kato Nan Ampek) -->
+    <div id="branchBox" style="border:2px solid #000; padding:10px; margin-top:12px; display:none;">
+      <h3>Pilihan Cabang (Kato Nan Ampek)</h3>
+      <p><b>Minang:</b> <span id="branchPromptMin"></span></p>
+      <p><b>Indo:</b> <span id="branchPromptId"></span></p>
+      <div id="branchOptions"></div>
+      <div id="branchStatus"></div>
+    </div>
+
+    <!-- Moral Feedback (muncul setelah memilih cabang) -->
+    <div id="moralBox" style="border:2px solid green; padding:10px; margin-top:12px; display:none;">
+      <b id="moralBadge"></b><br />
+      <span id="moralText"></span>
+    </div>
+
+    <br />
+    <details>
+      <summary>Lihat Raw JSON Response (Debug)</summary>
+      <pre id="rawJson"></pre>
+    </details>
+  </fieldset>
+
+  <script>
+    let currentStory = null;
+    let currentIndex = 0;
+    let autoPlay = false;
+
+    function baseUrl() {
+      return document.getElementById("apiUrl").value.trim().replace(/\/+$/, "");
+    }
+
+    function fullAssetUrl(path) {
+      if (!path) return "";
+      if (path.startsWith("http")) return path;
+      return baseUrl() + path;
+    }
+
+    async function checkHealth() {
+      const out = document.getElementById("healthOut");
+      out.textContent = "Mengecek...";
+      try {
+        const res = await fetch(baseUrl() + "/api/health");
+        const data = await res.json();
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        out.textContent = "ERROR: " + err.message;
+      }
+    }
+
+    async function loadPresets() {
+      const box = document.getElementById("presetsList");
+      box.innerHTML = "Memuat presets...";
+      try {
+        const res = await fetch(baseUrl() + "/api/presets");
+        const data = await res.json();
+        const presets = data.presets || [];
+        if (!presets.length) {
+          box.innerHTML = "Belum ada preset di server.";
+          return;
+        }
+        box.innerHTML = "<b>Preset siap pakai:</b> ";
+        presets.forEach((p, i) => {
+          const btn = document.createElement("button");
+          btn.textContent = `[${i + 1}] ${p.title}`;
+          btn.onclick = () => loadStoryIntoPlayer(p);
+          box.appendChild(btn);
+          box.appendChild(document.createTextNode(" "));
+        });
+      } catch (err) {
+        box.innerHTML = "ERROR ambil presets: " + err.message;
+      }
+    }
+
+    async function generateStory() {
+      const status = document.getElementById("statusText");
+      const btn = document.getElementById("btnGen");
+      btn.disabled = true;
+      status.textContent = " Sedang generate di Colab T4 (~15-25 detik)...";
+      try {
+        const payload = {
+          story_input: document.getElementById("storyInput").value,
+          dialect: document.getElementById("dialect").value,
+          kato_mode: "auto",
+          voice_engine: document.getElementById("voiceEngine").value,
+          enable_branching: document.getElementById("enableBranching").checked,
+        };
+        const res = await fetch(baseUrl() + "/api/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status + " " + await res.text());
+        const data = await res.json();
+        status.textContent = ` Selesai dalam ${data.generation_time_sec || "?"} detik!`;
+        loadStoryIntoPlayer(data);
+      } catch (err) {
+        status.textContent = " ERROR: " + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function loadStoryIntoPlayer(story) {
+      currentStory = JSON.parse(JSON.stringify(story));
+      currentIndex = 0;
+      autoPlay = false;
+
+      document.getElementById("playerBox").style.display = "block";
+      document.getElementById("storyTitle").textContent = currentStory.title || "-";
+      document.getElementById("storyDialect").textContent = currentStory.dialect || "-";
+      const pp = currentStory.petatah_petitih_used || {};
+      document.getElementById("storyPP").textContent = pp.text ? `"${pp.text}" (${pp.meaning})` : "-";
+      document.getElementById("moralBox").style.display = "none";
+      document.getElementById("rawJson").textContent = JSON.stringify(currentStory, null, 2);
+
+      renderScene();
+    }
+
+    function renderScene() {
+      if (!currentStory || !currentStory.scenes || !currentStory.scenes.length) return;
+      const sc = currentStory.scenes[currentIndex];
+      const total = currentStory.scenes.length;
+
+      document.getElementById("sceneCounter").textContent = `${currentIndex + 1}/${total}`;
+      document.getElementById("sceneMood").textContent = sc.mood || "-";
+      document.getElementById("sceneKato").textContent = sc.kato_type || "-";
+      document.getElementById("sceneImg").src = fullAssetUrl(sc.image_url);
+      document.getElementById("subMinang").textContent = sc.narration_minang || "";
+      document.getElementById("subIndo").textContent = sc.narration_indonesia || "";
+      document.getElementById("inspectBox").style.display = "none";
+
+      // Render Hotspot Pins
+      const hsLayer = document.getElementById("hotspotLayer");
+      hsLayer.innerHTML = "";
+      (sc.hotspots || []).forEach((hs) => {
+        const pin = document.createElement("button");
+        pin.className = "pin";
+        pin.style.left = (hs.x ?? 50) + "%";
+        pin.style.top = (hs.y ?? 50) + "%";
+        pin.textContent = "X-Ray: " + hs.asset_name;
+        pin.onclick = () => showInspect(hs.asset_name, hs.category || "Objek Adat", hs.philosophy);
+        hsLayer.appendChild(pin);
+      });
+
+      // Render Idiom Buttons
+      const idiomBox = document.getElementById("idiomButtons");
+      idiomBox.innerHTML = "<b>Klik Idiom / Kiasan:</b> ";
+      (sc.idioms || []).forEach((id) => {
+        const b = document.createElement("button");
+        b.textContent = id.word;
+        b.onclick = () => showInspect(id.word, "Idiom / Kiasan", id.meaning);
+        idiomBox.appendChild(b);
+        idiomBox.appendChild(document.createTextNode(" "));
+      });
+
+      // Audio
+      const audio = document.getElementById("sceneAudio");
+      audio.src = fullAssetUrl(sc.audio_url);
+      audio.onended = () => {
+        if (autoPlay && currentIndex < currentStory.scenes.length - 1) {
+          currentIndex++;
+          renderScene();
+          audio.play().catch(() => {});
+        }
+      };
+
+      // Tampilkan kotak Branching di akhir scene 2 jika belum di-branch
+      const branchBox = document.getElementById("branchBox");
+      if (currentStory.branch_choice && currentStory.scenes.length === 2 && currentIndex === 1) {
+        const bc = currentStory.branch_choice;
+        document.getElementById("branchPromptMin").textContent = bc.prompt_minang || "";
+        document.getElementById("branchPromptId").textContent = bc.prompt_indonesia || "";
+        const optDiv = document.getElementById("branchOptions");
+        optDiv.innerHTML = "";
+        (bc.options || []).forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.textContent = `${opt.label}: "${opt.text_minang}"`;
+          btn.style.display = "block";
+          btn.style.marginBottom = "6px";
+          btn.onclick = () => chooseBranch(opt.choice_id);
+          optDiv.appendChild(btn);
+        });
+        branchBox.style.display = "block";
+      } else {
+        branchBox.style.display = "none";
+      }
+    }
+
+    function showInspect(title, category, desc) {
+      document.getElementById("sceneAudio").pause();
+      document.getElementById("inspectTitle").textContent = title;
+      document.getElementById("inspectCat").textContent = category;
+      document.getElementById("inspectDesc").textContent = desc;
+      document.getElementById("inspectBox").style.display = "block";
+    }
+
+    function closeInspect() {
+      document.getElementById("inspectBox").style.display = "none";
+      document.getElementById("sceneAudio").play().catch(() => {});
+    }
+
+    function prevScene() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderScene();
+      }
+    }
+
+    function nextScene() {
+      if (currentStory && currentIndex < currentStory.scenes.length - 1) {
+        currentIndex++;
+        renderScene();
+      }
+    }
+
+    function playAutoSequence() {
+      autoPlay = true;
+      currentIndex = 0;
+      renderScene();
+      document.getElementById("sceneAudio").play().catch(() => {});
+    }
+
+    async function chooseBranch(choiceId) {
+      const st = document.getElementById("branchStatus");
+      st.textContent = "Generating lanjutan Scene 3-4 di Colab (~15 detik)...";
+      try {
+        const res = await fetch(baseUrl() + "/api/branch", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            story_id: currentStory.story_id,
+            choice_id: choiceId,
+            voice_engine: document.getElementById("voiceEngine").value,
+          }),
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status + " " + await res.text());
+        const data = await res.json();
+        currentStory.scenes = currentStory.scenes.concat(data.scenes || []);
+        currentStory.branch_choice = null;
+
+        if (data.moral_feedback) {
+          document.getElementById("moralBadge").textContent = data.moral_feedback.kato_badge || "";
+          document.getElementById("moralText").textContent = data.moral_feedback.explanation || "";
+          document.getElementById("moralBox").style.display = "block";
+        }
+        document.getElementById("rawJson").textContent = JSON.stringify(currentStory, null, 2);
+        st.textContent = "";
+        currentIndex = 2; // Langsung pindah ke Scene 3
+        renderScene();
+        document.getElementById("sceneAudio").play().catch(() => {});
+      } catch (err) {
+        st.textContent = "ERROR branch: " + err.message;
+      }
+    }
+  </script>
+</body>
+</html>
