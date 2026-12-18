@@ -37,14 +37,18 @@ class ProxyHandler(http.server.SimpleHTTPRequestHandler):
         }
         if self.headers.get("Content-Type"):
             headers["Content-Type"] = self.headers["Content-Type"]
+        if self.headers.get("Range"):
+            headers["Range"] = self.headers["Range"]
 
         req = urllib.request.Request(target, data=body, headers=headers, method=method)
         try:
             with urllib.request.urlopen(req, timeout=180) as resp:
                 data = resp.read()
                 self.send_response(resp.status)
-                ct = resp.headers.get("Content-Type", "application/octet-stream")
-                self.send_header("Content-Type", ct)
+                for h in ("Content-Type", "Content-Range", "Accept-Ranges"):
+                    val = resp.headers.get(h)
+                    if val:
+                        self.send_header(h, val)
                 self.send_header("Content-Length", str(len(data)))
                 self.send_header("Access-Control-Allow-Origin", "*")
                 self.end_headers()

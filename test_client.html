@@ -2,60 +2,72 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <title>KabaAI - Plain API Test Client (Testing Only)</title>
+  <title>KabaAI - Interactive MP4 Video & Cultural X-Ray Tester</title>
   <style>
-    /* Minimal layout hanya untuk posisi hotspot di atas gambar (tanpa styling UI) */
-    .stage { position: relative; display: inline-block; max-width: 896px; width: 100%; }
-    .stage img { width: 100%; display: block; border: 1px solid #000; }
+    /* Minimal layout hanya untuk overlay pin X-Ray tepat di atas <video> (tanpa styling dekoratif) */
+    .video-stage { position: relative; display: inline-block; max-width: 896px; width: 100%; background: #000; }
+    .video-stage video { width: 100%; display: block; }
+    .hotspot-layer { position: absolute; inset: 0 0 42px 0; pointer-events: none; }
     .pin {
       position: absolute;
       transform: translate(-50%, -50%);
+      pointer-events: auto;
       cursor: pointer;
-      padding: 2px 6px;
+      padding: 3px 7px;
       background: yellow;
-      border: 1px solid red;
+      border: 2px solid red;
       font-size: 12px;
+      font-weight: bold;
     }
   </style>
 </head>
 <body>
-  <h1>KabaAI - Plain API Test Client (Untuk Tes Output Colab)</h1>
+  <h1>KabaAI - Tes Video Edukasi MP4 + Interaksi Cultural X-Ray</h1>
 
   <!-- 1. Koneksi Server -->
   <fieldset>
-    <legend>1. URL Backend Colab (Cloudflare Tunnel)</legend>
+    <legend>1. URL Backend Colab (Pinggy.io)</legend>
     <label>API Base URL:
-      <input id="apiUrl" type="text" size="55" value="https://blrag-34-125-91-195.run.pinggy-free.link" placeholder="https://xxxx.run.pinggy-free.link" />
+      <input id="apiUrl" type="text" size="55" value="https://fsaxj-136-117-226-34.free.pinggy.net" placeholder="https://xxxx.free.pinggy.net" />
     </label>
     <button onclick="checkHealth()">Cek /api/health</button>
-    <button onclick="loadPresets()">Ambil /api/presets</button>
+    <button onclick="loadPresets()">Ambil /api/presets (Malin Kundang ~45 dtk)</button>
     <pre id="healthOut"></pre>
     <div id="presetsList"></div>
   </fieldset>
 
   <br />
 
-  <!-- 2. Form Generate -->
+  <!-- 2. Form Generate Video Panjang -->
   <fieldset>
-    <legend>2. Tes Generate Cerita (POST /api/generate)</legend>
+    <legend>2. Generate Video Edukasi MP4 Baru (POST /api/generate)</legend>
     <div>
       <label>Cerita Mentah:</label><br />
-      <textarea id="storyInput" rows="3" cols="75">Kisah seorang anak muda dari Agam yang hendak merantau meninggalkan ibunya di Rumah Gadang.</textarea>
+      <textarea id="storyInput" rows="3" cols="80">Kisah Malin Kundang dari pesisir Sumatera Barat yang merantau menjadi saudagar kaya lalu diuji baktinya kepada Mande Rubayah.</textarea>
     </div>
     <br />
     <label>Dialek:
       <select id="dialect">
+        <option value="pesisir" selected>Pesisir (Padang / Air Manis)</option>
         <option value="agam">Agam (Bukittinggi)</option>
-        <option value="tanah_datar">Tanah Datar</option>
+        <option value="tanah_datar">Tanah Datar (Pagaruyung)</option>
         <option value="limapuluh_kota">Limapuluh Kota (Payakumbuh)</option>
-        <option value="pesisir">Pesisir (Padang)</option>
+      </select>
+    </label>
+    &nbsp;
+    <label>Jumlah Adegan:
+      <select id="numScenes">
+        <option value="5" selected>5 Adegan (~40-50 detik)</option>
+        <option value="4">4 Adegan (~35 detik)</option>
+        <option value="6">6 Adegan (~55 detik)</option>
+        <option value="2">2 Adegan (~18 detik, cepat)</option>
       </select>
     </label>
     &nbsp;
     <label>Suara TTS:
       <select id="voiceEngine">
-        <option value="mms_min">mms_min (Meta Minang CPU)</option>
-        <option value="edge_warm">edge_warm (Edge Neural ID-Minang)</option>
+        <option value="edge_warm" selected>edge_warm (Narator Hangat & Jelas - Rekomendasi)</option>
+        <option value="mms_min">mms_min (Meta Minang CPU - Fixed Spasi)</option>
       </select>
     </label>
     &nbsp;
@@ -63,68 +75,63 @@
       <input id="enableBranching" type="checkbox" checked /> Aktifkan Cabang Kato Nan Ampek
     </label>
     <br /><br />
-    <button id="btnGen" onclick="generateStory()">Generate Cerita</button>
+    <button id="btnGen" onclick="generateStory()">Generate Video Edukasi MP4</button>
     <span id="statusText"></span>
   </fieldset>
 
   <br />
 
-  <!-- 3. Output Player Sederhana -->
+  <!-- 3. Pemutar Video MP4 Interaktif + Cultural X-Ray -->
   <fieldset id="playerBox" style="display:none;">
-    <legend>3. Output Cerita & Tes Interaksi</legend>
+    <legend>3. Video Edukasi MP4 + Interaksi Cultural X-Ray (Sinkron Waktu Video)</legend>
     <h2 id="storyTitle"></h2>
     <p>
       <b>Dialek:</b> <span id="storyDialect"></span> |
+      <b>Durasi Video:</b> <span id="storyDur">0</span> detik |
       <b>Petatah-Petitih:</b> <span id="storyPP"></span>
     </p>
 
-    <div>
-      <button onclick="prevScene()">&lt; Scene Sebelumnya</button>
-      <b>Scene <span id="sceneCounter">1/1</span></b>
-      <button onclick="nextScene()">Scene Berikutnya &gt;</button>
+    <div style="margin-bottom:8px;">
+      <b>Adegan Aktif Saat Ini:</b> <span id="activeSceneInfo">-</span>
       &nbsp;|&nbsp;
-      <button onclick="playAutoSequence()">Putar Berurutan (Auto)</button>
-      <span> | Mood: <b id="sceneMood"></b> | Kato: <b id="sceneKato"></b></span>
+      <a id="downloadLink" href="#" download="kaba_malin_kundang.mp4" target="_blank" style="display:none;">
+        <button type="button">Download Video .MP4</button>
+      </a>
+      <button type="button" onclick="toggleHotspots()">Tampilkan/Sembunyikan Pin X-Ray</button>
     </div>
 
-    <br />
+    <!-- Lompat ke Adegan Tertentu -->
+    <div id="sceneJumpBar" style="margin-bottom:8px;"></div>
 
-    <!-- Gambar + Hotspot X-Ray -->
-    <div class="stage" id="stage">
-      <img id="sceneImg" alt="Scene Illustration" />
-      <div id="hotspotLayer"></div>
+    <!-- Video MP4 dengan Layer Hotspot X-Ray di Atasnya -->
+    <div class="video-stage">
+      <video id="storyVideo" controls playsinline></video>
+      <div class="hotspot-layer" id="hotspotLayer"></div>
     </div>
 
-    <!-- Info Hotspot / Idiom yang Diklik -->
-    <div id="inspectBox" style="border:1px dashed #333; padding:8px; margin-top:8px; display:none;">
-      <b id="inspectTitle"></b> (<span id="inspectCat"></span>)<br />
-      <span id="inspectDesc"></span><br />
-      <button onclick="closeInspect()">Tutup & Lanjut Audio</button>
+    <!-- Kotak Inspect Filosofi (muncul saat Pin X-Ray atau Idiom diklik -> video otomatis pause) -->
+    <div id="inspectBox" style="border:2px solid #b91c1c; background:#fffbe6; padding:10px; margin-top:8px; display:none;">
+      <b id="inspectTitle"></b> [<span id="inspectCat"></span>]<br />
+      <p id="inspectDesc" style="margin:6px 0;"></p>
+      <button onclick="closeInspect()">Tutup & Lanjut Putar Video</button>
     </div>
 
-    <br />
-    <!-- Audio Voice-Over -->
-    <div>
-      <label><b>Audio Narasi Minang:</b></label><br />
-      <audio id="sceneAudio" controls></audio>
-    </div>
-
-    <!-- Subtitle & Idioms -->
-    <p><b>Minang:</b> <span id="subMinang"></span></p>
-    <p><b>Indonesia:</b> <span id="subIndo"></span></p>
+    <!-- Subtitle Sinkron Waktu + Tombol Idiom -->
+    <p><b>Narasi Minang (Adegan Aktif):</b> <span id="subMinang"></span></p>
+    <p><b>Terjemahan Indonesia:</b> <span id="subIndo"></span></p>
     <div id="idiomButtons"></div>
 
-    <!-- Branch Choice (Kato Nan Ampek) -->
+    <!-- Pilihan Cabang Kato Nan Ampek (Menambah Ending & Render Ulang MP4!) -->
     <div id="branchBox" style="border:2px solid #000; padding:10px; margin-top:12px; display:none;">
-      <h3>Pilihan Cabang (Kato Nan Ampek)</h3>
+      <h3>Interaksi Pilih Alur (Kato Nan Ampek)</h3>
       <p><b>Minang:</b> <span id="branchPromptMin"></span></p>
       <p><b>Indo:</b> <span id="branchPromptId"></span></p>
       <div id="branchOptions"></div>
       <div id="branchStatus"></div>
     </div>
 
-    <!-- Moral Feedback (muncul setelah memilih cabang) -->
-    <div id="moralBox" style="border:2px solid green; padding:10px; margin-top:12px; display:none;">
+    <!-- Moral Feedback -->
+    <div id="moralBox" style="border:2px solid green; background:#ecfdf5; padding:10px; margin-top:12px; display:none;">
       <b id="moralBadge"></b><br />
       <span id="moralText"></span>
     </div>
@@ -138,16 +145,14 @@
 
   <script>
     let currentStory = null;
-    let currentIndex = 0;
-    let autoPlay = false;
+    let activeSceneIdx = -1;
+    let showPins = true;
 
     function baseUrl() {
       const el = document.getElementById("apiUrl");
       const raw = el.value.trim() || (el.placeholder.startsWith("https://") && !el.placeholder.includes("xxxx") ? el.placeholder.trim() : "");
       return raw.replace(/\/+$/, "");
     }
-
-    const API_HEADERS = {};
 
     function apiEndpoint(path) {
       const target = baseUrl() + path;
@@ -189,10 +194,10 @@
           box.innerHTML = "Belum ada preset di server.";
           return;
         }
-        box.innerHTML = "<b>Preset siap pakai:</b> ";
+        box.innerHTML = "<b>Preset Video Siap Tonton:</b> ";
         presets.forEach((p, i) => {
           const btn = document.createElement("button");
-          btn.textContent = `[${i + 1}] ${p.title}`;
+          btn.textContent = `[${i + 1}] ${p.title} (${p.total_duration_sec || "?"} dtk)`;
           btn.onclick = () => loadStoryIntoPlayer(p);
           box.appendChild(btn);
           box.appendChild(document.createTextNode(" "));
@@ -206,14 +211,16 @@
       const status = document.getElementById("statusText");
       const btn = document.getElementById("btnGen");
       btn.disabled = true;
-      status.textContent = " Sedang generate di Colab T4 (~15-25 detik)...";
+      status.textContent = " Sedang generate 5 adegan + render video MP4 di Colab T4 (~35-55 detik)...";
       try {
         const payload = {
           story_input: document.getElementById("storyInput").value,
           dialect: document.getElementById("dialect").value,
           kato_mode: "auto",
           voice_engine: document.getElementById("voiceEngine").value,
+          num_scenes: parseInt(document.getElementById("numScenes").value, 10),
           enable_branching: document.getElementById("enableBranching").checked,
+          auto_render_video: true,
         };
         const res = await fetch(apiEndpoint("/api/generate"), {
           method: "POST",
@@ -222,7 +229,7 @@
         });
         if (!res.ok) throw new Error("HTTP " + res.status + " " + await res.text());
         const data = await res.json();
-        status.textContent = ` Selesai dalam ${data.generation_time_sec || "?"} detik!`;
+        status.textContent = ` Selesai dalam ${data.generation_time_sec || "?"} detik! (Durasi video: ${data.total_duration_sec || "?"} dtk)`;
         loadStoryIntoPlayer(data);
       } catch (err) {
         status.textContent = " ERROR: " + err.message;
@@ -233,36 +240,77 @@
 
     function loadStoryIntoPlayer(story) {
       currentStory = JSON.parse(JSON.stringify(story));
-      currentIndex = 0;
-      autoPlay = false;
+      activeSceneIdx = -1;
 
       document.getElementById("playerBox").style.display = "block";
       document.getElementById("storyTitle").textContent = currentStory.title || "-";
       document.getElementById("storyDialect").textContent = currentStory.dialect || "-";
+      document.getElementById("storyDur").textContent = currentStory.total_duration_sec || "-";
       const pp = currentStory.petatah_petitih_used || {};
       document.getElementById("storyPP").textContent = pp.text ? `"${pp.text}" (${pp.meaning})` : "-";
+      document.getElementById("inspectBox").style.display = "none";
       document.getElementById("moralBox").style.display = "none";
       document.getElementById("rawJson").textContent = JSON.stringify(currentStory, null, 2);
 
-      renderScene();
+      // Set video MP4 URL & tombol download
+      const video = document.getElementById("storyVideo");
+      const dl = document.getElementById("downloadLink");
+      if (currentStory.video_url) {
+        const vUrl = fullAssetUrl(currentStory.video_url);
+        video.src = vUrl;
+        video.load();
+        dl.href = vUrl;
+        dl.download = (currentStory.story_id || "kaba_video") + ".mp4";
+        dl.style.display = "inline";
+      } else {
+        dl.style.display = "none";
+      }
+
+      // Tombol lompat per adegan
+      renderJumpButtons();
+
+      // Tampilkan kotak Branching Kato Nan Ampek
+      renderBranchBox();
+
+      // Sinkronkan hotspot & subtitle secara live saat video berjalan!
+      video.ontimeupdate = () => syncOverlayWithTime(video.currentTime);
+      syncOverlayWithTime(0);
     }
 
-    function renderScene() {
-      if (!currentStory || !currentStory.scenes || !currentStory.scenes.length) return;
-      const sc = currentStory.scenes[currentIndex];
-      const total = currentStory.scenes.length;
+    function renderJumpButtons() {
+      const bar = document.getElementById("sceneJumpBar");
+      bar.innerHTML = "<b>Lompat ke Adegan:</b> ";
+      (currentStory.scenes || []).forEach((sc, idx) => {
+        const b = document.createElement("button");
+        b.textContent = `Adegan ${sc.scene_id} (${sc.start_time ?? 0}s)`;
+        b.onclick = () => {
+          const v = document.getElementById("storyVideo");
+          v.currentTime = sc.start_time || 0;
+          syncOverlayWithTime(v.currentTime);
+          v.play().catch(() => {});
+        };
+        bar.appendChild(b);
+        bar.appendChild(document.createTextNode(" "));
+      });
+    }
 
-      document.getElementById("sceneCounter").textContent = `${currentIndex + 1}/${total}`;
-      document.getElementById("sceneMood").textContent = sc.mood || "-";
-      document.getElementById("sceneKato").textContent = sc.kato_type || "-";
-      document.getElementById("sceneImg").src = fullAssetUrl(sc.image_url);
+    function syncOverlayWithTime(t) {
+      if (!currentStory || !currentStory.scenes || !currentStory.scenes.length) return;
+      let idx = currentStory.scenes.findIndex((s) => t >= (s.start_time ?? 0) && t < (s.end_time ?? 9999));
+      if (idx === -1) idx = currentStory.scenes.length - 1;
+      if (idx === activeSceneIdx) return;
+
+      activeSceneIdx = idx;
+      const sc = currentStory.scenes[idx];
+      document.getElementById("activeSceneInfo").textContent =
+        `Adegan ${sc.scene_id}/${currentStory.scenes.length} | Mood: ${sc.mood || "-"} | Kato: ${sc.kato_type || "-"}`;
       document.getElementById("subMinang").textContent = sc.narration_minang || "";
       document.getElementById("subIndo").textContent = sc.narration_indonesia || "";
-      document.getElementById("inspectBox").style.display = "none";
 
-      // Render Hotspot Pins
+      // Render Hotspot Pins di atas Video
       const hsLayer = document.getElementById("hotspotLayer");
       hsLayer.innerHTML = "";
+      hsLayer.style.display = showPins ? "block" : "none";
       (sc.hotspots || []).forEach((hs) => {
         const pin = document.createElement("button");
         pin.className = "pin";
@@ -283,21 +331,29 @@
         idiomBox.appendChild(b);
         idiomBox.appendChild(document.createTextNode(" "));
       });
+    }
 
-      // Audio
-      const audio = document.getElementById("sceneAudio");
-      audio.src = fullAssetUrl(sc.audio_url);
-      audio.onended = () => {
-        if (autoPlay && currentIndex < currentStory.scenes.length - 1) {
-          currentIndex++;
-          renderScene();
-          audio.play().catch(() => {});
-        }
-      };
+    function toggleHotspots() {
+      showPins = !showPins;
+      document.getElementById("hotspotLayer").style.display = showPins ? "block" : "none";
+    }
 
-      // Tampilkan kotak Branching di akhir scene 2 jika belum di-branch
+    function showInspect(title, category, desc) {
+      document.getElementById("storyVideo").pause();
+      document.getElementById("inspectTitle").textContent = title;
+      document.getElementById("inspectCat").textContent = category;
+      document.getElementById("inspectDesc").textContent = desc;
+      document.getElementById("inspectBox").style.display = "block";
+    }
+
+    function closeInspect() {
+      document.getElementById("inspectBox").style.display = "none";
+      document.getElementById("storyVideo").play().catch(() => {});
+    }
+
+    function renderBranchBox() {
       const branchBox = document.getElementById("branchBox");
-      if (currentStory.branch_choice && currentStory.scenes.length === 2 && currentIndex === 1) {
+      if (currentStory && currentStory.branch_choice) {
         const bc = currentStory.branch_choice;
         document.getElementById("branchPromptMin").textContent = bc.prompt_minang || "";
         document.getElementById("branchPromptId").textContent = bc.prompt_indonesia || "";
@@ -317,43 +373,9 @@
       }
     }
 
-    function showInspect(title, category, desc) {
-      document.getElementById("sceneAudio").pause();
-      document.getElementById("inspectTitle").textContent = title;
-      document.getElementById("inspectCat").textContent = category;
-      document.getElementById("inspectDesc").textContent = desc;
-      document.getElementById("inspectBox").style.display = "block";
-    }
-
-    function closeInspect() {
-      document.getElementById("inspectBox").style.display = "none";
-      document.getElementById("sceneAudio").play().catch(() => {});
-    }
-
-    function prevScene() {
-      if (currentIndex > 0) {
-        currentIndex--;
-        renderScene();
-      }
-    }
-
-    function nextScene() {
-      if (currentStory && currentIndex < currentStory.scenes.length - 1) {
-        currentIndex++;
-        renderScene();
-      }
-    }
-
-    function playAutoSequence() {
-      autoPlay = true;
-      currentIndex = 0;
-      renderScene();
-      document.getElementById("sceneAudio").play().catch(() => {});
-    }
-
     async function chooseBranch(choiceId) {
       const st = document.getElementById("branchStatus");
-      st.textContent = "Generating lanjutan Scene 3-4 di Colab (~15 detik)...";
+      st.textContent = "Generating adegan ending sesuai pilihan Kato Nan Ampek & render ulang MP4 (~15 detik)...";
       try {
         const res = await fetch(apiEndpoint("/api/branch"), {
           method: "POST",
@@ -362,23 +384,40 @@
             story_id: currentStory.story_id,
             choice_id: choiceId,
             voice_engine: document.getElementById("voiceEngine").value,
+            auto_render_video: true,
           }),
         });
         if (!res.ok) throw new Error("HTTP " + res.status + " " + await res.text());
         const data = await res.json();
-        currentStory.scenes = currentStory.scenes.concat(data.scenes || []);
+
+        currentStory.scenes = data.all_scenes || currentStory.scenes.concat(data.scenes || []);
+        currentStory.video_url = data.video_url || currentStory.video_url;
+        currentStory.total_duration_sec = data.total_duration_sec || currentStory.total_duration_sec;
         currentStory.branch_choice = null;
 
+        document.getElementById("storyDur").textContent = currentStory.total_duration_sec;
         if (data.moral_feedback) {
           document.getElementById("moralBadge").textContent = data.moral_feedback.kato_badge || "";
           document.getElementById("moralText").textContent = data.moral_feedback.explanation || "";
           document.getElementById("moralBox").style.display = "block";
         }
         document.getElementById("rawJson").textContent = JSON.stringify(currentStory, null, 2);
+        renderJumpButtons();
+        renderBranchBox();
+
+        const video = document.getElementById("storyVideo");
+        const newUrl = fullAssetUrl(currentStory.video_url);
+        const jumpTo = (currentStory.scenes[currentStory.scenes.length - 1] || {}).start_time || 0;
+        video.src = newUrl;
+        video.load();
+        document.getElementById("downloadLink").href = newUrl;
+        video.onloadedmetadata = () => {
+          video.currentTime = jumpTo;
+          activeSceneIdx = -1;
+          syncOverlayWithTime(jumpTo);
+          video.play().catch(() => {});
+        };
         st.textContent = "";
-        currentIndex = 2; // Langsung pindah ke Scene 3
-        renderScene();
-        document.getElementById("sceneAudio").play().catch(() => {});
       } catch (err) {
         st.textContent = "ERROR branch: " + err.message;
       }
