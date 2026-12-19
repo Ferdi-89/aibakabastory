@@ -679,6 +679,35 @@ def build_dataset():
                 ]
             })
 
+    # 3. Generate 80 Bakaba Dialect Stylizer records (Stage 2: ubah narasi adegan Indonesia -> Bahasa Minang Bakaba otentik!)
+    STYLIZER_SYS = (
+        "Anda adalah Tukang Kaba Minangkabau ahli bahasa daerah. Ubah narasi adegan Bahasa Indonesia "
+        "menjadi narasi lisan Bakaba Bahasa Minangkabau yang luwes, alami, sesuai dialek Luhak Nan Tigo "
+        "dan etika Kato Nan Ampek dalam JSON valid TANPA mengubah jalan cerita maupun nama tokoh."
+    )
+    for story in BASE_STORIES:
+        for d_key, d_info in dialects.items():
+            for sc in story["scenes"]:
+                user_st = (
+                    f"Ubah narasi adegan berikut ke Baso Minangkabau dialek {d_info['name']} ({d_key}) "
+                    f"gaya Tukang Kaba (etika: {sc['kato_type']}, mood: {sc['mood']}) dalam JSON valid.\n"
+                    f"Narasi Indonesia: {sc['indo']}"
+                )
+                out_st = {
+                    "narration_minang": sc["minang"],
+                    "kato_type": sc["kato_type"],
+                    "idioms": sc["idioms"],
+                }
+                records.append({
+                    "task": "bakaba_translate_scene",
+                    "dialect": d_key,
+                    "messages": [
+                        {"role": "system", "content": STYLIZER_SYS},
+                        {"role": "user", "content": user_st},
+                        {"role": "assistant", "content": json.dumps(out_st, ensure_ascii=False)}
+                    ]
+                })
+
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         for rec in records:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
