@@ -40,22 +40,29 @@
 
   <!-- 2. Form Cari Nama Cerita / Generate Video Panjang -->
   <fieldset>
-    <legend>2. Pilih Cerita Asli Minangkabau (5 Cerita Unggulan • Aset Lengkap & Tersinkronisasi)</legend>
+    <legend>2. Pilih Cerita Asli Minangkabau (12 Cerita • Aset Lengkap &amp; Tersinkronisasi)</legend>
     <div>
       <label><b>Nama / Judul Cerita:</b>
-        <input id="storyTitleInput" type="text" size="42" value="Malin Kundang" placeholder="Pilih salah satu dari 5 cerita unggulan Minangkabau..." />
+        <input id="storyTitleInput" type="text" size="42" value="Malin Kundang" placeholder="Pilih salah satu dari 12 cerita asli Minangkabau..." />
       </label>
       <button type="button" onclick="researchStory()">Validasi Cerita</button>
     </div>
     <div style="margin-top:6px;">
-      <small><b>5 Cerita Unggulan (Aset Lengkap):</b></small>
+      <small><b>12 Cerita Asli Minangkabau (Aset Lengkap):</b></small><br />
       <button type="button" onclick="selectSuggestedStory('Malin Kundang')">Malin Kundang</button>
       <button type="button" onclick="selectSuggestedStory('Sitti Nurbaya')">Sitti Nurbaya</button>
       <button type="button" onclick="selectSuggestedStory('Tenggelamnya Kapal Van der Wijck')">Van der Wijck</button>
       <button type="button" onclick="selectSuggestedStory('Asal Usul Minangkabau (Adu Kerbau)')">Sejarah Minangkabau</button>
       <button type="button" onclick="selectSuggestedStory('Tuanku Imam Bonjol')">Tuanku Imam Bonjol</button>
+      <button type="button" onclick="selectSuggestedStory('Sabai Nan Aluih')">Sabai Nan Aluih</button><br />
+      <button type="button" style="margin-top:4px;" onclick="selectSuggestedStory('Cindua Mato')">Cindua Mato</button>
+      <button type="button" style="margin-top:4px;" onclick="selectSuggestedStory('Danau Maninjau')">Danau Maninjau</button>
+      <button type="button" style="margin-top:4px;" onclick="selectSuggestedStory('Batu Batikam')">Batu Batikam</button>
+      <button type="button" style="margin-top:4px;" onclick="selectSuggestedStory('Rancak di Labuah')">Rancak di Labuah</button>
+      <button type="button" style="margin-top:4px;" onclick="selectSuggestedStory('Anggun Nan Tongga')">Anggun Nan Tongga</button>
+      <button type="button" style="margin-top:4px;" onclick="selectSuggestedStory('Lembah Harau')">Lembah Harau</button>
     </div>
-    <div style="margin-top:4px;"><small><i>Catatan: Cerita di luar 5 judul unggulan otomatis ditolak agar alur cerita, kostum, latar, dan properti tetap 100% akurat &amp; sinkron.</i></small></div>
+    <div style="margin-top:4px;"><small><i>Catatan: Cerita di luar 12 judul asli Minangkabau otomatis ditolak agar alur cerita, kostum, latar, dan properti tetap 100% akurat &amp; sinkron.</i></small></div>
     <div id="researchBox" style="margin-top:8px; padding:8px; border:1px solid #888; display:none;"></div>
 
     <div id="manualStoryBox" style="margin-top:8px; display:none;">

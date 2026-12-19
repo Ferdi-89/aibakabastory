@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "version": "2.5",
+    "version": "2.6",
     "project": "KabaAI — Interactive Minang Storyteller",
     "description": "Basis pengetahuan budaya Minangkabau, kamus mini RAG Indonesia-Minang, dan peta fonetik TTS."
   },
@@ -1376,7 +1376,63 @@
         "Rajo Nan Panjang",
         "Mangkudun"
       ],
-      "summary": "Di Nagari Padang Tarok, Luhak Agam, hidup gadis cerdas dan santun bernama Sabai Nan Aluih bersama ayahnya Rajo Babanding, ibunya Sadun Saribai, dan adik laki-lakinya Mangkudun. Kecantikan budi dan kepandaian Sabai menarik perhatian Rajo Nan Panjang, seorang penguasa sombong dari kampung seberang yang datang melamar secara paksa. Rajo Babanding menolak lamaran itu dengan tegas demi menjaga kehormatan putrinya dan kaumnya. Merasa terhina, Rajo Nan Panjang menantang Rajo Babanding berduel di Padang Panahunan dan menewaskannya secara licik. Melihat adiknya Mangkudun masih kecil dan belum mampu melawan, Sabai Nan Aluih maju gagah berani mengenakan pakaian pendekar. Dengan keteguhan hati dan keberanian membela marwah keluarga, Sabai Nan Aluih menaklukkan Rajo Nan Panjang serta memulihkan keadilan di tengah nagari."
+      "summary": "Di Nagari Padang Tarok, Luhak Agam, hidup gadis cerdas dan santun bernama Sabai Nan Aluih bersama ayahnya Rajo Babanding, ibunya Sadun Saribai, dan adik laki-lakinya Mangkudun. Kecantikan budi dan kepandaian Sabai menarik perhatian Rajo Nan Panjang, seorang penguasa sombong dari kampung seberang yang datang melamar secara paksa. Rajo Babanding menolak lamaran itu dengan tegas demi menjaga kehormatan putrinya dan kaumnya. Merasa terhina, Rajo Nan Panjang menantang Rajo Babanding berduel di Padang Panahunan dan menewaskannya secara licik. Melihat adiknya Mangkudun masih kecil dan belum mampu melawan, Sabai Nan Aluih maju gagah berani mengenakan pakaian pendekar. Dengan keteguhan hati dan keberanian membela marwah keluarga, Sabai Nan Aluih menaklukkan Rajo Nan Panjang serta memulihkan keadilan di tengah nagari.",
+      "preferred_proverb_id": "pp_12",
+      "ending_keywords": [
+        "menaklukkan",
+        "marwah",
+        "keadilan",
+        "nagari",
+        "sabai"
+      ],
+      "allowed_settings": [
+        "rumah_gadang",
+        "istano_balairung",
+        "ladang_sawah",
+        "hutan_sungai",
+        "pasar_nagari"
+      ],
+      "allowed_cast": [
+        {
+          "id": "sabai",
+          "name": "Sabai Nan Aluih",
+          "costume": "pendekar",
+          "color_theme": "teal"
+        },
+        {
+          "id": "babanding",
+          "name": "Rajo Babanding",
+          "costume": "datuak",
+          "color_theme": "charcoal"
+        },
+        {
+          "id": "sadun",
+          "name": "Sadun Saribai",
+          "costume": "bundo",
+          "color_theme": "crimson"
+        },
+        {
+          "id": "rajo_panjang",
+          "name": "Rajo Nan Panjang",
+          "costume": "saudagar",
+          "color_theme": "amber"
+        },
+        {
+          "id": "mangkudun",
+          "name": "Mangkudun",
+          "costume": "anak",
+          "color_theme": "emerald"
+        }
+      ],
+      "key_plot_points": [
+        "Di Nagari Padang Tarok, Sabai Nan Aluih hidup santun bersama ayahnya Rajo Babanding, ibunya Sadun Saribai, dan adiknya Mangkudun.",
+        "Rajo Nan Panjang yang sombong datang membawa lamaran paksa di tengah balai.",
+        "Rajo Babanding menolak lamaran itu dengan tegas demi menjaga kehormatan putrinya.",
+        "Rajo Nan Panjang menantang berduel di Padang Panahunan dan menewaskan Rajo Babanding secara licik.",
+        "Melihat Mangkudun masih kecil, Sabai Nan Aluih maju gagah berani mengenakan pakaian pendekar.",
+        "Sabai Nan Aluih menaklukkan Rajo Nan Panjang untuk menegakkan marwah keluarga dan keadilan nagari."
+      ],
+      "scene_assets_guide": "Panduan Aset Babak: awal=rumah_gadang + buku_surat; lamaran_paksa=istano_balairung + carano_adat; duel_licik=ladang_sawah + senjata_duel; duka=hutan_sungai + bunga_duka; akhir=pasar_nagari + senjata_duel."
     },
     {
       "id": "cindua_mato",
@@ -1396,7 +1452,63 @@
         "Puti Bungsu",
         "Imbang Jayo"
       ],
-      "summary": "Di Kerajaan Pagaruyung, Luhak Tanah Datar, Bundo Kanduang memerintah dengan bijaksana didampingi putranya Dang Tuanku dan panglima setia bernama Cindua Mato. Suatu ketika terdengar kabar bahwa Puti Bungsu, tunangan Dang Tuanku, hendak direbut secara paksa oleh Imbang Jayo di Sungai Ngiang. Bundo Kanduang mengutus Cindua Mato membawa kuda tunggangan Gumarang dan kerbau pusaka Si Binuang untuk menjaga kehormatan adat Pagaruyung. Di perjalanan dan di negeri Sungai Ngiang, Cindua Mato mengandalkan kecerdikan, sopan santun pasambahan, dan keberanian saat menghadapi tipu daya Imbang Jayo. Akhirnya Cindua Mato berhasil menggagalkan niat licik Imbang Jayo, membawa pulang Puti Bungsu dengan selamat, dan menjaga marwah Kerajaan Pagaruyung."
+      "summary": "Di Kerajaan Pagaruyung, Luhak Tanah Datar, Bundo Kanduang memerintah dengan bijaksana didampingi putranya Dang Tuanku dan panglima setia bernama Cindua Mato. Suatu ketika terdengar kabar bahwa Puti Bungsu, tunangan Dang Tuanku, hendak direbut secara paksa oleh Imbang Jayo di Sungai Ngiang. Bundo Kanduang mengutus Cindua Mato membawa kuda tunggangan Gumarang dan kerbau pusaka Si Binuang untuk menjaga kehormatan adat Pagaruyung. Di perjalanan dan di negeri Sungai Ngiang, Cindua Mato mengandalkan kecerdikan, sopan santun pasambahan, dan keberanian saat menghadapi tipu daya Imbang Jayo. Akhirnya Cindua Mato berhasil menggagalkan niat licik Imbang Jayo, membawa pulang Puti Bungsu dengan selamat, dan menjaga marwah Kerajaan Pagaruyung.",
+      "preferred_proverb_id": "pp_05",
+      "ending_keywords": [
+        "pagaruyung",
+        "puti bungsu",
+        "marwah",
+        "selamat",
+        "imbang jayo"
+      ],
+      "allowed_settings": [
+        "istano_balairung",
+        "rumah_gadang",
+        "hutan_sungai",
+        "gelanggang_adu",
+        "ladang_sawah"
+      ],
+      "allowed_cast": [
+        {
+          "id": "cindua",
+          "name": "Cindua Mato",
+          "costume": "pendekar",
+          "color_theme": "emerald"
+        },
+        {
+          "id": "bundo",
+          "name": "Bundo Kanduang",
+          "costume": "bundo",
+          "color_theme": "crimson"
+        },
+        {
+          "id": "dang_tuanku",
+          "name": "Dang Tuanku",
+          "costume": "marapulai",
+          "color_theme": "amber"
+        },
+        {
+          "id": "puti_bungsu",
+          "name": "Puti Bungsu",
+          "costume": "gadis",
+          "color_theme": "teal"
+        },
+        {
+          "id": "imbang",
+          "name": "Imbang Jayo",
+          "costume": "saudagar",
+          "color_theme": "blue"
+        }
+      ],
+      "key_plot_points": [
+        "Bundo Kanduang memimpin Kerajaan Pagaruyung dengan bijaksana bersama Dang Tuanku dan panglima setia Cindua Mato.",
+        "Datang kabar bahwa Puti Bungsu, tunangan Dang Tuanku, hendak direbut Imbang Jayo di Sungai Ngiang.",
+        "Bundo Kanduang mengutus Cindua Mato membawa kuda pusaka Gumarang demi menjaga kehormatan adat.",
+        "Dalam perjalanan panjang melintasi rimba dan sungai, Cindua Mato menempuh strategi penuh sopan santun.",
+        "Menghadapi tipu daya Imbang Jayo, Cindua Mato tampil cerdik dan berani di gelanggang.",
+        "Cindua Mato berhasil membawa pulang Puti Bungsu dengan selamat dan menjaga marwah Pagaruyung."
+      ],
+      "scene_assets_guide": "Panduan Aset Babak: awal=istano_balairung + carano_adat; utusan=rumah_gadang + kuda_gumarang; perjalanan=hutan_sungai + kuda_gumarang; hadang_imbang=gelanggang_adu + senjata_duel; akhir=istano_balairung + panji_marapalam."
     },
     {
       "id": "van_der_wijck",
@@ -1486,7 +1598,58 @@
         "Giran",
         "Kukuban"
       ],
-      "summary": "Di kaki Gunung Tinjau, Luhak Agam, tinggal sepuluh bersaudara yang dikenal sebagai Bujang Sembilan bersama adik bungsu perempuan mereka, Sani. Sani menjalin kasih yang tulus dengan Giran, seorang pemuda santun dan rajin yang sering membantu keluarga mereka. Namun Kukuban, kakak sulung yang keras kepala, marah dan bersama warga termakan fitnah bahwa Sani dan Giran telah melanggar adat kampung. Tidak mampu meyakinkan warga yang terlanjur emosi, Giran dan Sani dibawa ke puncak kawah Gunung Tinjau. Sebelum melompat ke kawah untuk membuktikan kesucian mereka, Giran bersumpah jika mereka tidak bersalah maka gunung itu akan meletus. Seketika Gunung Tinjau meletus dahsyat membentuk Danau Maninjau yang luas, dan sembilan bersaudara yang memfitnah berubah menjadi ikan rinuak dan pensi sebagai pelajaran agar tidak menuduh tanpa musyawarah."
+      "summary": "Di kaki Gunung Tinjau, Luhak Agam, tinggal sepuluh bersaudara yang dikenal sebagai Bujang Sembilan bersama adik bungsu perempuan mereka, Sani. Sani menjalin kasih yang tulus dengan Giran, seorang pemuda santun dan rajin yang sering membantu keluarga mereka. Namun Kukuban, kakak sulung yang keras kepala, marah dan bersama warga termakan fitnah bahwa Sani dan Giran telah melanggar adat kampung. Tidak mampu meyakinkan warga yang terlanjur emosi, Giran dan Sani dibawa ke puncak kawah Gunung Tinjau. Sebelum melompat ke kawah untuk membuktikan kesucian mereka, Giran bersumpah jika mereka tidak bersalah maka gunung itu akan meletus. Seketika Gunung Tinjau meletus dahsyat membentuk Danau Maninjau yang luas, dan sembilan bersaudara yang memfitnah berubah menjadi ikan rinuak dan pensi sebagai pelajaran agar tidak menuduh tanpa musyawarah.",
+      "preferred_proverb_id": "pp_19",
+      "ending_keywords": [
+        "danau maninjau",
+        "maninjau",
+        "meletus",
+        "rinuak",
+        "fitnah",
+        "musyawarah"
+      ],
+      "allowed_settings": [
+        "rumah_gadang",
+        "ladang_sawah",
+        "istano_balairung",
+        "hutan_sungai",
+        "danau_gunung"
+      ],
+      "allowed_cast": [
+        {
+          "id": "sani",
+          "name": "Sani",
+          "costume": "gadis",
+          "color_theme": "teal"
+        },
+        {
+          "id": "giran",
+          "name": "Giran",
+          "costume": "pemuda_minang",
+          "color_theme": "emerald"
+        },
+        {
+          "id": "kukuban",
+          "name": "Kukuban",
+          "costume": "pendekar",
+          "color_theme": "crimson"
+        },
+        {
+          "id": "tetua",
+          "name": "Tetua Nagari",
+          "costume": "datuak",
+          "color_theme": "charcoal"
+        }
+      ],
+      "key_plot_points": [
+        "Di kaki Gunung Tinjau, Sani tinggal bersama sembilan kakak laki-lakinya yang dikenal sebagai Bujang Sembilan.",
+        "Sani menjalin kasih tulus dengan Giran, pemuda rajin yang selalu membantu keluarga di ladang.",
+        "Kukuban sang kakak sulung marah karena termakan fitnah warga tanpa musyawarah yang jernih.",
+        "Sani dan Giran dibawa menuju tepi kawah Gunung Tinjau untuk membuktikan kesucian mereka.",
+        "Giran bersumpah sebelum melompat ke kawah bahwa bila mereka tidak bersalah maka gunung akan meletus.",
+        "Gunung Tinjau meletus membentuk Danau Maninjau dan sembilan bersaudara berubah menjadi ikan rinuak sebagai pengingat bahaya fitnah."
+      ],
+      "scene_assets_guide": "Panduan Aset Babak: awal=rumah_gadang + buku_surat; kasih=ladang_sawah + carano_adat; fitnah=istano_balairung + senjata_duel; menuju_kawah=hutan_sungai + bunga_duka; akhir=danau_gunung + letusan_danau."
     },
     {
       "id": "batu_batikam",
@@ -1504,7 +1667,52 @@
         "Datuk Ketumanggungan",
         "Datuk Perpatih Nan Sabatang"
       ],
-      "summary": "Pada masa awal penyusunan adat Minangkabau di Lima Kaum, Tanah Datar, dua tokoh bersaudara Datuk Ketumanggungan dan Datuk Perpatih Nan Sabatang berbeda pandangan tentang sistem pemerintahan dan hukum adat. Datuk Ketumanggungan membawa kelarasan Koto Piliang yang berjenjang, sedangkan Datuk Perpatih Nan Sabatang mengusung kelarasan Bodi Caniago yang setara dan musyawarah. Perbedaan tajam itu hampir memicu perpecahan besar dan pertumpahan darah di tengah masyarakat nagari. Demi meredam amarah dan menyelamatkan persatuan kaum, Datuk Perpatih Nan Sabatang menikamkan keris pusakanya menembus sebuah batu besar di hadapan para pemuka adat. Melihat ketegasan dan kebijaksanaan itu, keduanya berdamai dan bersepakat menyelesaikan setiap persoalan melalui musyawarah mufakat. Batu berlubang tersebut hingga kini dikenal sebagai Batu Batikam, lambang perdamaian dan persatuan adat Minangkabau."
+      "summary": "Pada masa awal penyusunan adat Minangkabau di Lima Kaum, Tanah Datar, dua tokoh bersaudara Datuk Ketumanggungan dan Datuk Perpatih Nan Sabatang berbeda pandangan tentang sistem pemerintahan dan hukum adat. Datuk Ketumanggungan membawa kelarasan Koto Piliang yang berjenjang, sedangkan Datuk Perpatih Nan Sabatang mengusung kelarasan Bodi Caniago yang setara dan musyawarah. Perbedaan tajam itu hampir memicu perpecahan besar dan pertumpahan darah di tengah masyarakat nagari. Demi meredam amarah dan menyelamatkan persatuan kaum, Datuk Perpatih Nan Sabatang menikamkan keris pusakanya menembus sebuah batu besar di hadapan para pemuka adat. Melihat ketegasan dan kebijaksanaan itu, keduanya berdamai dan bersepakat menyelesaikan setiap persoalan melalui musyawarah mufakat. Batu berlubang tersebut hingga kini dikenal sebagai Batu Batikam, lambang perdamaian dan persatuan adat Minangkabau.",
+      "preferred_proverb_id": "pp_19",
+      "ending_keywords": [
+        "batu batikam",
+        "perdamaian",
+        "musyawarah",
+        "mufakat",
+        "persatuan",
+        "keris"
+      ],
+      "allowed_settings": [
+        "istano_balairung",
+        "rumah_gadang",
+        "hutan_sungai",
+        "ladang_sawah",
+        "surau_malam"
+      ],
+      "allowed_cast": [
+        {
+          "id": "perpatih",
+          "name": "Datuk Perpatih Nan Sabatang",
+          "costume": "datuak",
+          "color_theme": "emerald"
+        },
+        {
+          "id": "ketumanggungan",
+          "name": "Datuk Ketumanggungan",
+          "costume": "datuak",
+          "color_theme": "charcoal"
+        },
+        {
+          "id": "bundo",
+          "name": "Bundo Kanduang",
+          "costume": "bundo",
+          "color_theme": "crimson"
+        }
+      ],
+      "key_plot_points": [
+        "Di Lima Kaum, Datuk Ketumanggungan dan Datuk Perpatih Nan Sabatang berselisih paham tentang sistem hukum adat.",
+        "Perbedaan kelarasan Koto Piliang dan Bodi Caniago memanas dan nyaris memecah belah nagari.",
+        "Bundo Kanduang dan warga berharap kedua tokoh menemukan jalan damai tanpa pertumpahan darah.",
+        "Demi meredam amarah, Datuk Perpatih Nan Sabatang menikamkan keris pusakanya menembus batu besar.",
+        "Keduanya berdamai dan sepakat menyelesaikan setiap persoalan melalui musyawarah mufakat.",
+        "Batu berlubang itu dikenang sebagai Batu Batikam, lambang perdamaian dan persatuan adat Minangkabau."
+      ],
+      "scene_assets_guide": "Panduan Aset Babak: awal=istano_balairung + carano_adat; selisih=rumah_gadang + senjata_duel; renungan=surau_malam + buku_surat; tikam_batu=hutan_sungai + batu_batikam; akhir=ladang_sawah + batu_batikam."
     },
     {
       "id": "asal_usul_minangkabau",
@@ -1583,7 +1791,53 @@
         "Siti Jauhari",
         "Si Buyuang Geleng"
       ],
-      "summary": "Di sebuah nagari di Luhak Agam, seorang ibu bijaksana bernama Siti Jauhari membesarkan putranya yang bernama Si Buyuang Geleng. Pada mulanya Si Buyuang Geleng bersifat pemalas, angkuh, dan hanya gemar berhias serta berjalan gagah di jalanan sehingga dijuluki rancak di labuah. Suatu hari ia merasa malu ketika tidak mampu menjawab pertanyaan adat dan gagal menunjukkan sopan santun di depan warga kampung. Siti Jauhari dengan sabar membimbing anaknya melalui nasihat lembut Kato Manurun dan petatah-petitih agar rajin bekerja dan berakhlak mulia. Terbuka hatinya, Si Buyuang Geleng mulai tekun belajar agama di surau, bekerja membantu di ladang, dan menghormati sesama. Ia pun berubah menjadi pemuda santun yang disegani masyarakat hingga diangkat menjadi pemimpin kaum."
+      "summary": "Di sebuah nagari di Luhak Agam, seorang ibu bijaksana bernama Siti Jauhari membesarkan putranya yang bernama Si Buyuang Geleng. Pada mulanya Si Buyuang Geleng bersifat pemalas, angkuh, dan hanya gemar berhias serta berjalan gagah di jalanan sehingga dijuluki rancak di labuah. Suatu hari ia merasa malu ketika tidak mampu menjawab pertanyaan adat dan gagal menunjukkan sopan santun di depan warga kampung. Siti Jauhari dengan sabar membimbing anaknya melalui nasihat lembut Kato Manurun dan petatah-petitih agar rajin bekerja dan berakhlak mulia. Terbuka hatinya, Si Buyuang Geleng mulai tekun belajar agama di surau, bekerja membantu di ladang, dan menghormati sesama. Ia pun berubah menjadi pemuda santun yang disegani masyarakat hingga diangkat menjadi pemimpin kaum.",
+      "preferred_proverb_id": "pp_05",
+      "ending_keywords": [
+        "pemimpin",
+        "disegani",
+        "santun",
+        "berubah",
+        "kaum",
+        "nagari"
+      ],
+      "allowed_settings": [
+        "rumah_gadang",
+        "kampung_kota",
+        "pasar_nagari",
+        "surau_malam",
+        "ladang_sawah",
+        "istano_balairung"
+      ],
+      "allowed_cast": [
+        {
+          "id": "siti_jauhari",
+          "name": "Siti Jauhari",
+          "costume": "bundo",
+          "color_theme": "crimson"
+        },
+        {
+          "id": "buyuang",
+          "name": "Si Buyuang Geleng",
+          "costume": "pemuda_minang",
+          "color_theme": "emerald"
+        },
+        {
+          "id": "mamak",
+          "name": "Ninik Mamak",
+          "costume": "datuak",
+          "color_theme": "charcoal"
+        }
+      ],
+      "key_plot_points": [
+        "Siti Jauhari membesarkan putranya Si Buyuang Geleng yang awalnya pemalas dan hanya gemar berhias di jalanan.",
+        "Di pasar nagari, Si Buyuang Geleng dipermalukan karena tidak paham sopan santun dan ilmu adat.",
+        "Siti Jauhari membimbingnya penuh sabar lewat nasihat Kato Manurun dan petatah-petitih.",
+        "Sadar akan kesalahannya, Si Buyuang Geleng mulai tekun mengaji dan belajar ilmu di surau.",
+        "Ia juga rajin bekerja membantu keluarga di ladang sawah dengan rendah hati.",
+        "Si Buyuang Geleng berubah menjadi pemuda santun yang disegani warga hingga diangkat menjadi pemimpin kaum."
+      ],
+      "scene_assets_guide": "Panduan Aset Babak: awal=kampung_kota + cermin_hias; ditegur=pasar_nagari + cermin_hias; nasihat=rumah_gadang + buku_surat; belajar=surau_malam + buku_surat; kerja=ladang_sawah + kayu_bakar; akhir=istano_balairung + carano_adat."
     },
     {
       "id": "anggun_nan_tongga",
@@ -1601,7 +1855,59 @@
         "Puti Gondoriah",
         "Bajak Laut"
       ],
-      "summary": "Di pesisir Pariaman, hidup pemuda gagah dan setia bernama Anggun Nan Tongga Magek Jabang yang bertunangan dengan gadis budiman Puti Gondoriah. Suatu hari datang kabar menyedihkan bahwa para mamaknya telah ditawan bajak laut ketika berlayar di perairan seberang. Sebagai kemenakan yang bertanggung jawab terhadap kaumnya, Anggun Nan Tongga berpamitan kepada Puti Gondoriah untuk berlayar membebaskan mereka. Dalam perjalanan melintasi samudera, ia menghadapi badai besar serta pertempuran sengit melawan bajak laut dengan keberanian dan siasat yang matang. Akhirnya Anggun Nan Tongga berhasil membebaskan para mamaknya dan kembali dengan selamat ke Pariaman untuk menepati janji setianya kepada Puti Gondoriah dan seluruh nagari."
+      "summary": "Di pesisir Pariaman, hidup pemuda gagah dan setia bernama Anggun Nan Tongga Magek Jabang yang bertunangan dengan gadis budiman Puti Gondoriah. Suatu hari datang kabar menyedihkan bahwa para mamaknya telah ditawan bajak laut ketika berlayar di perairan seberang. Sebagai kemenakan yang bertanggung jawab terhadap kaumnya, Anggun Nan Tongga berpamitan kepada Puti Gondoriah untuk berlayar membebaskan mereka. Dalam perjalanan melintasi samudera, ia menghadapi badai besar serta pertempuran sengit melawan bajak laut dengan keberanian dan siasat yang matang. Akhirnya Anggun Nan Tongga berhasil membebaskan para mamaknya dan kembali dengan selamat ke Pariaman untuk menepati janji setianya kepada Puti Gondoriah dan seluruh nagari.",
+      "preferred_proverb_id": "pp_20",
+      "ending_keywords": [
+        "pariaman",
+        "membebaskan",
+        "janji",
+        "puti gondoriah",
+        "selamat",
+        "mamak"
+      ],
+      "allowed_settings": [
+        "pantai",
+        "dermaga",
+        "kapal_besar_dek",
+        "badai_laut",
+        "laut",
+        "rumah_gadang"
+      ],
+      "allowed_cast": [
+        {
+          "id": "anggun",
+          "name": "Anggun Nan Tongga",
+          "costume": "pendekar",
+          "color_theme": "emerald"
+        },
+        {
+          "id": "gondoriah",
+          "name": "Puti Gondoriah",
+          "costume": "gadis",
+          "color_theme": "teal"
+        },
+        {
+          "id": "mamak",
+          "name": "Mamak",
+          "costume": "datuak",
+          "color_theme": "charcoal"
+        },
+        {
+          "id": "bajak",
+          "name": "Bajak Laut",
+          "costume": "bajak_laut",
+          "color_theme": "blue"
+        }
+      ],
+      "key_plot_points": [
+        "Di pesisir Pariaman, pemuda gagah Anggun Nan Tongga bertunangan dengan gadis budiman Puti Gondoriah.",
+        "Datang kabar menyedihkan bahwa para mamaknya ditawan bajak laut di perairan seberang.",
+        "Anggun Nan Tongga berpamitan kepada Puti Gondoriah di dermaga demi menolong kaumnya.",
+        "Dalam pelayaran melewati lautan luas, ia menghadapi badai ganas dengan keteguhan hati.",
+        "Anggun Nan Tongga bertarung gagah melawan bajak laut dan berhasil membebaskan para mamaknya.",
+        "Ia kembali dengan selamat ke Pariaman menepati janji setianya kepada Puti Gondoriah dan nagari."
+      ],
+      "scene_assets_guide": "Panduan Aset Babak: awal=rumah_gadang + carano_adat; pamit=dermaga + buku_surat; badai=badai_laut + kapal_karam; lawan_bajak=kapal_besar_dek + senjata_duel; akhir=pantai + peti_harta."
     },
     {
       "id": "tuanku_imam_bonjol",
@@ -1683,7 +1989,51 @@
         "Bundo",
         "Warga Nagari"
       ],
-      "summary": "Di Lembah Harau, Luhak Limapuluh Kota, yang dikelilingi tebing batu tinggi dan air terjun jernih, hidup seorang gadis santun bernama Puti Sari Banilai bersama kedua orang tuanya. Ia sangat disayangi warga karena tutur katanya yang lembut sesuai Kato Nan Ampek serta kesigapannya menolong sesama dunsanak. Ketika musim kemarau panjang melanda sehingga sawah mengering, warga mulai cemas dan kehilangan semangat. Puti Sari Banilai mengajak seluruh warga bermusyawarah lalu bergotong royong menjaga hutan dan membersihkan mata air di puncak bukit. Berkat persatuan warga dan penghormatan terhadap alam, air terjun Sarasah kembali mengalir deras menyuburkan ladang serta kehidupan di Lembah Harau."
+      "summary": "Di Lembah Harau, Luhak Limapuluh Kota, yang dikelilingi tebing batu tinggi dan air terjun jernih, hidup seorang gadis santun bernama Puti Sari Banilai bersama kedua orang tuanya. Ia sangat disayangi warga karena tutur katanya yang lembut sesuai Kato Nan Ampek serta kesigapannya menolong sesama dunsanak. Ketika musim kemarau panjang melanda sehingga sawah mengering, warga mulai cemas dan kehilangan semangat. Puti Sari Banilai mengajak seluruh warga bermusyawarah lalu bergotong royong menjaga hutan dan membersihkan mata air di puncak bukit. Berkat persatuan warga dan penghormatan terhadap alam, air terjun Sarasah kembali mengalir deras menyuburkan ladang serta kehidupan di Lembah Harau.",
+      "preferred_proverb_id": "pp_01",
+      "ending_keywords": [
+        "harau",
+        "sarasah",
+        "mengalir",
+        "gotong royong",
+        "persatuan",
+        "subur"
+      ],
+      "allowed_settings": [
+        "hutan_sungai",
+        "rumah_gadang",
+        "ladang_sawah",
+        "air_terjun_harau",
+        "istano_balairung"
+      ],
+      "allowed_cast": [
+        {
+          "id": "sari",
+          "name": "Puti Sari Banilai",
+          "costume": "gadis",
+          "color_theme": "teal"
+        },
+        {
+          "id": "bundo",
+          "name": "Bundo",
+          "costume": "bundo",
+          "color_theme": "crimson"
+        },
+        {
+          "id": "warga",
+          "name": "Warga Nagari",
+          "costume": "pemuda_minang",
+          "color_theme": "emerald"
+        }
+      ],
+      "key_plot_points": [
+        "Di Lembah Harau yang diapit tebing granit tinggi, Puti Sari Banilai dikenal lembut tutur katanya dan suka menolong.",
+        "Musim kemarau panjang melanda sehingga sawah warga mengering dan hasil panen terancam gagal.",
+        "Puti Sari Banilai mengajak Bundo dan seluruh warga bermusyawarah mencari jalan keluar.",
+        "Warga bergotong royong membersihkan hutan dan menjaga kelestarian mata air di perbukitan.",
+        "Berkat persatuan dan syukur kepada alam, air terjun Sarasah kembali mengalir deras menyuburkan Lembah Harau."
+      ],
+      "scene_assets_guide": "Panduan Aset Babak: awal=rumah_gadang + carano_adat; kemarau=ladang_sawah + kayu_bakar; musyawarah=istano_balairung + panji_marapalam; gotong_royong=hutan_sungai + air_terjun_sarasah; akhir=air_terjun_harau + air_terjun_sarasah."
     }
   ],
   "supported_flagship_ids": [
@@ -1691,6 +2041,13 @@
     "sitti_nurbaya",
     "van_der_wijck",
     "asal_usul_minangkabau",
-    "tuanku_imam_bonjol"
+    "tuanku_imam_bonjol",
+    "sabai_nan_aluih",
+    "cindua_mato",
+    "danau_maninjau",
+    "batu_batikam",
+    "rancak_di_labuah",
+    "anggun_nan_tongga",
+    "lembah_harau"
   ]
 }
