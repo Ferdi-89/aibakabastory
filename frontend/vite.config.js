@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { localDbPlugin } from './localDbPlugin.js';
 
 /**
  * Custom Vite middleware that proxies `/proxy?url=https://...` to the Colab Pinggy backend,
@@ -67,5 +68,5 @@ function pinggyProxyPlugin() {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), pinggyProxyPlugin()],
+  plugins: [react(), tailwindcss(), pinggyProxyPlugin(), localDbPlugin()],
 });

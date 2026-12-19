@@ -19,6 +19,8 @@ import {
   pollJob,
   buildDemoStoryResult,
 } from './services/kabaApi';
+import { cacheVideoFromUrl, deleteCachedVideo } from './services/videoCache';
+import { fetchStoriesFromDb, saveStoryToDb, deleteStoryFromDb } from './services/localDb';
 
 function loadStorage(key, fallback) {
   try {
@@ -104,6 +106,22 @@ export default function App() {
 
   useEffect(() => () => clearTimeout(toastTimerRef.current), []);
 
+  // Load persisted stories from local SQLite database on startup
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      const dbStories = await fetchStoriesFromDb();
+      if (!active || dbStories === null) return;
+      if (dbStories.length > 0) {
+        setSavedStories(dbStories);
+        saveStorage('bakaba_saved_stories', dbStories);
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const navigate = (nextView, syncUrl = true) => {
     setView(nextView);
     if (syncUrl && ['landing', 'studio', 'pustaka-cerita'].includes(nextView)) {
@@ -151,6 +169,31 @@ export default function App() {
       const trimmed = next.slice(0, 20);
       saveStorage('bakaba_saved_stories', trimmed);
       return trimmed;
+    });
+
+    // Persist to local SQLite DB + download MP4 to local disk storage/videos/
+    const rawVideo = storyObj.video_url || '';
+    const remoteVideoUrl =
+      rawVideo && !rawVideo.startsWith('/local-api/') && !rawVideo.startsWith('blob:')
+        ? rawVideo.startsWith('http')
+          ? rawVideo
+          : cleanBaseUrl(apiBaseUrl)
+          ? cleanBaseUrl(apiBaseUrl) + rawVideo
+          : ''
+        : '';
+
+    saveStoryToDb(entry, remoteVideoUrl).then((res) => {
+      if (res?.localVideoUrl) {
+        setSavedStories((prev) => {
+          const next = prev.map((s) =>
+            s.id === entry.id && s.fullStory
+              ? { ...s, videoFile: res.videoFile, fullStory: { ...s.fullStory, video_url: res.localVideoUrl } }
+              : s
+          );
+          saveStorage('bakaba_saved_stories', next);
+          return next;
+        });
+      }
     });
   };
 
@@ -272,6 +315,9 @@ export default function App() {
         }
 
         upsertSavedStory(result, override?.coverImage);
+        if (result.video_url && result.story_id) {
+          cacheVideoFromUrl(result.story_id, fullAssetUrl(apiBaseUrl, result.video_url));
+        }
         openPlayer(result, false);
         return;
       } catch (_err) {
@@ -341,6 +387,9 @@ export default function App() {
         };
         setCurrentStory(updated);
         upsertSavedStory(updated); // Sync updated ending video into Cerita Tersimpan!
+        if (updated.video_url && updated.story_id) {
+          cacheVideoFromUrl(updated.story_id, fullAssetUrl(apiBaseUrl, updated.video_url));
+        }
         setActiveSceneIdx(allScenes.length - 1);
         setJumpToTime(lastSceneStart);
         setMoralFeedback(data.moral_feedback || null);
@@ -419,6 +468,9 @@ export default function App() {
       }
       if (job.status === 'done' && job.result) {
         upsertSavedStory(job.result);
+        if (job.result.video_url && job.result.story_id) {
+          cacheVideoFromUrl(job.result.story_id, fullAssetUrl(apiBaseUrl, job.result.video_url));
+        }
         openPlayer(job.result, false);
       } else if (job.status === 'error') {
         showToast(`Proses terakhir gagal: ${job.error || 'unknown'}`);
@@ -434,6 +486,9 @@ export default function App() {
         );
         if (result) {
           upsertSavedStory(result);
+          if (result.video_url && result.story_id) {
+            cacheVideoFromUrl(result.story_id, fullAssetUrl(apiBaseUrl, result.video_url));
+          }
           openPlayer(result, false);
         }
       }
@@ -448,6 +503,21 @@ export default function App() {
       return;
     }
     handleGenerate({ title: st.title, text: st.summary, coverImage: st.image });
+  };
+
+  const handleDeleteSavedStory = (st) => {
+    setSavedStories((prev) => {
+      const next = prev.filter((item) => item.id !== st.id);
+      saveStorage('bakaba_saved_stories', next);
+      return next;
+    });
+    deleteCachedVideo(st.id);
+    deleteStoryFromDb(st.id);
+    if (currentStory && (currentStory.story_id === st.id || currentStory.title === st.title)) {
+      setCurrentStory(null);
+      if (view === 'player') navigate('studio');
+    }
+    showToast(`Cerita "${st.title}" dihapus.`);
   };
 
   if (view === 'landing') {
@@ -472,6 +542,7 @@ export default function App() {
           onNewStory={resetToNewStory}
           savedStories={savedStories}
           onPlayStory={handlePlaySavedStory}
+          onDeleteStory={handleDeleteSavedStory}
         />
 
         <div className="flex-1 flex flex-col min-w-0">

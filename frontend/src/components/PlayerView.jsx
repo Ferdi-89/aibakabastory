@@ -1,5 +1,6 @@
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import { fullAssetUrl } from '../services/kabaApi';
+import { getCachedVideoBlobUrl, cacheVideoFromUrl } from '../services/videoCache';
 
 export default function PlayerView({
   story,
@@ -19,6 +20,43 @@ export default function PlayerView({
   onBackToStudio,
 }) {
   const videoRef = useRef(null);
+  const [resolvedVideoUrl, setResolvedVideoUrl] = useState('');
+  const [videoError, setVideoError] = useState(false);
+
+  // Prefer locally cached IndexedDB Blob so Cerita Tersimpan stays playable offline!
+  useEffect(() => {
+    let active = true;
+    let createdBlobUrl = null;
+    setVideoError(false);
+
+    if (!story?.video_url) {
+      setResolvedVideoUrl('');
+      return () => {};
+    }
+
+    const remoteUrl = fullAssetUrl(apiBaseUrl, story.video_url);
+
+    (async () => {
+      const cached = await getCachedVideoBlobUrl(story.story_id);
+      if (!active) {
+        if (cached) URL.revokeObjectURL(cached);
+        return;
+      }
+      if (cached) {
+        createdBlobUrl = cached;
+        setResolvedVideoUrl(cached);
+      } else {
+        setResolvedVideoUrl(remoteUrl);
+        // Opportunistically cache in background while live
+        cacheVideoFromUrl(story.story_id, remoteUrl);
+      }
+    })();
+
+    return () => {
+      active = false;
+      if (createdBlobUrl) URL.revokeObjectURL(createdBlobUrl);
+    };
+  }, [story?.story_id, story?.video_url, apiBaseUrl]);
 
   useEffect(() => {
     if (jumpToTime == null || !videoRef.current) return;
@@ -34,13 +72,13 @@ export default function PlayerView({
       v.addEventListener('loadedmetadata', handleMeta, { once: true });
       return () => v.removeEventListener('loadedmetadata', handleMeta);
     }
-  }, [jumpToTime, story?.video_url, onClearJumpToTime]);
+  }, [jumpToTime, resolvedVideoUrl, onClearJumpToTime]);
 
   if (!story) return null;
 
   const scenes = story.scenes || [];
   const activeScene = scenes[activeSceneIdx] || scenes[0] || {};
-  const videoUrl = story.video_url ? fullAssetUrl(apiBaseUrl, story.video_url) : '';
+  const videoUrl = resolvedVideoUrl;
   const isVertical = story.aspect_ratio === '9:16';
 
   // Aggregate unique idioms across story scenes so viewers can inspect them anytime
@@ -138,15 +176,24 @@ export default function PlayerView({
             isVertical ? 'max-w-xs aspect-[9/16]' : 'max-w-4xl aspect-video'
           }`}
         >
-          {videoUrl ? (
+          {videoUrl && !videoError ? (
             <video
               ref={videoRef}
               src={videoUrl}
               controls
               playsInline
               onTimeUpdate={handleTimeUpdate}
+              onError={() => setVideoError(true)}
               className="w-full h-full object-contain bg-black"
             />
+          ) : videoError ? (
+            <div className="w-full h-full flex flex-col items-center justify-center text-center p-6 bg-light-surface-container-low text-light-on-surface">
+              <span className="material-symbols-outlined text-[42px] text-light-primary mb-2">videocam_off</span>
+              <div className="font-headline font-bold text-[18px]">Video dari Sesi Sebelumnya Sudah Berakhir</div>
+              <p className="text-[13px] text-light-on-surface-variant max-w-md mt-1.5 leading-relaxed">
+                Video ini dibuat pada sesi Studio AI sebelumnya yang sudah terputus. Mulai sesi baru lalu buat ulang cerita ini — video berikutnya akan otomatis tersimpan di perangkatmu agar tetap bisa ditonton kapan saja.
+              </p>
+            </div>
           ) : (
             <img
               src={fullAssetUrl(apiBaseUrl, activeScene.image_url) || '/images/gen_pantai_air_manis.jpg'}

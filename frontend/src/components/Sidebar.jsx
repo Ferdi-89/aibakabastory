@@ -6,6 +6,7 @@ export default function Sidebar({
   onNewStory,
   savedStories,
   onPlayStory,
+  onDeleteStory,
 }) {
   return (
     <aside
@@ -110,12 +111,12 @@ export default function Sidebar({
           ) : (
             <ul id="savedStoriesList" className="flex flex-col gap-1">
               {savedStories.slice(0, 6).map((st) => (
-                <li key={st.id}>
+                <li key={st.id} className="group flex items-center gap-1">
                   <button
                     type="button"
                     title={st.title}
                     onClick={() => onPlayStory(st)}
-                    className={`w-full py-2 rounded-full flex items-center gap-2.5 text-[13px] font-bold text-light-on-surface hover:bg-light-surface-container transition-colors text-left ${
+                    className={`flex-1 min-w-0 py-2 rounded-full flex items-center gap-2.5 text-[13px] font-bold text-light-on-surface hover:bg-light-surface-container transition-colors text-left ${
                       collapsed ? 'justify-center px-0' : 'px-3.5'
                     }`}
                   >
@@ -124,6 +125,20 @@ export default function Sidebar({
                     </span>
                     {!collapsed && <span className="truncate">{st.title}</span>}
                   </button>
+                  {!collapsed && onDeleteStory && (
+                    <button
+                      type="button"
+                      aria-label={`Hapus ${st.title}`}
+                      title="Hapus cerita"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onDeleteStory(st);
+                      }}
+                      className="w-7 h-7 rounded-full flex items-center justify-center text-light-outline opacity-60 group-hover:opacity-100 hover:bg-pastel-rose hover:text-on-pastel-rose transition-all shrink-0"
+                    >
+                      <span className="material-symbols-outlined text-[16px]">delete</span>
+                    </button>
+                  )}
                 </li>
               ))}
             </ul>

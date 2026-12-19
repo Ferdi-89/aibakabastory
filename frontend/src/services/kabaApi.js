@@ -16,7 +16,13 @@ export function apiEndpoint(baseUrl, path) {
 
 export function fullAssetUrl(baseUrl, path) {
   if (!path) return '';
-  if (path.startsWith('/images/') || path.startsWith('images/') || path.startsWith('data:')) {
+  if (
+    path.startsWith('/local-api/') ||
+    path.startsWith('/images/') ||
+    path.startsWith('images/') ||
+    path.startsWith('data:') ||
+    path.startsWith('blob:')
+  ) {
     return path.startsWith('images/') ? '/' + path : path;
   }
   const target = path.startsWith('http') ? path : cleanBaseUrl(baseUrl) + path;
