@@ -32,9 +32,7 @@
       <input id="apiUrl" type="text" size="55" value="https://fsaxj-136-117-226-34.free.pinggy.net" placeholder="https://xxxx.free.pinggy.net" />
     </label>
     <button onclick="checkHealth()">Cek /api/health</button>
-    <button onclick="loadPresets()">Ambil /api/presets (Malin Kundang ~45 dtk)</button>
     <pre id="healthOut"></pre>
-    <div id="presetsList"></div>
   </fieldset>
 
   <br />
@@ -58,8 +56,8 @@
     <br />
     <label>Tipe Animasi:
       <select id="animationType">
-        <option value="storyteller_cartoon" selected>Kartun 2D Multi-Shot + Tukang Kaba Ukiran Minang (~25-40 dtk)</option>
-        <option value="storybook_slide">Storybook 2D Cepat (Tanpa Host Pojok, ~15 dtk)</option>
+        <option value="storyteller_cartoon" selected>Kartun 2D FLUX Multi-Shot + Tukang Kaba Ukiran Minang (~45-65 dtk)</option>
+        <option value="storybook_slide">Storybook 2D FLUX Cepat (Tanpa Host Pojok, ~25 dtk)</option>
       </select>
     </label>
     &nbsp;
@@ -275,7 +273,7 @@
       const status = document.getElementById("statusText");
       const btn = document.getElementById("btnGen");
       btn.disabled = true;
-      status.textContent = " Memeriksa cerita & merender Kartun 2D Multi-Shot + Tukang Kaba Ukiran Minang (~25-45 detik)...";
+      status.textContent = " Memeriksa cerita & merender Kartun 2D FLUX.1-schnell + Character Bible + Tukang Kaba (~45-65 detik di A100)...";
       try {
         const payload = {
           story_title: document.getElementById("storyTitleInput").value.trim(),
