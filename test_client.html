@@ -58,18 +58,25 @@
     <br />
     <label>Tipe Animasi:
       <select id="animationType">
-        <option value="ai_animation" selected>Full 2D Hand-Drawn AI Animation (CogVideoX1.5 16fps — A100, ~3-5 mnt)</option>
-        <option value="storybook_slide">Storybook 2D Cepat (Ken Burns ~15 dtk)</option>
+        <option value="storyteller_cartoon" selected>Kartun 2D Multi-Shot + Tukang Kaba Ukiran Minang (~25-40 dtk)</option>
+        <option value="storybook_slide">Storybook 2D Cepat (Tanpa Host Pojok, ~15 dtk)</option>
       </select>
     </label>
     &nbsp;
     <label>Rasio Video:
       <select id="aspectRatio">
-        <option value="16:9" selected>16:9 (Landscape — Rumah Gadang & Medan Luas)</option>
-        <option value="9:16">9:16 (Portrait TikTok / Reels)</option>
+        <option value="16:9" selected>16:9 Landscape (Tukang Kaba di Kanan Bawah)</option>
+        <option value="9:16">9:16 Portrait Reels/TikTok (Tukang Kaba di Kiri Bawah)</option>
       </select>
     </label>
     <br /><br />
+    <label>Narator &amp; Suara Tukang Kaba:
+      <select id="narratorCharacter">
+        <option value="datuak" selected>Datuak (Pria Minang • Saluak &amp; Suara Dewasa Hangat)</option>
+        <option value="bundo">Bundo Kanduang (Wanita Minang • Tikuluak &amp; Suara Wanita Lembut)</option>
+      </select>
+    </label>
+    &nbsp;
     <label>Dialek:
       <select id="dialect">
         <option value="pesisir" selected>Pesisir (Padang / Air Manis)</option>
@@ -85,13 +92,6 @@
         <option value="4">4 Adegan (~35 detik)</option>
         <option value="6">6 Adegan (~55 detik)</option>
         <option value="2">2 Adegan (~18 detik, cepat)</option>
-      </select>
-    </label>
-    &nbsp;
-    <label>Suara TTS:
-      <select id="voiceEngine">
-        <option value="edge_warm" selected>edge_warm (Narator Hangat & Jelas - Rekomendasi)</option>
-        <option value="mms_min">mms_min (Meta Minang CPU - Fixed Spasi)</option>
       </select>
     </label>
     &nbsp;
@@ -275,14 +275,14 @@
       const status = document.getElementById("statusText");
       const btn = document.getElementById("btnGen");
       btn.disabled = true;
-      status.textContent = " Memeriksa cerita & merender Full 2D AI Animation di A100 (~3-5 menit untuk 5 adegan, mohon ditunggu)...";
+      status.textContent = " Memeriksa cerita & merender Kartun 2D Multi-Shot + Tukang Kaba Ukiran Minang (~25-45 detik)...";
       try {
         const payload = {
           story_title: document.getElementById("storyTitleInput").value.trim(),
           story_input: document.getElementById("storyInput").value.trim(),
           dialect: document.getElementById("dialect").value,
           kato_mode: "auto",
-          voice_engine: document.getElementById("voiceEngine").value,
+          narrator_character: document.getElementById("narratorCharacter").value,
           animation_type: document.getElementById("animationType").value,
           aspect_ratio: document.getElementById("aspectRatio").value,
           num_scenes: parseInt(document.getElementById("numScenes").value, 10),
@@ -477,7 +477,7 @@
           body: JSON.stringify({
             story_id: currentStory.story_id,
             choice_id: choiceId,
-            voice_engine: document.getElementById("voiceEngine").value,
+            narrator_character: currentStory.narrator_character || document.getElementById("narratorCharacter").value,
             animation_type: currentStory.animation_type || document.getElementById("animationType").value,
             aspect_ratio: currentStory.aspect_ratio || document.getElementById("aspectRatio").value,
             auto_render_video: true,
