@@ -1128,10 +1128,10 @@ SCENE_BANK = [
         "kato": "Kato Mandata", "mood": "syahdu",
         "idioms": [{"word": "baso", "meaning": "Bahasa dan sopan santun dalam bertutur kata."}],
         "d": {
-            "agam": "Sitti Nurbaya jo Samsulbahri basabuik luruih bana soal maso depan mareka di rumah.",
+            "agam": "Sitti Nurbaya jo Samsulbahri bakato luruih bana soal maso depan mareka di rumah.",
             "tanah_datar": "Sitti Nurbaya jo Samsulbahri baolah rundiangan luruih soal nasib isuak di rumah nagari.",
             "limapuluh_kota": "Sitti Nurbaya jo Samsulbahri bacerito elok-elok soal maso depan basamo di rumah.",
-            "pesisir": "Sitti Nurbaya jo Samsulbahri basabuik jujur soal cita-cita mareka di rumah tapi pantai.",
+            "pesisir": "Sitti Nurbaya jo Samsulbahri bakato jujur soal cita-cita mareka di rumah tapi pantai.",
         },
     },
 

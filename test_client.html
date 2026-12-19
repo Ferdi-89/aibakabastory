@@ -85,14 +85,7 @@
       </select>
     </label>
     &nbsp;
-    <label>Jumlah Adegan:
-      <select id="numScenes">
-        <option value="5" selected>5 Adegan (~40-50 detik)</option>
-        <option value="4">4 Adegan (~35 detik)</option>
-        <option value="6">6 Adegan (~55 detik)</option>
-        <option value="2">2 Adegan (~18 detik, cepat)</option>
-      </select>
-    </label>
+    <label>Jumlah Adegan: <b>Otomatis oleh AI (5–9 babak)</b></label>
     &nbsp;
     <label>
       <input id="enableBranching" type="checkbox" checked /> Aktifkan Cabang Kato Nan Ampek
@@ -362,7 +355,7 @@
           narrator_character: document.getElementById("narratorCharacter").value,
           animation_type: document.getElementById("animationType").value,
           aspect_ratio: document.getElementById("aspectRatio").value,
-          num_scenes: parseInt(document.getElementById("numScenes").value, 10),
+          num_scenes: 0,
           enable_branching: document.getElementById("enableBranching").checked,
           auto_render_video: true,
         };
