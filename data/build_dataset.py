@@ -211,15 +211,15 @@ SCENE_BANK = [
         },
     },
     {
-        "indo": "Mangkudun, adik Sabai, masih kecil sehingga Sabai maju membela kehormatan keluarganya.",
-        "names": ["Mangkudun", "Sabai"],
+        "indo": "Mangkutak, adik Sabai, masih kecil sehingga Sabai maju membela kehormatan keluarganya.",
+        "names": ["Mangkutak", "Sabai"],
         "kato": "Kato Mandaki", "mood": "tegang",
         "idioms": [{"word": "marwah", "meaning": "Kehormatan dan harga diri keluarga serta kaum."}],
         "d": {
-            "agam": "Mangkudun, adiak Sabai, masih ketek bana sahinggo Sabai maju barani mambela marwah kaluarganyo di kampuang.",
-            "tanah_datar": "Mangkudun, adiak Sabai, masih ketek umuanyo mako Sabai tagak barani manjago marwah kaum di nagari.",
-            "limapuluh_kota": "Mangkudun, adiak Sabai, ketek lai umuanyo jadi Sabai maju mambela harga diri basamo kaluarga awak.",
-            "pesisir": "Mangkudun, adiak Sabai, masih ketek bana maka Sabai tampil di muko mambela kehormatan kaluarganyo.",
+            "agam": "Mangkutak, adiak Sabai, masih ketek bana sahinggo Sabai maju barani mambela marwah kaluarganyo di kampuang.",
+            "tanah_datar": "Mangkutak, adiak Sabai, masih ketek umuanyo mako Sabai tagak barani manjago marwah kaum di nagari.",
+            "limapuluh_kota": "Mangkutak, adiak Sabai, ketek lai umuanyo jadi Sabai maju mambela harga diri basamo kaluarga awak.",
+            "pesisir": "Mangkutak, adiak Sabai, masih ketek bana maka Sabai tampil di muko mambela kehormatan kaluarganyo.",
         },
     },
     {
