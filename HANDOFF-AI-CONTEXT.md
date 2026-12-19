@@ -1,25 +1,24 @@
-# KabaAI (`aibakabastory`) — AI Context Handoff (v9.2)
+# KabaAI (`aibakabastory`) — AI Context Handoff (v10, Branch `training`)
 
 > **Cara Pakai untuk Melanjutkan di Gemini / Antigravity Lain:**
-> - **Di Antigravity / IDE Agent:** `git pull origin reza`, lalu kirim prompt ini:
->   > *"Baca `HANDOFF-AI-CONTEXT.md` sebagai konteks utama proyek KabaAI ini. Patuhi seluruh arsitektur v9.2, kontrak API, daftar hal yang dilarang diulang, dan aturan kerja di dalamnya. Setelah selesai baca, konfirmasi singkat dan tanyakan apa yang mau kita lanjutkan."*
-> - **Di Gemini Web (`gemini.google.com`):** Upload/attach file `HANDOFF-AI-CONTEXT.md` ini di awal chat baru beserta file yang ingin diedit (misal `colab/02_serve_kaba_backend.ipynb` atau `test_client.html`).
+> - **Di Antigravity / IDE Agent:** pastikan berada di branch **`training`**, lalu kirim prompt:
+>   > *"Baca `HANDOFF-AI-CONTEXT.md` sebagai konteks utama proyek KabaAI v10. Patuhi seluruh arsitektur v10 (2.5D Hybrid Cutout/Puppet), kontrak API, daftar hal yang dilarang diulang, dan aturan kerja di dalamnya."*
 
 ---
 
 ## 1. Gambaran Proyek & Batasan Hackathon
 
-- **Nama Proyek:** **KabaAI (`aibakabastory`)** — Platform Generative AI interaktif yang mengubah judul atau alur cerita menjadi **video animasi kartun 2D 24 FPS bertema Budaya Minangkabau (*Bakaba*)**, lengkap dengan **Host Tukang Kaba berbingkai Ukiran Minang**, **lip-sync audio real**, **dialek Luhak Nan Tigo**, **cabang interaktif *Kato Nan Ampek***, dan **Cultural X-Ray**.
+- **Nama Proyek:** **KabaAI (`aibakabastory`)** — Platform Generative AI interaktif yang mengubah judul atau alur cerita menjadi **video animasi 2.5D Hybrid Cutout/Puppet 24 FPS bertema Budaya Minangkabau (*Bakaba*)**, lengkap dengan **latar 2.5D Toon (FLUX background-only + Depth parallax)**, **karakter 2D Skeletal Puppet berkostum Minang**, **Floating Cultural Info Cards**, **Host Tukang Kaba berbingkai Ukiran Minang**, **lip-sync & subtitle per kata (`WordBoundary`)**, **dialek Luhak Nan Tigo**, **cabang interaktif *Kato Nan Ampek***, dan **Cultural X-Ray presisi**.
 - **Tema Hackathon:** *Inovasi Kecerdasan Buatan untuk Meningkatkan Literasi dan Pelestarian Budaya Minangkabau*.
-- **GitHub Repo:** `https://github.com/Ferdi-89/aibakabastory` — branch kerja aktif: **`reza`** (base commit terakhir: `dcb0db9`).
+- **Branch Kerja Aktif:** **`training`** (bercabang dari `120836b` di `origin/reza`).
 - **Batasan Wajib:**
-  - **Rp 0 API Key Berbayar** — 100% open-source berjalan di **Google Colab Pro** (teman memiliki akses **A100 40GB**, **L4 24GB**, dan **G4 RTX PRO 6000 96GB**, ~400 Compute Units).
-  - **Laptop Klien Low-Spec ("laptop kentang")** — semua inferensi AI wajib berjalan di Colab; laptop lokal hanya menjalankan proxy ringan (`local_proxy.py`) & browser.
-  - **Frontend Final (`Vite + React + Tailwind`)** sengaja belum dipoles 100% karena aturan hackathon (bagian FE akan dibangun saat sesi offline); saat ini pakai `test_client.html` polos hanya untuk menguji semua fitur backend.
+  - **Rp 0 API Key Berbayar** — 100% open-source berjalan di **Google Colab A100 (40GB/80GB)** (fallback L4/T4).
+  - **Laptop Klien Low-Spec** — semua inferensi AI berjalan di Colab; laptop lokal hanya menjalankan `local_proxy.py` & browser.
+  - **Frontend Final (`Vite + React + Tailwind`)** dibangun saat sesi offline; saat ini pakai `test_client.html` polos untuk menguji semua fitur backend.
 
 ---
 
-## 2. Arsitektur Aktif Final (v9.2)
+## 2. Arsitektur Aktif Final (v10)
 
 ```
 User Input (Judul Cerita / Alur Manual)
@@ -28,34 +27,40 @@ User Input (Judul Cerita / Alur Manual)
    │     └─ Jika data publik tidak cukup -> return `insufficient_data` -> fallback textarea manual
    │
    ├─► TAHAP 1: Base Qwen2.5-VL-7B (`disable_adapter()`)
-   │     └─ Susun 2–6 adegan kronologis 100% setia cerita asli + `character_bible` Melayu-Minang
-   │        + `setting_type` dinamis + `visual_prompt_en` + `motion_prompt_en` aktif (15–25 kata)
+   │     └─ Susun 2–6 adegan kronologis (12–22 kata/adegan) + `characters` (cast & kostum Minang)
+   │        + `setting_type` + `bg_prompt_en` (positif, tanpa manusia) + `stage_actors` (koreografi puppet)
    │
-   ├─► TAHAP 2: Fine-Tuned QLoRA Bakaba (`enable_adapter()`, hasil Notebook 01 v9 — 200 sampel)
-   │     └─ Terjemahkan & gayakan narasi tiap adegan ke Baso Minangkabau (dialek Agam / Tanah Datar /
-   │        Limapuluh Kota / Pesisir) + Kato Nan Ampek + idioms tanpa mengubah jalan cerita
+   ├─► TAHAP 2: Fine-Tuned QLoRA Bakaba v10 (`enable_adapter()`) + RAG Kamus Mini Minang
+   │     ├─ Prompt & skema JSON 100% sinkron dengan `build_dataset.py` v10
+   │     ├─ Injeksi pasangan kata `minang_glossary` (`dialect_overrides` + `general`)
+   │     ├─ Terjemahkan narasi tiap adegan & `branch_choice` ke dialek Agam / Tanah Datar /
+   │     │  Limapuluh Kota / Pesisir + Kato Nan Ampek
+   │     └─ Minang Quality Gate (deteksi kemiripan dgn Indo > 0.85 -> retry 1x dengan hint dialek)
    │
-   ├─► TAHAP 3: Visual & True 24 FPS Animation Engine
-   │     ├─ Keyframe: `YuCollection/FLUX.1-schnell-Diffusers` (ungated, 4-step, T5-XXL 256 token,
-   │     │            ~13 dtk/adegan di A100) — gaya 100% Flat 2D Vector Cartoon (serasi Bundo/Datuak),
-   │     │            pakaian Melayu-Minang eksplisit (anti-China), full-body + headroom (anti kepala kepotong)
-   │     ├─ Animasi : `Wan-AI/Wan2.2-TI2V-5B-Diffusers` (ungated, 81 frame @ 24 FPS, 832×480 / 480×832,
-   │     │            ~36 dtk/adegan di A100) — karakter berjalan di tanah, masuk rumah, berinteraksi!
-   │     └─ Cultural X-Ray: Qwen2.5-VL vision encoder (di-freeze saat fine-tune) deteksi koordinat objek adat
+   ├─► TAHAP 3: 2.5D Toon Background + Depth Parallax + Cultural X-Ray
+   │     ├─ Background: `FLUX.1-schnell` Native HD (`1024×576` / `576×1024`, 4-step, background-only,
+   │     │              100% prompt positif `< 160` kata agar tak terpotong T5-XXL 256 token!)
+   │     ├─ Depth Map : `depth-anything/Depth-Anything-V2-Small-hf` (paralaks 2.5D backward warp,
+   │     │              fallback aman ke top-locked Ken Burns jika gagal load)
+   │     └─ Cultural X-Ray: Base `Qwen2.5-VL-7B` (`disable_adapter()`) deteksi aset latar +
+   │                        koordinat eksak busana karakter puppet!
    │
-   ├─► TAHAP 4: Voiceover + Video Compositor 24 FPS (FFmpeg + Pillow 2x Supersampled)
-   │     ├─ Voice (TEPAT 2 suara terkurasi, 1 per narator + phonetic respelling Minang):
-   │     │    • `datuak` -> `id-ID-ArdiNeural` (`rate="-6%"`, `pitch="-3Hz"`, pria dewasa hangat)
-   │     │    • `bundo`  -> `id-ID-GadisNeural` (`rate="-6%"`, `pitch="+2Hz"`, wanita lembut)
-   │     ├─ Host Tukang Kaba Pojok (bingkai Ukiran Minang: Pucuak Rabuang + Kaluak Paku + Gonjong + Marawa):
-   │     │    • Posisi otomatis: `9:16` -> **Kiri Bawah** | `16:9` -> **Kanan Bawah**
-   │     │    • Animasi real: Lip-sync dari Audio RMS envelope per frame, kedip mata, alis ikut mood,
-   │     │      anggukan halus, gestur tangan bercerita, indikator gelombang suara emas
-   │     ├─ Subtitle Viral (putih tebal + kuning kata aktif + merah kata kunci + terjemahan Indo) di zona aman
-   │     └─ Kartu Penutup Infografis Budaya (3.2 dtk ala `@logika.kampung`: 1-2-3 + Gonjong + Petatah-Petitih)
+   ├─► TAHAP 4: 2D Skeletal Puppet Engine (24 FPS) + Voiceover + Video Compositor
+   │     ├─ Puppet Rigging (PIL 2x Supersampled, gaya bean-body outline hitam tebal ala Vernalta/@logika.kampung):
+   │     │    • 8 kostum Minang (`pemuda_minang`, `saudagar`, `bundo`, `datuak`, `gadis`, `anak_daro`, `pendekar`, `warga`)
+   │     │    • 10 aksi (`walk_in`, `walk_across`, `talk`, `wave`, `bow`, `point`, `angry`, `sad_kneel`, `celebrate`, `reconcile_hug`)
+   │     │    • 5 ekspresi (`happy`, `neutral`, `sad`, `angry`, `surprised`), auto-blink, lip-sync, bayangan lantai
+   │     ├─ Floating Cultural Info Cards (kotak putih outline hitam pop-up Kato Nan Ampek & Idiom)
+   │     ├─ Mood Particles (`syahdu`, `ceria`, `tegang`)
+   │     ├─ Voice (TEPAT 2 suara kurasi + fonetik Minang ~80+ kata + `WordBoundary` sync):
+   │     │    • `datuak` -> `id-ID-ArdiNeural` (`rate="-6%"`, `pitch="-3Hz"`)
+   │     │    • `bundo`  -> `id-ID-GadisNeural` (`rate="-6%"`, `pitch="+2Hz"`)
+   │     ├─ Host Tukang Kaba Pojok (bingkai Ukiran Minang: `9:16` Kiri Bawah | `16:9` Kanan Bawah)
+   │     ├─ Subtitle Viral sinkron per kata (`WordBoundary`, putih tebal + kuning aktif + merah idiom + terjemahan Indo)
+   │     └─ Kartu Penutup Infografis Budaya (3.2 dtk)
    │
    └─► Networking Anti-Blokir & Anti-Timeout
-         ├─ Colab: FastAPI + Uvicorn (explicit asyncio loop untuk Python 3.13) + Pinggy.io SSH Port 443
+         ├─ Colab: FastAPI + Uvicorn (`asyncio.new_event_loop()` Python 3.13) + Pinggy.io SSH Port 443
          ├─ Async Job Queue: `/api/generate-async`, `/api/branch-async`, `/api/jobs/{job_id}`, `/api/jobs/latest`
          └─ Laptop Klien: `python local_proxy.py` (`http://localhost:5500/test_client.html`) injeksi `X-Pinggy-No-Screen: true`
 ```
@@ -66,23 +71,22 @@ User Input (Judul Cerita / Alur Manual)
 
 | File | Fungsi | Status |
 | :--- | :--- | :--- |
-| `data/minang_kb.json` | Knowledge Base Budaya Minang terverifikasi: 4 dialek, Kato Nan Ampek, 20 petatah-petitih, 16 aset budaya, phonetic map TTS | Final & Stabil |
-| `data/build_dataset.py` | Generator dataset fine-tuning QLoRA (40 `generate_story` + 80 `branch_continue` + 80 `bakaba_translate_scene`) | v9 (200 baris) |
-| `data/dataset_bakaba.jsonl` | Dataset siap latih 200 baris (semua JSON assistant tervalidasi) | v9 (200 baris) |
-| `colab/01_finetune_bakaba_unsloth.ipynb` | Fine-tuning `Qwen2.5-VL-7B` (A100) / `3B` (T4) dengan `finetune_vision_layers=False`. Otomatis unduh `dataset_bakaba.jsonl` v9 dari GitHub branch `reza`. | **Jalankan #1 (~4–5 mnt di A100)** |
-| `colab/02_serve_kaba_backend.ipynb` | Backend Server v9.2 lengkap (2-Stage LLM + FLUX Flat 2D + Wan2.2 24fps + Tukang Kaba + Async Jobs + Pinggy) | **Jalankan #2 (Fresh Runtime A100)** |
-| `colab/03_train_minang_visual_lora_a100.ipynb` | Trainer SDXL Visual LoRA (peninggalan v4–v7) | **DEPRECATED — TIDAK PERLU DIJALANKAN LAGI** (digantikan FLUX + Wan2.2) |
-| `local_proxy.py` | Local static + reverse proxy port `5500` (bypass layar Caution Pinggy & CORS, dukung HTTP Range video) | Aktif dipakai di laptop penguji |
-| `test_client.html` | HTML tester polos (riset Wikipedia + fallback manual, Datuak/Bundo, 16:9/9:16, 40x retry polling, tombol Ambil Job Terakhir, pin X-Ray default hidden) | v9.1 Aktif |
-| `BLUEPRINT-HACKATHON-MINANG-AI.md` & `KONSEP-FINAL-KABAAI-HACKATHON.md` | Dokumen arsitektur & bahan pitching hackathon | Referensi |
+| `data/minang_kb.json` | KB Budaya Minang v2.0: 4 dialek, Kato Nan Ampek, 20 petatah-petitih, 16 aset budaya, **RAG `minang_glossary` (~150+ kata)**, **fonetik TTS (~80+ kata)** | v2.0 Aktif |
+| `data/build_dataset.py` | Generator & validator dataset v10 (`bakaba_translate_scene` + `bakaba_branch_stylize` — 4 dialek nyata, lintas-domain) | v10 Aktif |
+| `data/dataset_bakaba.jsonl` | Dataset siap latih ~260+ baris (tervalidasi JSON, 0 duplikasi dialek, nama tokoh terjaga) | v10 Aktif |
+| `colab/01_finetune_bakaba_unsloth.ipynb` | Fine-tuning `Qwen2.5-VL-7B` (A100) / `3B` (T4/L4), `SFTConfig`, *response-only loss*, 90/10 Train/Val split, uji OOD | **Jalankan #1 (~5–7 mnt di A100)** |
+| `colab/02_serve_kaba_backend.ipynb` | Backend Server v10 (2-Stage + RAG + FLUX BG HD + Depth Parallax + 2D Puppet + WordBoundary + Pinggy) | **Jalankan #2 (~35–45 dtk/video)** |
+| `colab/03_train_minang_visual_lora_a100.ipynb` | Trainer SDXL Visual LoRA (peninggalan v4–v7) | **DEPRECATED** |
+| `local_proxy.py` | Local static + reverse proxy port `5500` | Aktif |
+| `test_client.html` | HTML tester polos v10 (`puppet_25d` / `fast_storybook`, `localStorage` URL Pinggy, pin X-Ray default hidden) | v10 Aktif |
 
 ---
 
-## 4. Kontrak API Backend (FastAPI — Port 8000)
+## 4. Kontrak API Backend (FastAPI — v10.0, Port 8000)
 
-- **`GET /api/health`** — Status GPU, VRAM, status `vlm_model`, `keyframe_engine` (FLUX), `animation_engine` (Wan2.2), daftar narator (`datuak`, `bundo`).
-- **`POST /api/research-story`** — Body: `{"query": "Malin Kundang"}` → returns `{"status": "found", "matched_title", "source_name", "source_url", "summary"}` atau `{"status": "insufficient_data", "message"}`.
-- **`POST /api/generate-async`** *(utama, anti-timeout Pinggy 60 dtk)* — Body:
+- **`GET /api/health`** — Status GPU, VRAM, `version: "10.0"`, `vlm_model`, `keyframe_engine`, `animation_engine`, `depth_parallax_ready`, `rag_glossary_count`, `animation_modes: ["puppet_25d", "fast_storybook"]`, daftar narator (`datuak`, `bundo`).
+- **`POST /api/research-story`** — Body: `{"query": "Malin Kundang"}` → `found` atau `insufficient_data`.
+- **`POST /api/generate-async`** — Body:
   ```json
   {
     "story_title": "Malin Kundang",
@@ -90,61 +94,39 @@ User Input (Judul Cerita / Alur Manual)
     "dialect": "pesisir",
     "kato_mode": "auto",
     "narrator_character": "datuak",
-    "animation_type": "wan22_animation",
+    "animation_type": "puppet_25d",
     "aspect_ratio": "16:9",
     "num_scenes": 5,
     "enable_branching": true,
     "auto_render_video": true
   }
   ```
-  Returns `{"status": "queued", "job_id": "job_..."}` (atau `{"status": "insufficient_data", "need_manual_story": true}` langsung jika data publik belum cukup).
-- **`GET /api/jobs/{job_id}`** & **`GET /api/jobs/latest`** — Returns `{"job_id", "status": "queued|running|done|error", "progress": 0..100, "stage": "...", "result": {...}, "error": null}`.
-- **`POST /api/branch-async`** — Body: `{"story_id", "choice_id": "mandaki|sumbang", "narrator_character", "animation_type", "aspect_ratio", "auto_render_video": true}` → melanjut 1 adegan penutup + render ulang video MP4.
+  *(Alias lama `wan22_animation` dipetakan ke `puppet_25d`, `fast_cartoon` ke `fast_storybook` demi kompatibilitas.)*
+- **`GET /api/jobs/{job_id}`** & **`GET /api/jobs/latest`** — Status & hasil job async.
+- **`POST /api/branch-async`** — Body: `{"story_id", "choice_id": "mandaki|sumbang", "narrator_character", "animation_type", "aspect_ratio", "auto_render_video": true}`.
 - **`GET /api/kb`** — Data knowledge base (dialek, Kato Nan Ampek, petatah-petitih, aset budaya).
-- **`GET /assets/{filename}`** — Static file video `.mp4`, keyframe `.webp`, dan audio `.mp3`.
+- **`GET /assets/{filename}`** — Static file `.mp4`, `.webp`, dan `.mp3`.
 
 ---
 
-## 5. Daftar Bug Sudah Selesai & Pendekatan yang DITOLAK (**JANGAN DIULANG!**)
+## 5. Daftar Pendekatan yang DITOLAK (**JANGAN DIULANG!**)
 
-AI yang melanjutkan proyek ini **WAJIB** menghindari semua jebakan yang sudah terbukti gagal berikut:
-
-1. **JANGAN pakai `CogVideoX1.5-5B-I2V` / `CogVideoX-5b-I2V`:** Tangan karakter jadi *creepy*/distorsi, render sangat lambat (20+ menit di 1280×768), dan sering halusinasi alur (kapal tenggelam di adegan 1). Sudah diganti ke **`Wan-AI/Wan2.2-TI2V-5B-Diffusers`** (24fps, ~36 dtk/adegan di A100).
-2. **JANGAN pakai `SDXL Base 1.0` + `minang_visual_lora` untuk kartun:**
-   - CLIP SDXL punya batas keras **77 token** — meletakkan style/setting di depan memotong habis seluruh deskripsi tokoh sehingga gambar jadi kosong tanpa tokoh!
-   - LoRA foto Wikimedia (Notebook 03) pada `scale=1.0` membakar warna kartun jadi neon psikedelik & memunculkan kubah masjid/kuil Buddha.
-   - Sudah diganti ke **`YuCollection/FLUX.1-schnell-Diffusers`** (open/ungated, T5-XXL 256 token, ~13 dtk/shot di A100). *(Jangan pakai `black-forest-labs/FLUX.1-schnell` sebagai kandidat utama karena repo resmi itu `gated` dan butuh `HF_TOKEN`.)*
-3. **JANGAN pakai `facebook/mms-tts-min`:** Pelafalan Bahasa Minangnya tidak jelas di telinga user. User sudah mengunci **TEPAT 2 suara Edge-TTS saja**: `datuak` (`id-ID-ArdiNeural`) & `bundo` (`id-ID-GadisNeural`).
-4. **JANGAN paksa QLoRA Bakaba membuat JSON 5–6 adegan sendirian tanpa Stage 1 Base LLM:** QLoRA sempat *overfit* ke 2 adegan lama lalu jatuh ke fallback loop yang mengulang kalimat *"Alam takambang jadi guru"* berkali-kali. Pertahankan arsitektur **2-Tahap (`disable_adapter()` untuk Plot/JSON → `enable_adapter()` untuk Baso Minang Bakaba)**!
-5. **JANGAN tambahkan pre-generate preset Malin Kundang di Sel 7 atau shortcut hardcode `build_malin_kundang_5scenes`:** User tegas meminta **0% preset hardcode** — semua cerita wajib 100% live AI!
-6. **JANGAN pakai gaya realistis / oil painting / kata `"ornate crimson tunic"` / `"rural Sumatra"` / `"South Park"`:**
-   - `"rural Sumatra"` memaksa pantai berubah jadi hutan lebat.
-   - `"ornate crimson tunic"` membuat FLUX menggambar Hanfu China / kerah Shanghai.
-   - User ingin **100% Flat 2D Vector Cartoon** (garis hitam tebal, warna datar, serasi gaya Bundo Kanduang & Datuak) dengan busana Melayu-Minang eksplisit dan headroom luas agar kepala tidak terpotong.
-7. **JANGAN ubah tunnel ke `trycloudflare.com` atau SSH port 22 (`localhost.run`):** ISP rumahan user memblokir `*.trycloudflare.com`, dan Colab memblokir port 22. Pertahankan **Pinggy.io Port 443** + **`local_proxy.py`** + **Async Polling (`/api/generate-async`)** karena Pinggy Free memutus koneksi HTTP sinkron >60 detik (`HTTP 502`).
-8. **JANGAN lupa 3 fix runtime Colab Python 3.13 ini:**
-   - Baris #1 Sel 1 **wajib** `!pip install -q --upgrade "protobuf>=7.36.1" sentencepiece` *sebelum* `import google.colab` (mencegah error Protobuf gencode 7.36.1 vs runtime 6.33.6 pada T5/UMT5).
-   - Uvicorn di thread daemon **wajib** memakai `asyncio.new_event_loop()` + `uvicorn.Server(config).serve()` (mencegah konflik `nest_asyncio` + `loop_factory` Python 3.13).
-   - Cek hasil `wan_pipe(...).frames[0]` **wajib** pakai `wan_raw is not None and len(wan_raw) > 0` (bukan `if wan_raw:`, karena `wan_raw` berupa NumPy ndarray!).
+1. **JANGAN pakai `Wan2.2-TI2V-5B` / `CogVideoX1.5-5B-I2V` untuk animasi karakter kartun 2D:** Model video I2V open-source dilatih mayoritas video live-action/3D sehingga memicu wajah meleleh (*morphing*), tangan distorsi, klip terlalu pendek (3,4 dtk -> efek *ping-pong* jalan mundur), merusak posisi X-Ray, dan terlalu lambat (4–20 mnt) untuk demo lomba. Diganti ke **FLUX 2.5D Toon Background + 2D Skeletal Puppet Rigging Engine (24 FPS)**.
+2. **JANGAN masukkan kata larangan/negatif ke *positive prompt* FLUX** (`NO hanfu`, `zero mosques`, `zero umbrellas`, `NO photorealism`): pada diffusion model T5-XXL hal ini justru memicu munculnya objek terlarang & memotong batas 256 token!
+3. **JANGAN pakai `SDXL Base 1.0` + `minang_visual_lora`:** CLIP 77 token memotong deskripsi & LoRA foto membakar warna kartun.
+4. **JANGAN pakai `facebook/mms-tts-min`:** Pelafalan tidak jelas. Tetap kunci **TEPAT 2 suara Edge-TTS**: `datuak` (`id-ID-ArdiNeural`) & `bundo` (`id-ID-GadisNeural`).
+5. **JANGAN gunakan dataset dengan output dialek identik copy-paste** atau mencampur task JSON 2-adegan lama: gunakan dataset v10 yang 100% fokus Stage 2 dengan 4 dialek berbeda nyata + *response-only loss*.
+6. **JANGAN jalankan `detect_hotspots_vlm()` tanpa `disable_adapter()`:** QLoRA Bakaba dapat mengganggu format JSON koordinat X-Ray.
+7. **JANGAN paksa QLoRA membuat plot & JSON sendirian** atau tambahkan preset hardcode.
+8. **JANGAN ubah tunnel ke `trycloudflare.com` atau SSH port 22:** Pertahankan **Pinggy.io Port 443** + **`local_proxy.py`** + **Async Polling**.
+9. **JANGAN lupa 2 fix runtime Colab Python 3.13:**
+   - Baris #1 Sel 1 **wajib** `!pip install -q --upgrade "protobuf>=7.36.1" sentencepiece` *sebelum* `import google.colab`.
+   - Uvicorn di thread daemon **wajib** memakai `asyncio.new_event_loop()` + `uvicorn.Server(config).serve()`.
 
 ---
 
-## 6. Aturan Kerja Wajib dari User
+## 6. Aturan Kerja Wajib
 
-1. **JANGAN pernah `git commit` atau `git push` otomatis!** Selalu tunggu instruksi/verifikasi eksplisit dari user sebelum commit & push ke branch `reza`.
-2. **Planning Dulu Jika Diminta:** Saat user minta *"planning dulu"* atau *"audit dulu"*, jangan edit file kode apa pun sebelum user menyetujui rencana.
-3. **Preferensi UI/Output yang Sudah Dikunci:**
-   - Pin X-Ray di atas video **default HIDDEN** (`showPins = false`), baru muncul jika tombol diklik.
-   - Posisi Host Tukang Kaba **otomatis**: `9:16` di **Kiri Bawah**, `16:9` di **Kanan Bawah**, berbingkai **Ukiran Minang**.
-   - Pilihan narator **hanya 2** (`datuak` & `bundo`), masing-masing otomatis mengikat 1 suara terkurasi.
-   - Mendukung rasio **16:9 Landscape** dan **9:16 Portrait**.
-
----
-
-## 7. Status Terakhir & Langkah Selanjutnya
-
-- **Status Saat Ini:** Commit `dcb0db9` (v9.2) sudah di-push ke `origin/reza`. Log Colab A100 sudah membuktikan seluruh 6 adegan `2-Stage LLM` + `FLUX Flat 2D` (~13 dtk/adegan) + `Wan2.2 24fps` (~36 dtk/adegan) berjalan mulus tanpa OOM, dan bug 1 baris `wan_raw` NumPy di tahap akhir penggabungan MP4 sudah diperbaiki di `dcb0db9`.
-- **Langkah Selanjutnya:**
-  1. Verifikasi hasil tontonan video MP4 v9.2 (cek kelancaran animasi jalan/interaksi Wan2.2, ketepatan cerita, konsistensi kartun Flat 2D, pakaian Melayu-Minang, dan lip-sync Datuak/Bundo).
-  2. Jika ada detail kecil yang perlu dipoles (misal pacing animasi, detail wajah/baju karakter, atau kecepatan di G4 96GB / A100 40GB), perbaiki di `colab/02_serve_kaba_backend.ipynb`.
-  3. Saat sesi offline hackathon, bangun **Frontend Web Final (`Vite + React + Tailwind`)** yang mengonsumsi kontrak API di Bagian 4.
+1. **JANGAN pernah `git commit` atau `git push` otomatis!** Tunggu verifikasi & perintah eksplisit user.
+2. **Selalu bekerja di branch `training`**, dan jangan fallback diam-diam ke file dataset lama di branch `reza`.
+3. **Preferensi UI/Output terkunci:** X-Ray pin default *hidden* (`showPins = false`), Host Tukang Kaba otomatis (`9:16` Kiri Bawah, `16:9` Kanan Bawah), 2 narator (`datuak`/`bundo`), rasio `16:9` & `9:16`.

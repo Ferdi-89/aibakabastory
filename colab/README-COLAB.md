@@ -1,35 +1,46 @@
-# Panduan Cepat Menjalankan Google Colab A100 (3 Notebook Lengkap)
+# Panduan Cepat Menjalankan Google Colab A100 (KabaAI v10 — 2 Notebook Aktif)
 
-## 1. Upload Data Awal ke Google Drive (Akun A100)
-Buat folder **`MyDrive/KabaAI/data/`** di Google Drive, lalu upload:
-- `data/minang_kb.json`
-- `data/dataset_bakaba.jsonl`
-*(Opsional: jika punya foto pribadi Rumah Gadang / Baju Kurung Basiba / Suntiang, taruh di `MyDrive/KabaAI/visual_dataset_custom/` — Notebook 03 juga otomatis mengambil 20–30 foto autentik CC dari Wikimedia Commons).*
+> **Catatan:** Notebook **`03_train_minang_visual_lora_a100.ipynb`** sudah **DEPRECATED** dan tidak perlu dijalankan lagi (digantikan oleh **FLUX.1-schnell Background-Only + 2D Skeletal Puppet Engine**).
 
 ---
 
-## 2. Urutan Eksekusi di GPU A100 (40 GB)
+## 1. Siapkan Data di Google Drive
+Buat folder **`MyDrive/KabaAI/data/`**, lalu upload versi **v10** dari branch `training`:
+- `data/minang_kb.json` (v2.0 — termasuk `minang_glossary` RAG & `tts_phonetic_respelling` ~80+ kata)
+- `data/dataset_bakaba.jsonl` (v10 — ~260+ sampel 4 dialek berbeda nyata)
 
-### Langkah A — Fine-Tuning LLM *Bakaba* (`colab/01_finetune_bakaba_unsloth.ipynb`) — ~5 Menit
-1. Buka di Colab -> **Runtime -> A100 GPU** -> **Run all**.
-2. Output otomatis tersimpan ke Google Drive:
+*(Notebook 01 & 02 tidak akan menimpa file yang sudah ada di Drive kecuali `FORCE_REDOWNLOAD = True`. Jika file belum ada dan branch `training` belum di-push ke GitHub, sel loader akan langsung meminta `files.upload()` dari laptop.)*
+
+---
+
+## 2. Urutan Eksekusi di GPU A100 (40 GB / 80 GB)
+
+### Langkah A — Fine-Tuning QLoRA *Bakaba* v10 (`colab/01_finetune_bakaba_unsloth.ipynb`) — ~5–7 Menit
+1. Buka di Colab -> **Runtime -> Change runtime type -> A100 GPU** -> **Run all**.
+2. Notebook melatih **`Qwen2.5-VL-7B-Instruct`** (`finetune_vision_layers=False`, `SFTConfig`, *response-only loss*, 90/10 Train/Val split).
+3. Output otomatis tersimpan di Google Drive:
    - `MyDrive/KabaAI/adapters/qwen25_vl_7b_bakaba_lora/`
-   - `MyDrive/KabaAI/training_loss_curve.png` *(simpan untuk slide juri!)*
-3. Setelah selesai, **Disconnect and delete runtime**.
+   - `MyDrive/KabaAI/training_loss_curve.png` *(menampilkan kurva **Training Loss vs Validation Loss** untuk slide juri!)*
+4. Periksa **Sel 8** untuk memastikan hasil uji generalisasi 3 cerita baru (OOD) pada 2 dialek berbeda menghasilkan JSON valid dan kosakata dialek berbeda.
+5. Setelah selesai, **Disconnect and delete runtime**.
 
-### Langkah B — Training Visual LoRA Anti-Halusinasi Jawa (`colab/03_train_minang_visual_lora_a100.ipynb`) — ~8–10 Menit
-1. Buka di Colab -> **Runtime -> A100 GPU** -> **Run all**.
-2. Otomatis mengumpulkan foto autentik Rumah Gadang Bagonjong, Istano Pagaruyung, Baju Kurung Basiba, Suntiang, & Rangkiang lalu melatih **SDXL Minang Cultural LoRA** (`500 steps`, `bf16`).
-3. Output otomatis tersimpan ke Google Drive:
-   - `MyDrive/KabaAI/adapters/minang_visual_lora/pytorch_lora_weights.safetensors`
-   - `MyDrive/KabaAI/visual_lora_before_after.png` *(bukti komparasi SDXL Biasa vs SDXL + Minang LoRA untuk juri!)*
-4. Setelah selesai, **Disconnect and delete runtime**.
-
-### Langkah C — Server Backend v5 (`colab/02_serve_kaba_backend.ipynb`) — Full 2D AI Animation di A100!
-1. Buka di Colab -> **Runtime -> A100 GPU** -> **Run all**.
+### Langkah B — Server Backend v10 (`colab/02_serve_kaba_backend.ipynb`) — ~35–45 Detik per Video!
+1. Buka di Colab (Fresh Runtime) -> **Runtime -> A100 GPU** -> **Run all**.
 2. Notebook otomatis memuat:
-   - **`Qwen2.5-VL-7B + QLoRA Bakaba`** (sekaligus *Scene Director*: membuat `visual_prompt_en` + `motion_prompt_en` yang 100% terikat medan area & cerita)
-   - **`SDXL 24-step (CFG=7.5 Anti-Kota & Anti-Jawa) + Minang Visual LoRA`** (gaya lukis tangan 2D Nusantara — bisa manusia, hewan, kapal, Rumah Gadang!)
-   - **`THUDM/CogVideoX1.5-5B-I2V` (`bfloat16`, 16fps)** — animasi gerak 2D penuh di medan area (mendukung native `16:9` `1280×768` & `9:16` `768×1280`!)
-   - **Live Story Research (Wikipedia ID & Minang)** + fallback manual jika cerita publik tidak cukup
-   - **Pinggy.io Port 443 HTTPS Tunnel** -> salin `API BASE URL` ke `test_client.html` (via `python local_proxy.py`, timeout 600s) atau Frontend!
+   - **`Qwen2.5-VL-7B` + QLoRA Bakaba v10** (Stage 1 base plot + Stage 2 dialek Minang + RAG Kamus + X-Ray `disable_adapter()`)
+   - **`FLUX.1-schnell` Native HD (`1024×576`/`576×1024`)** — latar 2.5D Toon bersih tanpa manusia (100% prompt positif)
+   - **`Depth-Anything-V2-Small`** — paralaks kamera 2.5D halus (fallback otomatis ke Ken Burns bila tidak termuat)
+   - **2D Skeletal Puppet Rigging Engine (24 FPS)** — karakter bean-body outline tebal berkostum Minang + Floating Cultural Info Cards
+   - **Edge-TTS (`datuak` & `bundo`)** dengan `WordBoundary` sync + fonetik Minang ~80+ kata
+   - **Pinggy.io Port 443 HTTPS Tunnel** + FastAPI Async Job Queue
+3. Salin `API BASE URL` (`https://xxxx.free.pinggy.net`) dari output Sel 7.
+
+---
+
+## 3. Pengujian di Laptop Lokal (Ringan / Tanpa GPU)
+1. Jalankan proxy lokal di terminal:
+   ```bash
+   python local_proxy.py
+   ```
+2. Buka `http://localhost:5500/test_client.html`.
+3. Tempel URL Pinggy (otomatis tersimpan di `localStorage`), klik **Cek `/api/health`** untuk memastikan `version: "10.0"`, lalu generate cerita!

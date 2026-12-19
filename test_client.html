@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <title>KabaAI - Interactive MP4 Video & Cultural X-Ray Tester</title>
+  <title>KabaAI v10 - Interactive 2.5D Puppet MP4 & Cultural X-Ray Tester</title>
   <style>
     /* Minimal layout hanya untuk overlay pin X-Ray tepat di atas <video> (tanpa styling dekoratif) */
     .video-stage { position: relative; display: inline-block; max-width: 896px; width: 100%; background: #000; }
@@ -23,13 +23,13 @@
   </style>
 </head>
 <body>
-  <h1>KabaAI - Tes Video Edukasi MP4 + Interaksi Cultural X-Ray</h1>
+  <h1>KabaAI v10 - Tes Video Edukasi 2.5D Hybrid Puppet + Cultural X-Ray</h1>
 
   <!-- 1. Koneksi Server -->
   <fieldset>
     <legend>1. URL Backend Colab (Pinggy.io)</legend>
     <label>API Base URL:
-      <input id="apiUrl" type="text" size="55" value="https://fsaxj-136-117-226-34.free.pinggy.net" placeholder="https://xxxx.free.pinggy.net" />
+      <input id="apiUrl" type="text" size="55" value="" placeholder="https://xxxx.free.pinggy.net" onchange="saveApiUrl()" />
     </label>
     <button onclick="checkHealth()">Cek /api/health</button>
     <button onclick="resumeLatestJob()">Ambil Job / Video Terakhir</button>
@@ -57,8 +57,8 @@
     <br />
     <label>Tipe Animasi:
       <select id="animationType">
-        <option value="wan22_animation" selected>Animasi Kartun 2D Penuh (Wan2.2 24fps + FLUX Flat 2D + Tukang Kaba, ~2-3 mnt)</option>
-        <option value="fast_cartoon">Kartun 2D Cepat (FLUX Flat 2D + Tukang Kaba, ~35 dtk)</option>
+        <option value="puppet_25d" selected>Animasi 2.5D Hybrid Puppet + FLUX HD BG + Parallax (~40 dtk)</option>
+        <option value="fast_storybook">Mode Cepat 2D Puppet Tanpa Depth Parallax (~25 dtk)</option>
       </select>
     </label>
     &nbsp;
@@ -172,9 +172,22 @@
     let activeSceneIdx = -1;
     let showPins = false; // Default HIDDEN agar video tampil bersih tanpa gangguan pin kuning!
 
+    function saveApiUrl() {
+      try {
+        localStorage.setItem("kaba_api_url", document.getElementById("apiUrl").value.trim());
+      } catch (_) {}
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      try {
+        const saved = localStorage.getItem("kaba_api_url");
+        if (saved) document.getElementById("apiUrl").value = saved;
+      } catch (_) {}
+    });
+
     function baseUrl() {
       const el = document.getElementById("apiUrl");
-      const raw = el.value.trim() || (el.placeholder.startsWith("https://") && !el.placeholder.includes("xxxx") ? el.placeholder.trim() : "");
+      const raw = el.value.trim();
       return raw.replace(/\/+$/, "");
     }
 
@@ -196,6 +209,7 @@
     }
 
     async function checkHealth() {
+      saveApiUrl();
       const out = document.getElementById("healthOut");
       out.textContent = "Mengecek...";
       try {
@@ -204,30 +218,6 @@
         out.textContent = JSON.stringify(data, null, 2);
       } catch (err) {
         out.textContent = "ERROR: " + err.message;
-      }
-    }
-
-    async function loadPresets() {
-      const box = document.getElementById("presetsList");
-      box.innerHTML = "Memuat presets...";
-      try {
-        const res = await fetch(apiEndpoint("/api/presets"));
-        const data = await res.json();
-        const presets = data.presets || [];
-        if (!presets.length) {
-          box.innerHTML = "Belum ada preset di server.";
-          return;
-        }
-        box.innerHTML = "<b>Preset Video Siap Tonton:</b> ";
-        presets.forEach((p, i) => {
-          const btn = document.createElement("button");
-          btn.textContent = `[${i + 1}] ${p.title} (${p.total_duration_sec || "?"} dtk)`;
-          btn.onclick = () => loadStoryIntoPlayer(p);
-          box.appendChild(btn);
-          box.appendChild(document.createTextNode(" "));
-        });
-      } catch (err) {
-        box.innerHTML = "ERROR ambil presets: " + err.message;
       }
     }
 
