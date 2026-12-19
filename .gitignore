@@ -19,3 +19,4 @@ Thumbs.db
 # Large temporary runtime assets
 kaba_assets/
 outputs_bakaba/
+.ipynb_checkpoints/

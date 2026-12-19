@@ -1,8 +1,8 @@
 {
   "metadata": {
     "version": "2.0",
-    "project": "KabaAI — Interactive Minang Storyteller (v10 2.5D Hybrid Cutout/Puppet)",
-    "description": "Basis pengetahuan budaya Minangkabau terverifikasi + RAG Kamus Mini Minang-Indonesia + Fonetik TTS untuk Cultural Guardrails v10."
+    "project": "KabaAI — Interactive Minang Storyteller",
+    "description": "Basis pengetahuan budaya Minangkabau, kamus mini RAG Indonesia-Minang, dan peta fonetik TTS."
   },
   "dialects": {
     "agam": {

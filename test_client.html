@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <title>KabaAI v10 - Interactive 2.5D Puppet MP4 & Cultural X-Ray Tester</title>
+  <title>KabaAI - Interactive MP4 & Cultural X-Ray Tester</title>
   <style>
     /* Minimal layout hanya untuk overlay pin X-Ray tepat di atas <video> (tanpa styling dekoratif) */
     .video-stage { position: relative; display: inline-block; max-width: 896px; width: 100%; background: #000; }
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>KabaAI v10 - Tes Video Edukasi 2.5D Hybrid Puppet + Cultural X-Ray</h1>
+  <h1>KabaAI - Tester Video Edukasi MP4 &amp; Cultural X-Ray</h1>
 
   <!-- 1. Koneksi Server -->
   <fieldset>
@@ -170,19 +170,32 @@
   <script>
     let currentStory = null;
     let activeSceneIdx = -1;
-    let showPins = false; // Default HIDDEN agar video tampil bersih tanpa gangguan pin kuning!
+    let showPins = false;
+
+    function storageGet(key) {
+      try {
+        return localStorage.getItem(key);
+      } catch (err) {
+        console.warn("localStorage read failed:", err);
+        return null;
+      }
+    }
+
+    function storageSet(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch (err) {
+        console.warn("localStorage write failed:", err);
+      }
+    }
 
     function saveApiUrl() {
-      try {
-        localStorage.setItem("kaba_api_url", document.getElementById("apiUrl").value.trim());
-      } catch (_) {}
+      storageSet("kaba_api_url", document.getElementById("apiUrl").value.trim());
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      try {
-        const saved = localStorage.getItem("kaba_api_url");
-        if (saved) document.getElementById("apiUrl").value = saved;
-      } catch (_) {}
+      const saved = storageGet("kaba_api_url");
+      if (saved) document.getElementById("apiUrl").value = saved;
     });
 
     function baseUrl() {
@@ -261,7 +274,7 @@
     }
 
     async function pollJob(jobId, statusEl) {
-      try { localStorage.setItem("kaba_last_job_id", jobId); } catch (_) {}
+      storageSet("kaba_last_job_id", jobId);
       let consecutiveErr = 0;
       const MAX_RETRIES = 40;
       while (true) {
@@ -301,9 +314,11 @@
         try {
           const r = await fetch(apiEndpoint("/api/jobs/latest"));
           if (r.ok) job = await r.json();
-        } catch (_) {}
+        } catch (err) {
+          console.warn("Gagal cek /api/jobs/latest, coba fallback localStorage:", err);
+        }
         if (!job || !job.job_id) {
-          const savedId = localStorage.getItem("kaba_last_job_id");
+          const savedId = storageGet("kaba_last_job_id");
           if (savedId) {
             const r2 = await fetch(apiEndpoint("/api/jobs/" + encodeURIComponent(savedId)));
             if (r2.ok) job = await r2.json();

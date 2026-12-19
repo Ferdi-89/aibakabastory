@@ -1,9 +1,8 @@
 """
-Generator & Validator Dataset Fine-Tuning Bakaba v10 (Stage 2 + RAG Kamus Mini Minang)
-Menghasilkan data/dataset_bakaba.jsonl berbasis data/minang_kb.json v2.0:
-- Task 1: bakaba_translate_scene (56 adegan unik x 4 dialek NYATA = 224 sampel)
-- Task 2: bakaba_branch_stylize (10 dilema cabang x 4 dialek NYATA = 40 sampel)
-Total: 264 sampel tervalidasi (0% duplikasi antar-dialek, 100% nama tokoh terjaga).
+Generator dan validator dataset fine-tuning Bakaba (Stage 2 + kamus mini RAG).
+Menghasilkan data/dataset_bakaba.jsonl berbasis data/minang_kb.json:
+- bakaba_translate_scene: 62 skenario unik x 4 dialek berbeda (248 sampel)
+- bakaba_branch_stylize: 10 dilema cabang x 4 dialek berbeda (40 sampel)
 """
 
 import json
@@ -99,8 +98,8 @@ def build_branch_user_prompt(
     )
 
 
-# 56 skenario adegan unik (Minang folklore + adat + Nusantara + fabel + kehidupan modern)
-# Setiap skenario WAJIB memiliki 4 terjemahan dialek yang BENAR-BENAR BERBEDA.
+# 62 skenario adegan unik (Minang folklore, adat, Nusantara, fabel, kehidupan modern)
+# dengan 4 terjemahan dialek yang berbeda untuk tiap skenario.
 SCENE_BANK = [
     # --- 1. Malin Kundang (5 adegan) ---
     {
@@ -1245,11 +1244,11 @@ def build_and_validate():
         for rec in records:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
-    print(f"OK! Dataset v10 tersimpan di: {OUT_PATH}")
+    print(f"Dataset tersimpan: {OUT_PATH}")
     print(f"Total baris            : {len(records)}")
-    print(f"bakaba_translate_scene : {len(SCENE_BANK) * 4} ({len(SCENE_BANK)} skenario unik x 4 dialek unik)")
-    print(f"bakaba_branch_stylize  : {len(BRANCH_BANK) * 4} ({len(BRANCH_BANK)} dilema unik x 4 dialek unik)")
-    print("Validasi ketat         : LULUS (100% JSON valid, 4/4 dialek berbeda, 100% nama tokoh utuh)")
+    print(f"bakaba_translate_scene : {len(SCENE_BANK) * 4} ({len(SCENE_BANK)} skenario x 4 dialek)")
+    print(f"bakaba_branch_stylize  : {len(BRANCH_BANK) * 4} ({len(BRANCH_BANK)} dilema x 4 dialek)")
+    print("Validasi selesai: JSON valid, 4/4 dialek unik, nama tokoh terjaga.")
 
 
 if __name__ == "__main__":
