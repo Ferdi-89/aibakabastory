@@ -65,15 +65,21 @@
     <div style="margin-top:4px;"><small><i>Catatan: Cerita di luar 12 judul asli Minangkabau otomatis ditolak agar alur cerita, kostum, latar, dan properti tetap 100% akurat &amp; sinkron.</i></small></div>
     <div id="researchBox" style="margin-top:8px; padding:8px; border:1px solid #888; display:none;"></div>
 
-    <div id="manualStoryBox" style="margin-top:8px; display:none;">
-      <label><b>Alur Cerita Manual (dipakai jika data publik belum cukup / ingin cerita karangan sendiri):</b></label><br />
-      <textarea id="storyInput" rows="3" cols="80" placeholder="Tuliskan alur cerita Anda sendiri di sini..."></textarea>
-    </div>
     <br />
-    <label>Tipe Animasi:
-      <select id="animationType">
-        <option value="puppet_25d" selected>Animasi 2.5D Hybrid Puppet + FLUX HD BG + Parallax (~40 dtk)</option>
-        <option value="fast_storybook">Mode Cepat 2D Puppet Tanpa Depth Parallax (~25 dtk)</option>
+    <label>Dialek:
+      <select id="dialect" onchange="document.getElementById('dialectAutoHint').textContent = '';">
+        <option value="pesisir" selected>Pesisir (Padang / Air Manis)</option>
+        <option value="agam">Agam (Bukittinggi)</option>
+        <option value="tanah_datar">Tanah Datar (Pagaruyung)</option>
+        <option value="limapuluh_kota">Limapuluh Kota (Payakumbuh)</option>
+      </select>
+    </label>
+    <small id="dialectAutoHint" style="color:#065f46;"></small>
+    <br /><br />
+    <label>Narator &amp; Suara Tukang Kaba:
+      <select id="narratorCharacter">
+        <option value="datuak" selected>Datuak (Pria Minang • Saluak &amp; Suara Dewasa Hangat)</option>
+        <option value="bundo">Bundo Kanduang (Wanita Minang • Tikuluak &amp; Suara Wanita Lembut)</option>
       </select>
     </label>
     &nbsp;
@@ -84,27 +90,7 @@
       </select>
     </label>
     <br /><br />
-    <label>Narator &amp; Suara Tukang Kaba:
-      <select id="narratorCharacter">
-        <option value="datuak" selected>Datuak (Pria Minang • Saluak &amp; Suara Dewasa Hangat)</option>
-        <option value="bundo">Bundo Kanduang (Wanita Minang • Tikuluak &amp; Suara Wanita Lembut)</option>
-      </select>
-    </label>
-    &nbsp;
-    <label>Dialek:
-      <select id="dialect">
-        <option value="pesisir" selected>Pesisir (Padang / Air Manis)</option>
-        <option value="agam">Agam (Bukittinggi)</option>
-        <option value="tanah_datar">Tanah Datar (Pagaruyung)</option>
-        <option value="limapuluh_kota">Limapuluh Kota (Payakumbuh)</option>
-      </select>
-    </label>
-    &nbsp;
-    <label>Jumlah Adegan: <b>Otomatis oleh AI (5–9 babak)</b></label>
-    &nbsp;
-    <label>
-      <input id="enableBranching" type="checkbox" checked /> Aktifkan Cabang Kato Nan Ampek
-    </label>
+    <small>Mode Render: <b>2.5D Hybrid Puppet + FLUX HD BG</b> &nbsp;|&nbsp; Adegan: <b>Otomatis AI (5–9 babak)</b> &nbsp;|&nbsp; Cabang Kato Nan Ampek: <b>Aktif</b></small>
     <br /><br />
     <button id="btnGen" onclick="generateStory()">Generate Video Edukasi MP4</button>
     <span id="statusText"></span>
@@ -126,7 +112,7 @@
     <div style="margin-bottom:8px;">
       <b>Adegan Aktif Saat Ini:</b> <span id="activeSceneInfo">-</span>
       &nbsp;|&nbsp;
-      <a id="downloadLink" href="#" download="kaba_malin_kundang.mp4" target="_blank" style="display:none;">
+      <a id="downloadLink" href="#" download="kaba_video.mp4" target="_blank" style="display:none;">
         <button type="button">Download Video .MP4</button>
       </a>
       <button type="button" id="btnTogglePins" onclick="toggleHotspots()">Tampilkan Pin X-Ray (Saat Ini Disembunyikan)</button>
@@ -242,15 +228,23 @@
       }
     }
 
-    function toggleManualBox() {
-      const box = document.getElementById("manualStoryBox");
-      box.style.display = box.style.display === "none" ? "block" : "none";
+    function buildDownloadFilename(title, dialect, suffix = "") {
+      const slug = (text) =>
+        String(text || "")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "_")
+          .replace(/^_+|_+$/g, "");
+      const titleSlug = slug(title);
+      if (!titleSlug) return suffix ? `kaba_video_${suffix}.mp4` : "kaba_video.mp4";
+      const dialectSlug = slug(dialect);
+      const parts = ["kaba", titleSlug];
+      if (dialectSlug) parts.push(dialectSlug);
+      if (suffix) parts.push(slug(suffix));
+      return parts.join("_") + ".mp4";
     }
 
     function selectSuggestedStory(title) {
       document.getElementById("storyTitleInput").value = title;
-      document.getElementById("storyInput").value = "";
-      document.getElementById("manualStoryBox").style.display = "none";
       researchStory();
     }
 
@@ -264,15 +258,17 @@
       box.innerHTML =
         `<b>[DITOLAK — BUKAN CERITA MINANGKABAU]</b> ${data.message || "Cerita tidak terkait budaya Minangkabau."}` +
         (btns ? `<br /><small>Pilih contoh kisah asli Minangkabau:</small><br />${btns}` : "");
-      document.getElementById("manualStoryBox").style.display = "none";
     }
 
     async function researchStory() {
       const q = document.getElementById("storyTitleInput").value.trim();
       const box = document.getElementById("researchBox");
+      const dialectEl = document.getElementById("dialect");
+      const hintEl = document.getElementById("dialectAutoHint");
       box.style.display = "block";
       box.style.background = "#f8fafc";
-      box.innerHTML = "Memeriksa arsip cerita asli Minangkabau & Wikipedia...";
+      hintEl.textContent = "";
+      box.innerHTML = "Memvalidasi kisah asli Minangkabau (12 cerita kurasi)...";
       try {
         const res = await fetch(apiEndpoint("/api/research-story"), {
           method: "POST",
@@ -281,23 +277,27 @@
         });
         const data = await res.json();
         if (data.status === "found") {
+          const defaultDialect = data.default_dialect || "";
+          const hasOption = Array.from(dialectEl.options).some((opt) => opt.value === defaultDialect);
+          if (defaultDialect && hasOption) {
+            dialectEl.value = defaultDialect;
+            hintEl.textContent = ` (auto: ${data.region || defaultDialect}, bisa diubah)`;
+          }
           box.style.background = "#ecfdf5";
           const srcLink = data.source_url
             ? ` — <a href="${data.source_url}" target="_blank">Buka Sumber</a>`
             : "";
+          const regionInfo = data.region ? ` | <b>Wilayah:</b> ${data.region}` : "";
+          const dialectInfo = defaultDialect ? ` | <b>Dialek Asli:</b> ${defaultDialect}` : "";
           box.innerHTML =
-            `<b>[DITEMUKAN] ${data.matched_title}</b> (${data.source_name})${srcLink}<br />` +
+            `<b>[DITEMUKAN] ${data.matched_title}</b> (${data.source_name})${srcLink}${regionInfo}${dialectInfo}<br />` +
             `<small>${(data.summary || "").slice(0, 320)}...</small><br />` +
             `<i>Siap langsung klik "Generate Video Edukasi MP4"!</i>`;
-          document.getElementById("manualStoryBox").style.display = "none";
-          document.getElementById("storyInput").value = "";
         } else if (data.status === "not_minangkabau" || data.rejected_non_minang) {
           renderNonMinangRejection(box, data);
         } else {
           box.style.background = "#fef2f2";
-          box.innerHTML = `<b>[DATA PUBLIK TIDAK CUKUP]</b> ${data.message}`;
-          document.getElementById("manualStoryBox").style.display = "block";
-          document.getElementById("storyInput").focus();
+          box.innerHTML = `<b>[DATA TIDAK CUKUP]</b> ${data.message || "Pilih salah satu dari 12 cerita asli Minangkabau di atas."}`;
         }
       } catch (err) {
         box.style.background = "#fef2f2";
@@ -388,14 +388,14 @@
       try {
         const payload = {
           story_title: document.getElementById("storyTitleInput").value.trim(),
-          story_input: document.getElementById("storyInput").value.trim(),
+          story_input: "",
           dialect: document.getElementById("dialect").value,
           kato_mode: "auto",
           narrator_character: document.getElementById("narratorCharacter").value,
-          animation_type: document.getElementById("animationType").value,
+          animation_type: "puppet_25d",
           aspect_ratio: document.getElementById("aspectRatio").value,
           num_scenes: 0,
-          enable_branching: document.getElementById("enableBranching").checked,
+          enable_branching: true,
           auto_render_video: true,
         };
         const res = await fetch(apiEndpoint("/api/generate-async"), {
@@ -414,10 +414,8 @@
           const rbox = document.getElementById("researchBox");
           rbox.style.display = "block";
           rbox.style.background = "#fef2f2";
-          rbox.innerHTML = `<b>[DATA PUBLIK TIDAK CUKUP]</b> ${initData.message}`;
-          document.getElementById("manualStoryBox").style.display = "block";
-          document.getElementById("storyInput").focus();
-          status.textContent = " Data cerita publik tidak cukup — silakan isi alur manual di atas lalu klik Generate lagi.";
+          rbox.innerHTML = `<b>[DATA TIDAK CUKUP]</b> ${initData.message || "Pilih salah satu dari 12 cerita asli Minangkabau."}`;
+          status.textContent = " Cerita tidak tersedia — silakan pilih salah satu dari 12 cerita asli Minangkabau.";
           return;
         }
         const data = initData.job_id ? await pollJob(initData.job_id, status) : initData;
@@ -466,7 +464,7 @@
         video.src = vUrl;
         video.load();
         dl.href = vUrl;
-        dl.download = (currentStory.story_id || "kaba_video") + ".mp4";
+        dl.download = buildDownloadFilename(currentStory.title, currentStory.dialect);
         dl.style.display = "inline";
       } else {
         dl.style.display = "none";
@@ -493,7 +491,7 @@
           const v = document.getElementById("storyVideo");
           v.currentTime = sc.start_time || 0;
           syncOverlayWithTime(v.currentTime);
-          v.play().catch(() => {});
+          v.play().catch((err) => { console.debug("Video autoplay ditahan browser:", err); });
         };
         bar.appendChild(b);
         bar.appendChild(document.createTextNode(" "));
@@ -557,7 +555,7 @@
 
     function closeInspect() {
       document.getElementById("inspectBox").style.display = "none";
-      document.getElementById("storyVideo").play().catch(() => {});
+      document.getElementById("storyVideo").play().catch((err) => { console.debug("Video autoplay ditahan browser:", err); });
     }
 
     function renderBranchBox() {
@@ -593,7 +591,7 @@
             story_id: currentStory.story_id,
             choice_id: choiceId,
             narrator_character: currentStory.narrator_character || document.getElementById("narratorCharacter").value,
-            animation_type: currentStory.animation_type || document.getElementById("animationType").value,
+            animation_type: currentStory.animation_type || "puppet_25d",
             aspect_ratio: currentStory.aspect_ratio || document.getElementById("aspectRatio").value,
             auto_render_video: true,
           }),
@@ -622,12 +620,14 @@
         const jumpTo = (currentStory.scenes[currentStory.scenes.length - 1] || {}).start_time || 0;
         video.src = newUrl;
         video.load();
-        document.getElementById("downloadLink").href = newUrl;
+        const dl = document.getElementById("downloadLink");
+        dl.href = newUrl;
+        dl.download = buildDownloadFilename(currentStory.title, currentStory.dialect, "cabang");
         video.onloadedmetadata = () => {
           video.currentTime = jumpTo;
           activeSceneIdx = -1;
           syncOverlayWithTime(jumpTo);
-          video.play().catch(() => {});
+          video.play().catch((err) => { console.debug("Video autoplay ditahan browser:", err); });
         };
         st.textContent = "";
       } catch (err) {
