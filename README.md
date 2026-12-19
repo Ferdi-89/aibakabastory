@@ -57,7 +57,10 @@ aibakabastory/
 ├── local_proxy.py                       # Proxy lokal port 5500 (CORS & header Pinggy)
 ├── test_client.html                     # Klien uji minimal untuk seluruh endpoint
 ├── docs/
-│   └── CONCEPT.md                       # Ringkasan konsep, guardrail, dan alur demo
+│   ├── CONCEPT.md                       # Ringkasan konsep, guardrail, dan alur demo
+│   ├── VISUAL-BIBLE.md                  # Pakem busana adat, peran tokoh, dan latar Minang
+│   ├── ASSET-MANIFEST.csv               # Manifest sumber budaya & atribusi visual
+│   └── assets/                          # Lembar referensi peran, ekspresi, & integrasi puppet
 ├── data/
 │   ├── minang_kb.json                   # Basis pengetahuan, kamus mini RAG, & fonetik TTS
 │   ├── build_dataset.py                 # Generator & validator dataset fine-tuning
@@ -122,6 +125,8 @@ python data/build_dataset.py
 ## Dokumentasi Terkait
 
 - [Konsep & Alur Demo](docs/CONCEPT.md)
+- [Visual Bible Budaya Minangkabau](docs/VISUAL-BIBLE.md)
+- [Manifest Aset Budaya](docs/ASSET-MANIFEST.csv)
 - [Panduan Google Colab](colab/README.md)
 
 ---

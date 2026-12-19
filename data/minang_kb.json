@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "version": "2.0",
+    "version": "2.1",
     "project": "KabaAI — Interactive Minang Storyteller",
     "description": "Basis pengetahuan budaya Minangkabau, kamus mini RAG Indonesia-Minang, dan peta fonetik TTS."
   },
@@ -9,7 +9,18 @@
       "name": "Luhak Agam (Bukittinggi & Sekitarnya)",
       "short_label": "Agam",
       "phonetic_notes": "Akhiran vokal -a sering menjadi -o atau -au; penggunaan partikel 'lah', 'ko', 'tu', 'bana', serta kata 'denai'/'ambo' dan 'baa'.",
-      "signature_vocab": ["denai", "ambo", "baa", "indak", "bana", "kampuang", "marantau", "rancak", "manjulang", "suri tauladan"],
+      "signature_vocab": [
+        "denai",
+        "ambo",
+        "baa",
+        "indak",
+        "bana",
+        "kampuang",
+        "marantau",
+        "rancak",
+        "manjulang",
+        "suri tauladan"
+      ],
       "landscape_visual_en": "dramatic lush green highland canyon of Ngarai Sianok with misty volcanic peaks of Mount Marapi and Singgalang in the background, cool morning mist",
       "greeting": "Assalamu'alaikum dunsanak di Luhak Agam"
     },
@@ -17,7 +28,17 @@
       "name": "Luhak Tanah Datar (Luhak Nan Tuo / Batusangkar)",
       "short_label": "Tanah Datar",
       "phonetic_notes": "Gaya tutur adat klasik dan berwibawa sebagai pusat asal-usul adat (Luhak Nan Tuo); kaya kiasan pasambahan dan pepatah istana.",
-      "signature_vocab": ["nagari", "tuanku", "datuak", "bundo kanduang", "pusako", "tambo", "baralek", "mufakaik", "syarak"],
+      "signature_vocab": [
+        "nagari",
+        "tuanku",
+        "datuak",
+        "bundo kanduang",
+        "pusako",
+        "tambo",
+        "baralek",
+        "mufakaik",
+        "syarak"
+      ],
       "landscape_visual_en": "majestic royal valley of Pagaruyung in Tanah Datar surrounded by emerald terraced rice fields, swaying coconut palms, and stately mountains",
       "greeting": "Sambah sujuik dari Luhak Nan Tuo"
     },
@@ -25,7 +46,18 @@
       "name": "Luhak Limapuluh Kota (Payakumbuh & Harau)",
       "short_label": "Limapuluh Kota",
       "phonetic_notes": "Intonasi hangat dan akrab, sering menggunakan kosakata khas seperti 'awak', 'ndak', 'lai', 'elok', serta ungkapan gotong royong.",
-      "signature_vocab": ["awak", "ndak", "elok", "lai", "basamo", "surau", "lurah", "bukik", "dunsanak", "badunsanak"],
+      "signature_vocab": [
+        "awak",
+        "ndak",
+        "elok",
+        "lai",
+        "basamo",
+        "surau",
+        "lurah",
+        "bukik",
+        "dunsanak",
+        "badunsanak"
+      ],
       "landscape_visual_en": "towering sheer granite cliffs and cascading waterfalls of Lembah Harau framing verdant paddy fields and a peaceful Minangkabau village",
       "greeting": "Salam badunsanak dari Luhak Limapuluh Kota"
     },
@@ -33,7 +65,18 @@
       "name": "Rantau Pesisir (Padang & Pesisir Selatan)",
       "short_label": "Pesisir / Padang",
       "phonetic_notes": "Dialek pesisir yang dinamis, terbuka, khas masyarakat niaga dan pelaut; sering memakai 'waang/kau' (sebaya), 'ambo', 'baa kaba', 'lauik'.",
-      "signature_vocab": ["ambo", "baa kaba", "lauik", "biduk", "pelabuhan", "dagang", "rantau", "ombak", "pantai", "kapal"],
+      "signature_vocab": [
+        "ambo",
+        "baa kaba",
+        "lauik",
+        "biduk",
+        "pelabuhan",
+        "dagang",
+        "rantau",
+        "ombak",
+        "pantai",
+        "kapal"
+      ],
       "landscape_visual_en": "golden sunset over the West Sumatra coastline with traditional wooden sailboats, palm-fringed beach, and distant Bukit Barisan hills",
       "greeting": "Baa kaba dunsanak di Rantau Pesisir"
     }
@@ -78,121 +121,215 @@
       "id": "pp_01",
       "text": "Alam takambang jadi guru",
       "meaning": "Alam semesta yang terbentang luas beserta segala hukum dan fenomenanya adalah sumber ilmu pengetahuan dan kebijaksanaan hidup.",
-      "themes": ["ilmu", "alam", "kebijaksanaan", "belajar"]
+      "themes": [
+        "ilmu",
+        "alam",
+        "kebijaksanaan",
+        "belajar"
+      ]
     },
     {
       "id": "pp_02",
       "text": "Adaik basandi syarak, syarak basandi Kitabullah",
       "meaning": "Adat istiadat Minangkabau bersendikan ajaran agama Islam, dan ajaran agama bersendikan Al-Qur'an sebagai pedoman hidup tertinggi.",
-      "themes": ["adat", "agama", "moral", "nagari"]
+      "themes": [
+        "adat",
+        "agama",
+        "moral",
+        "nagari"
+      ]
     },
     {
       "id": "pp_03",
       "text": "Dima bumi dipijak, di sinan langik dijunjuang",
       "meaning": "Di mana pun seseorang berada atau merantau, ia wajib menghormati adat, budaya, dan aturan masyarakat setempat.",
-      "themes": ["rantau", "kesopanan", "adaptasi", "perjalanan"]
+      "themes": [
+        "rantau",
+        "kesopanan",
+        "adaptasi",
+        "perjalanan"
+      ]
     },
     {
       "id": "pp_04",
       "text": "Barek samo dipikua, ringan samo dijinjiang",
       "meaning": "Pekerjaan berat maupun ringan diselesaikan bersama-sama dalam semangat gotong royong dan kebersamaan.",
-      "themes": ["persatuan", "gotong_royong", "keluarga", "nagari"]
+      "themes": [
+        "persatuan",
+        "gotong_royong",
+        "keluarga",
+        "nagari"
+      ]
     },
     {
       "id": "pp_05",
       "text": "Nan kuriak kundi, nan merah sago; nan baiak budi, nan indah baso",
       "meaning": "Yang paling berharga dari diri seseorang bukanlah harta atau rupa, melainkan budi pekerti yang luhur dan tutur bahasa yang indah.",
-      "themes": ["kesopanan", "kato_nan_ampek", "budi", "akhlak"]
+      "themes": [
+        "kesopanan",
+        "kato_nan_ampek",
+        "budi",
+        "akhlak"
+      ]
     },
     {
       "id": "pp_06",
       "text": "Bajalan paliharo kaki, bakato paliharo lidah",
       "meaning": "Berhati-hatilah dalam melangkah dan bertindak, serta jagalah lisan agar tidak menyakiti hati orang lain.",
-      "themes": ["kesopanan", "kato_nan_ampek", "nasihat", "hati-hati"]
+      "themes": [
+        "kesopanan",
+        "kato_nan_ampek",
+        "nasihat",
+        "hati-hati"
+      ]
     },
     {
       "id": "pp_07",
       "text": "Anak dipangku, kamanakan dibimbiang",
       "meaning": "Seorang lelaki Minang memikul tanggung jawab ganda: menafkahi dan menyayangi anaknya sendiri, serta membimbing kemenakan dari pihak ibu.",
-      "themes": ["keluarga", "mamak", "tanggung_jawab", "adat"]
+      "themes": [
+        "keluarga",
+        "mamak",
+        "tanggung_jawab",
+        "adat"
+      ]
     },
     {
       "id": "pp_08",
       "text": "Duduak surang basampik-sampik, duduak basamo balapang-lapang",
       "meaning": "Memikirkan masalah sendiri terasa sempit dan berat, namun bermusyawarah bersama akan melapangkan jalan keluar.",
-      "themes": ["musyawarah", "persatuan", "kebijaksanaan"]
+      "themes": [
+        "musyawarah",
+        "persatuan",
+        "kebijaksanaan"
+      ]
     },
     {
       "id": "pp_09",
       "text": "Satinggi-tinggi tabang bangau, baliaknyo ka kubangan juo",
       "meaning": "Sejauh dan sesukses apa pun seseorang di perantauan, pada akhirnya hatinya akan rindu dan kembali membangun kampung halaman.",
-      "themes": ["rantau", "kampuang", "keluarga", "pulang"]
+      "themes": [
+        "rantau",
+        "kampuang",
+        "keluarga",
+        "pulang"
+      ]
     },
     {
       "id": "pp_10",
       "text": "Ka bukik samo mandaki, ka lurah samo manurun",
       "meaning": "Seia sekata dalam suka maupun duka, menghadapi tantangan dan kebahagiaan secara bersama-sama.",
-      "themes": ["persatuan", "persahabatan", "keluarga"]
+      "themes": [
+        "persatuan",
+        "persahabatan",
+        "keluarga"
+      ]
     },
     {
       "id": "pp_11",
       "text": "Kaba baiak baimbauan, kaba buruak bahambauan",
       "meaning": "Dalam kabar gembira hendaknya saling mengundang, sedangkan dalam musibah datanglah menolong tanpa menunggu diundang.",
-      "themes": ["sosial", "gotong_royong", "empati", "nagari"]
+      "themes": [
+        "sosial",
+        "gotong_royong",
+        "empati",
+        "nagari"
+      ]
     },
     {
       "id": "pp_12",
       "text": "Gadang jan malendo, cadiak jan manjua",
       "meaning": "Orang yang berkuasa jangan menindas yang lemah, dan orang yang pandai jangan menipu atau memanfaatkan sesama.",
-      "themes": ["kepemimpinan", "kejujuran", "moral", "kebijaksanaan"]
+      "themes": [
+        "kepemimpinan",
+        "kejujuran",
+        "moral",
+        "kebijaksanaan"
+      ]
     },
     {
       "id": "pp_13",
       "text": "Indak kayu janjang dikapiang, indak ameh bungka diasah",
       "meaning": "Pantang menyerah menghadapi kesulitan; segala upaya halal dan kreatif ditempuh demi mencapai cita-cita mulia.",
-      "themes": ["perjuangan", "rantau", "kerja_keras", "semangat"]
+      "themes": [
+        "perjuangan",
+        "rantau",
+        "kerja_keras",
+        "semangat"
+      ]
     },
     {
       "id": "pp_14",
       "text": "Sakali aia gadang, sakali tapian barubah",
       "meaning": "Perubahan zaman adalah keniscayaan, namun nilai dasar adat dan kebenaran harus tetap dijaga kebijaksanaannya.",
-      "themes": ["perubahan", "zaman", "ilmu", "modern"]
+      "themes": [
+        "perubahan",
+        "zaman",
+        "ilmu",
+        "modern"
+      ]
     },
     {
       "id": "pp_15",
       "text": "Muluik manih kucindan murah",
       "meaning": "Tutur kata yang lemah lembut, sopan, dan ramah akan mendatangkan kasih sayang serta kemudahan dalam pergaulan.",
-      "themes": ["kesopanan", "kato_nan_ampek", "ramah"]
+      "themes": [
+        "kesopanan",
+        "kato_nan_ampek",
+        "ramah"
+      ]
     },
     {
       "id": "pp_16",
       "text": "Lain lubuak lain ikannyo, lain padang lain balalangnyo",
       "meaning": "Setiap daerah memiliki adat, dialek, dan kebiasaannya masing-masing yang patut dihormati keberagamannya.",
-      "themes": ["keberagaman", "rantau", "adat", "dialek"]
+      "themes": [
+        "keberagaman",
+        "rantau",
+        "adat",
+        "dialek"
+      ]
     },
     {
       "id": "pp_17",
       "text": "Tagak samo tinggi, duduak samo randah",
       "meaning": "Setiap manusia memiliki martabat dan kesetaraan dalam bermusyawarah di dalam adat Minangkabau.",
-      "themes": ["kesetaraan", "musyawarah", "persatuan"]
+      "themes": [
+        "kesetaraan",
+        "musyawarah",
+        "persatuan"
+      ]
     },
     {
       "id": "pp_18",
       "text": "Karatau madang di hulu, babuah babungo balun; marantau bujang dahulu, di rumah baguno balun",
       "meaning": "Pemuda Minang dianjurkan merantau mencari ilmu dan pengalaman agar kelak pulang membawa manfaat besar bagi keluarga dan nagari.",
-      "themes": ["rantau", "pemuda", "ilmu", "kemandirian"]
+      "themes": [
+        "rantau",
+        "pemuda",
+        "ilmu",
+        "kemandirian"
+      ]
     },
     {
       "id": "pp_19",
       "text": "Bulek aia dek pambuluah, bulek kato dek mufakaik",
       "meaning": "Kesepakatan yang bulat dan kuat hanya dapat dicapai melalui musyawarah mufakat, bukan paksaan sepihak.",
-      "themes": ["musyawarah", "kepemimpinan", "adat"]
+      "themes": [
+        "musyawarah",
+        "kepemimpinan",
+        "adat"
+      ]
     },
     {
       "id": "pp_20",
       "text": "Luruih manahan tiliak, balabeh manahan cubo",
       "meaning": "Orang yang jujur dan berpendirian lurus tidak takut diperiksa kebenarannya dan teguh menghadapi ujian hidup.",
-      "themes": ["kejujuran", "keteguhan", "moral"]
+      "themes": [
+        "kejujuran",
+        "keteguhan",
+        "moral"
+      ]
     }
   ],
   "cultural_assets": [
@@ -200,7 +337,14 @@
       "id": "rumah_gadang",
       "asset_name": "Atap Gonjong Rumah Gadang",
       "category": "Arsitektur",
-      "keywords": ["rumah gadang", "gonjong", "atap", "rumah", "kampuang", "istana"],
+      "keywords": [
+        "rumah gadang",
+        "gonjong",
+        "atap",
+        "rumah",
+        "kampuang",
+        "istana"
+      ],
       "philosophy": "Atap melengkung tajam bertingkat menyerupai tanduk kerbau (gonjong) melambangkan kemenangan legendaris Tambo Minangkabau, keagungan vertikal kepada Tuhan, serta keutuhan kaum matrilineal.",
       "visual_guardrail_en": "authentic Minangkabau Rumah Gadang stilt longhouse with dramatically upturned multi-tiered horn-shaped spiked roof (gonjong) made of dark palm fiber, rich dark carved timber walls with red gold and black geometric motifs",
       "vlm_detect_label": "curved spiked horn-shaped Rumah Gadang roof"
@@ -209,7 +353,13 @@
       "id": "rangkiang",
       "asset_name": "Rangkiang (Lumbung Padi)",
       "category": "Arsitektur",
-      "keywords": ["rangkiang", "lumbung", "padi", "panen", "halaman"],
+      "keywords": [
+        "rangkiang",
+        "lumbung",
+        "padi",
+        "panen",
+        "halaman"
+      ],
       "philosophy": "Lumbung padi beratap gonjong di halaman Rumah Gadang yang melambangkan kemandirian pangan, kesiapan menghadapi masa paceklik (Si Tinjau Lauik), dan kepedulian sosial kaum.",
       "visual_guardrail_en": "traditional Minangkabau Rangkiang wooden rice granary on stilts with miniature curved spiked gonjong roof standing beside the main courtyard",
       "vlm_detect_label": "small stilt wooden rice granary with curved roof"
@@ -218,7 +368,15 @@
       "id": "baju_kurung_basiba",
       "asset_name": "Baju Kurung Basiba",
       "category": "Busana Adat",
-      "keywords": ["bundo", "ibu", "perempuan", "gadis", "baju kurung", "basiba", "busana"],
+      "keywords": [
+        "bundo",
+        "ibu",
+        "perempuan",
+        "gadis",
+        "baju kurung",
+        "basiba",
+        "busana"
+      ],
       "philosophy": "Busana longgar perempuan Minangkabau dengan potongan 'siba' di sisi samping dan kikik di ketiak, melambangkan kelapangan dada, kehormatan, serta perlindungan marwah perempuan sesuai syarak.",
       "visual_guardrail_en": "Minangkabau woman wearing traditional loose maroon and gold-embroidered Baju Kurung Basiba long tunic with woven Songket skirt and modest draped selendang shawl",
       "vlm_detect_label": "woman wearing traditional maroon gold Baju Kurung Basiba tunic"
@@ -227,7 +385,13 @@
       "id": "tikuluak_tanduak",
       "asset_name": "Tikuluak Tanduak",
       "category": "Busana Adat",
-      "keywords": ["tikuluak", "bundo kanduang", "tutup kepala", "tanduk", "ibu"],
+      "keywords": [
+        "tikuluak",
+        "bundo kanduang",
+        "tutup kepala",
+        "tanduk",
+        "ibu"
+      ],
       "philosophy": "Penutup kepala kain songket berbentuk menyerupai atap gonjong/tanduk kerbau, melambangkan Bundo Kanduang sebagai tiang penyangga dan penanggung beban berat rumah tangga serta pusaka kaum.",
       "visual_guardrail_en": "traditional folded gold-threaded woven cloth headdress shaped like curved buffalo horns (Tikuluak Tanduak) worn gracefully by a Minangkabau woman",
       "vlm_detect_label": "folded horn-shaped cloth headdress on woman's head"
@@ -236,7 +400,14 @@
       "id": "suntiang",
       "asset_name": "Suntiang Gadang",
       "category": "Busana Adat",
-      "keywords": ["suntiang", "pengantin", "baralek", "pesta", "anak daro", "mahkota"],
+      "keywords": [
+        "suntiang",
+        "pengantin",
+        "baralek",
+        "pesta",
+        "anak daro",
+        "mahkota"
+      ],
       "philosophy": "Mahkota keemasan bertingkat berhias bunga goyang yang berat namun agung; melambangkan tanggung jawab besar seorang perempuan yang memasuki kehidupan berumah tangga.",
       "visual_guardrail_en": "ornate towering semicircular golden filigree Minangkabau Suntiang bridal crown with delicate floral ornaments gleaming in warm light",
       "vlm_detect_label": "large ornate golden fan-shaped Suntiang headdress"
@@ -245,7 +416,15 @@
       "id": "saluak_deta",
       "asset_name": "Saluak / Deta Penghulu",
       "category": "Busana Adat",
-      "keywords": ["saluak", "deta", "datuak", "mamak", "penghulu", "pemimpin", "ayah"],
+      "keywords": [
+        "saluak",
+        "deta",
+        "datuak",
+        "mamak",
+        "penghulu",
+        "pemimpin",
+        "ayah"
+      ],
       "philosophy": "Destar kain batik/songket berlipat-lipat (kerut) yang dipakai Penghulu/Datuak; setiap lipatan melambangkan banyaknya aturan adat dan ilmu kebijaksanaan yang disimpan di kepala pemimpin.",
       "visual_guardrail_en": "Minangkabau elder man wearing traditional pleated dark-gold woven Saluak cap and black velvet Teluk Belanga Penghulu jacket with woven Songket sash",
       "vlm_detect_label": "traditional pleated Saluak headdress on man's head"
@@ -254,7 +433,14 @@
       "id": "pucuak_rabuang",
       "asset_name": "Ukiran Pucuak Rabuang",
       "category": "Ukiran Adat",
-      "keywords": ["ukiran", "pucuak rabuang", "dinding", "bambu", "motif", "songket"],
+      "keywords": [
+        "ukiran",
+        "pucuak rabuang",
+        "dinding",
+        "bambu",
+        "motif",
+        "songket"
+      ],
       "philosophy": "Motif segitiga menyerupai tunas bambu muda; melambangkan kehidupan yang berguna sepanjang usia—muda menjadi rebung yang lezat, tua menjadi bambu yang kokoh menopang bangunan.",
       "visual_guardrail_en": "intricate Minangkabau Pucuak Rabuang carved wooden panel with repeating triangular bamboo-shoot geometric motifs painted in traditional red ochre, gold, and black",
       "vlm_detect_label": "carved triangular red and gold wooden wall ornament"
@@ -263,7 +449,13 @@
       "id": "kaluak_paku",
       "asset_name": "Ukiran Kaluak Paku",
       "category": "Ukiran Adat",
-      "keywords": ["kaluak paku", "pakis", "ukiran", "kemenakan", "bimbingan"],
+      "keywords": [
+        "kaluak paku",
+        "pakis",
+        "ukiran",
+        "kemenakan",
+        "bimbingan"
+      ],
       "philosophy": "Motif gulungan daun pakis muda yang melengkung ke dalam dan ke luar; melambangkan pepatah 'Kaluak paku kacang balimbiang, anak dipangku kamanakan dibimbiang'.",
       "visual_guardrail_en": "ornate spiraling fern-tendril Minangkabau wood carving (Kaluak Paku) gilded in warm gold and crimson along the wooden eaves",
       "vlm_detect_label": "spiraling floral gold and red wood carving"
@@ -272,7 +464,13 @@
       "id": "songket_pandai_sikek",
       "asset_name": "Kain Songket Pandai Sikek",
       "category": "Busana Adat",
-      "keywords": ["songket", "tenun", "kain", "emas", "pusaka"],
+      "keywords": [
+        "songket",
+        "tenun",
+        "kain",
+        "emas",
+        "pusaka"
+      ],
       "philosophy": "Kain tenun tangan berbenang emas khas Nagari Pandai Sikek yang melambangkan ketekunan, kesabaran, kehormatan, serta tingginya nilai seni budaya Minangkabau.",
       "visual_guardrail_en": "luxurious handwoven deep crimson and shimmering gold thread Minangkabau Songket fabric featuring intricate geometric patterns",
       "vlm_detect_label": "red and gold handwoven Songket cloth"
@@ -281,7 +479,15 @@
       "id": "surau",
       "asset_name": "Surau Minangkabau",
       "category": "Arsitektur",
-      "keywords": ["surau", "mengaji", "silat", "silek", "belajar", "pemuda", "ilmu"],
+      "keywords": [
+        "surau",
+        "mengaji",
+        "silat",
+        "silek",
+        "belajar",
+        "pemuda",
+        "ilmu"
+      ],
       "philosophy": "Pusat pendidikan tradisional anak laki-laki Minang sebelum merantau—tempat belajar mengaji, adat, musyawarah, sekaligus latihan bela diri Silek.",
       "visual_guardrail_en": "serene traditional Minangkabau wooden Surau prayer hall on stilts with tiered pyramidal roof beside a clear fish pond and lush green bamboo grove",
       "vlm_detect_label": "traditional wooden Surau building with tiered roof"
@@ -290,7 +496,14 @@
       "id": "saluang",
       "asset_name": "Saluang",
       "category": "Alat Musik",
-      "keywords": ["saluang", "musik", "seruling", "dendang", "malam", "rindu"],
+      "keywords": [
+        "saluang",
+        "musik",
+        "seruling",
+        "dendang",
+        "malam",
+        "rindu"
+      ],
       "philosophy": "Alat musik tiup bambu talang khas Minangkabau dengan teknik napas bersambung (*manyisiahan angok*), melambangkan aliran rasa, kerinduan perantau, dan kehalusan budi.",
       "visual_guardrail_en": "traditional long slender bamboo flute (Saluang) held diagonally by a Minangkabau musician sitting cross-legged on a woven mat under warm lantern glow",
       "vlm_detect_label": "long bamboo flute Saluang"
@@ -299,7 +512,15 @@
       "id": "talempong",
       "asset_name": "Talempong Pacik",
       "category": "Alat Musik",
-      "keywords": ["talempong", "gamelan", "gong", "pesta", "baralek", "musik", "ceria"],
+      "keywords": [
+        "talempong",
+        "gamelan",
+        "gong",
+        "pesta",
+        "baralek",
+        "musik",
+        "ceria"
+      ],
       "philosophy": "Alat musik pukul dari kuningan yang dimainkan secara interlocking (saling mengisi nada); melambangkan harmoni kebersamaan bahwa suara indah hanya lahir dari kerja sama.",
       "visual_guardrail_en": "gleaming bronze kettle-gong instruments (Talempong) arranged on a red-gold carved wooden rack played with wooden mallets during a festive Minang gathering",
       "vlm_detect_label": "bronze kettle-gong Talempong instruments"
@@ -308,7 +529,14 @@
       "id": "silek_minang",
       "asset_name": "Silek Minangkabau",
       "category": "Tradisi & Bela Diri",
-      "keywords": ["silek", "silat", "pendekar", "galanggang", "latihan", "bela diri"],
+      "keywords": [
+        "silek",
+        "silat",
+        "pendekar",
+        "galanggang",
+        "latihan",
+        "bela diri"
+      ],
       "philosophy": "Bela diri tradisional berfalsafah 'Lahir silek mancari kawan, batin silek mancari Tuhan'—bukan untuk menyerang, melainkan menjaga diri, kehormatan, dan ketenangan jiwa.",
       "visual_guardrail_en": "young Minangkabau martial artist in traditional loose black Galembong trousers and headband performing a graceful low Silek stance in a moonlit village courtyard",
       "vlm_detect_label": "martial artist in traditional black Silek attire"
@@ -317,7 +545,14 @@
       "id": "carano",
       "asset_name": "Carano (Siriah Langkok)",
       "category": "Tradisi & Adat",
-      "keywords": ["carano", "sirih", "tamu", "pasambahan", "adat", "sambutan"],
+      "keywords": [
+        "carano",
+        "sirih",
+        "tamu",
+        "pasambahan",
+        "adat",
+        "sambutan"
+      ],
       "philosophy": "Wadah kuningan berisi daun sirih, pinang, gambir, dan kapur sebagai pembuka kata dalam upacara adat (*Pasambahan*), melambangkan keterbukaan hati dan penghormatan tertinggi kepada tamu.",
       "visual_guardrail_en": "ornate gleaming brass pedestal bowl (Carano) draped with crimson embroidered cloth holding fresh green betel leaves and traditional ceremonial offerings",
       "vlm_detect_label": "ornate brass ceremonial Carano bowl with betel leaves"
@@ -326,7 +561,15 @@
       "id": "kapal_rantau",
       "asset_name": "Kapal Dagang & Tradisi Marantau",
       "category": "Tradisi & Sejarah",
-      "keywords": ["kapal", "pelabuhan", "rantau", "marantau", "laut", "berlayar", "malin"],
+      "keywords": [
+        "kapal",
+        "pelabuhan",
+        "rantau",
+        "marantau",
+        "laut",
+        "berlayar",
+        "malin"
+      ],
       "philosophy": "Tradisi marantau bukan sekadar mencari harta, melainkan perjalanan menempa kemandirian, ilmu, dan karakter agar kelak mampu memberi manfaat bagi kampung halaman.",
       "visual_guardrail_en": "classic wooden Nusantara merchant sailing ship anchored at a scenic West Sumatra coastal harbor with warm golden sunset reflecting on calm waves",
       "vlm_detect_label": "traditional wooden sailing ship at harbor"
@@ -335,7 +578,14 @@
       "id": "marawa",
       "asset_name": "Marawa (Bendera Adat Minangkabau)",
       "category": "Simbol Adat",
-      "keywords": ["marawa", "bendera", "luhak", "pesta", "baralek", "nagari"],
+      "keywords": [
+        "marawa",
+        "bendera",
+        "luhak",
+        "pesta",
+        "baralek",
+        "nagari"
+      ],
       "philosophy": "Bendera tiga warna vertikal: Hitam melambangkan keteguhan Luhak Limapuluh Kota, Merah melambangkan keberanian Luhak Agam, dan Kuning melambangkan keagungan Luhak Tanah Datar.",
       "visual_guardrail_en": "tall traditional Minangkabau tricolor vertical flags (Marawa) with bold black, red, and golden-yellow stripes fluttering proudly beside a Rumah Gadang courtyard",
       "vlm_detect_label": "vertical black red and yellow Marawa flag"
@@ -563,7 +813,71 @@
       "depan": "muko",
       "belakang": "balakang",
       "bersama": "basamo",
-      "sendiri": "surang"
+      "sendiri": "surang",
+      "setelah": "sasudah",
+      "kemudian": "sudah tu",
+      "lalu": "lalu",
+      "ketika": "katiko",
+      "saat": "wakatu",
+      "akhirnya": "akhianyo",
+      "sambil": "sambia",
+      "melewati": "malinteh",
+      "terdampar": "tadampar",
+      "berbahagia": "sanang bana",
+      "marah-marah": "bangih bana",
+      "meminta maaf": "mamintak maaf",
+      "minta maaf": "mintak maaf",
+      "mengutuk": "manyumpah",
+      "dikutuk": "disumpah",
+      "menolak": "manulak",
+      "berkorban": "bakorban",
+      "membakar": "mambaka",
+      "utang": "utang",
+      "surat": "surek",
+      "petir": "patuih",
+      "sumpah": "sumpah",
+      "kemenangan": "kamanangan",
+      "pertempuran": "parang",
+      "kota": "kota",
+      "toko": "kadai",
+      "ibunya": "mandenyo",
+      "ayahnya": "apaknyo",
+      "anaknya": "anaknyo",
+      "istrinya": "bininyo",
+      "suaminya": "lakinyo",
+      "rumahnya": "rumahnyo",
+      "kapalnya": "kapanyo",
+      "perahunya": "biduaknyo",
+      "kembali": "baliak",
+      "menjadi": "manjadi",
+      "berubah": "barubah",
+      "miskin": "bansaik",
+      "kaya": "kayo",
+      "durhaka": "durhako",
+      "licik": "culas",
+      "menipu": "manjua",
+      "menikah": "manikah",
+      "merindukan": "marindukan",
+      "perjalanan": "pajalanan",
+      "pelabuhan": "palabuhan",
+      "pedagang": "padagang",
+      "nelayan": "nalayan",
+      "petani": "patani",
+      "raja": "rajo",
+      "ratu": "puti",
+      "kayu bakar": "kayu baka",
+      "berlutut": "basujuik",
+      "menghancurkan": "mahancuakan",
+      "menulis": "manulih",
+      "membaca": "mambaco",
+      "berjuang": "bajuang",
+      "menang": "manang",
+      "kalah": "kalah",
+      "kaget": "takajuik",
+      "luka": "luko",
+      "menyambut": "manyambuik",
+      "merayakan": "marayokan",
+      "melawan": "malawan"
     },
     "dialect_overrides": {
       "agam": {
@@ -711,8 +1025,8 @@
       "maajak": "maaja'",
       "mamacik": "mamaci'",
       "baralek": "barale'",
-      "baliek": "balia'",
-      "maliek": "malia'",
+      "baliek": "balie'",
+      "maliek": "malie'",
       "manjawek": "manjawe'",
       "batanyo": "batanyo",
       "tagak": "taga'",
@@ -733,7 +1047,70 @@
       "maadok": "ma-ado'",
       "mandanga": "mandanga",
       "balayia": "balayia",
-      "mandayuang": "mandayuang"
+      "mandayuang": "mandayuang",
+      "baliak": "balia'",
+      "mandenyo": "mandenyo",
+      "tadampar": "tadampar",
+      "patuih": "patuh",
+      "surek": "sure'"
     }
+  },
+  "verified_idioms": {
+    "mande": "Panggilan sayang dan hormat untuk ibu di Minangkabau.",
+    "bundo": "Sosok ibu bijaksana penjaga nilai adat dan marwah keluarga.",
+    "bundo kanduang": "Pemimpin perempuan adat pemegang pusaka kaum Minangkabau.",
+    "marantau": "Tradisi pergi keluar kampung mencari ilmu, pengalaman, dan kemandirian.",
+    "rantau": "Wilayah luar Luhak tempat perantau menimba ilmu dan pengalaman.",
+    "kampuang": "Kampung halaman tempat asal keluarga dan adat berada.",
+    "nagari": "Kesatuan masyarakat hukum adat tradisional di Minangkabau.",
+    "dunsanak": "Saudara, kerabat, atau sesama warga yang terikat kekeluargaan.",
+    "badunsanak": "Hidup rukun dan saling membantu dalam ikatan persaudaraan.",
+    "surau": "Pusat pendidikan agama, adat, dan budi pekerti anak laki-laki Minang.",
+    "silek": "Bela diri tradisional Minangkabau untuk ketenangan batin dan membela diri.",
+    "biduak": "Perahu kayu tradisional masyarakat pesisir dan sungai.",
+    "kapa": "Kapal dagang kayu besar penghubung pesisir dengan tanah rantau.",
+    "tapian": "Tepi pantai atau dermaga tempat perahu bersandar.",
+    "pusako": "Warisan nilai adat, martabat, dan harta kaum turun-temurun.",
+    "mufakaik": "Kesepakatan bersama yang lahir lewat musyawarah adil.",
+    "pituah": "Nasihat adat bernilai luhur dari tetua kepada generasi muda.",
+    "sambah": "Ungkapan penghormatan pembuka bicara dalam adat Minangkabau.",
+    "carano": "Wadah kuningan berisi sirih adat pembuka musyawarah.",
+    "lapau": "Kedai tradisional tempat warga berdiskusi dan bertukar kabar.",
+    "pakan": "Pasar tradisional mingguan tempat berdagang dan bersilaturahmi.",
+    "galanggang": "Halaman terbuka tempat latihan silek atau acara adat.",
+    "sumbang": "Perilaku atau ucapan yang menyalahi tata krama adat.",
+    "sumbang kato": "Tutur kata kasar atau tidak sopan kepada orang lain.",
+    "ilimu": "Pengetahuan yang menjadi bekal kebaikan dan kemajuan nagari.",
+    "budi": "Akhlak dan budi pekerti luhur yang lebih berharga dari harta.",
+    "baso": "Bahasa dan sopan santun dalam bertutur kata.",
+    "baralek": "Pesta adat pernikahan atau pengangkatan penghulu.",
+    "rangkiang": "Lumbung padi adat lambang ketahanan pangan kaum.",
+    "saluak": "Destar berlipat milik Penghulu lambang luasnya kebijaksanaan.",
+    "deta": "Penutup kepala kain tradisional laki-laki Minangkabau.",
+    "tikuluak": "Penutup kepala kain berbentuk tanduk kerbau khas Bundo Kanduang.",
+    "suntiang": "Mahkota emas bertingkat yang hanya dipakai pengantin perempuan (Anak Daro).",
+    "marawa": "Bendera adat tiga warna: hitam, merah, dan kuning.",
+    "saluang": "Seruling bambu khas Minangkabau dengan teknik napas bersambung.",
+    "talempong": "Alat musik pukul kuningan tradisional yang dimainkan harmonis.",
+    "gonjong": "Atap melengkung runcing menyerupai tanduk kerbau pada Rumah Gadang.",
+    "rumah gadang": "Rumah adat panggung Minangkabau tempat musyawarah dan keluarga kaum.",
+    "songket": "Kain tenun tangan berbenang emas khas Pandai Sikek.",
+    "pucuak rabuang": "Motif tunas bambu lambang hidup yang berguna sepanjang usia.",
+    "kaluak paku": "Motif pakis melingkar lambang tanggung jawab membimbing kemenakan.",
+    "kaba": "Tradisi cerita lisan Minangkabau yang sarat pesan moral.",
+    "tambo": "Kisah sejarah dan asal-usul adat istiadat Minangkabau.",
+    "adaik": "Aturan dan nilai budaya hidup masyarakat Minangkabau.",
+    "syarak": "Ajaran agama Islam yang menjadi sendi adat Minangkabau.",
+    "mamak": "Paman dari pihak ibu yang membimbing kemenakan.",
+    "kamanakan": "Keponakan dari saudara perempuan yang dibimbing seorang Mamak.",
+    "anak daro": "Pengantin perempuan dalam upacara adat baralek.",
+    "marapulai": "Pengantin laki-laki dalam upacara adat baralek.",
+    "datuak": "Gelar kehormatan bagi Penghulu atau pemimpin kaum adat.",
+    "niniak": "Tetua atau nenek penjaga tradisi dan pusaka keluarga.",
+    "palabuhan": "Pelabuhan atau bandar niaga tempat kapal dagang berlabuh.",
+    "durhako": "Sikap menolak, menyakiti, atau melanggar bakti kepada orang tua.",
+    "bakorban": "Merelakan kepentingan diri demi keselamatan dan kehormatan keluarga.",
+    "surek": "Surat atau pesan tertulis yang disampaikan dari jauh.",
+    "patuih": "Petir dan guruh di langit tanda murka alam dalam legenda."
   }
 }

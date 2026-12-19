@@ -1,7 +1,7 @@
 """
 Generator dan validator dataset fine-tuning Bakaba (Stage 2 + kamus mini RAG).
 Menghasilkan data/dataset_bakaba.jsonl berbasis data/minang_kb.json:
-- bakaba_translate_scene: 62 skenario unik x 4 dialek berbeda (248 sampel)
+- bakaba_translate_scene: 100 skenario unik x 4 dialek berbeda (400 sampel)
 - bakaba_branch_stylize: 10 dilema cabang x 4 dialek berbeda (40 sampel)
 """
 
@@ -27,35 +27,53 @@ BRANCH_STYLIZER_SYS = (
 )
 
 
-def extract_relevant_glossary(text_indo: str, dialect_key: str, kb: dict, limit: int = 12) -> str:
+def extract_relevant_glossary(text_indo: str, dialect_key: str, kb: dict, limit: int = 14) -> str:
     gloss = kb.get("minang_glossary", {})
     general = gloss.get("general", {})
     overrides = gloss.get("dialect_overrides", {}).get(dialect_key, {})
+    merged = {**general, **overrides}
     low = (text_indo or "").lower()
-    tokens = set(re.findall(r"[a-z]+", low))
+    raw_tokens = re.findall(r"[a-z]+(?:-[a-z]+)?", low)
+    tok_set = set(raw_tokens)
 
     pairs = []
     seen = set()
 
-    # Prioritaskan kata khas dialek terlebih dahulu
-    for k, v in overrides.items():
-        if (k in tokens or (" " in k and k in low)) and k not in seen:
+    def _add(k, v):
+        if k not in seen and len(pairs) < limit:
             pairs.append(f"{k}={v}")
             seen.add(k)
-            if len(pairs) >= limit:
-                return ", ".join(pairs)
 
-    for k, v in general.items():
-        if (k in tokens or (" " in k and k in low)) and k not in seen:
-            pairs.append(f"{k}={v}")
-            seen.add(k)
-            if len(pairs) >= limit:
-                break
+    # 1. Frasa multi-kata terlebih dahulu
+    for k, v in merged.items():
+        if (" " in k or "-" in k) and k in low:
+            _add(k, v)
+
+    # 2. Override dialek
+    for k, v in overrides.items():
+        if " " not in k and k in tok_set:
+            _add(k, v)
+
+    # 3. Kecocokan token eksak & akar imbuhan (-nya, ber-, me-, ter-)
+    for tok in raw_tokens:
+        if tok in merged:
+            _add(tok, merged[tok])
+            continue
+        if tok.endswith("nya") and len(tok) > 5:
+            stem = tok[:-3]
+            if stem in merged:
+                _add(tok, f"{merged[stem]}nyo")
+                continue
+        for pref in ("ber", "ter", "men", "mem", "me"):
+            if tok.startswith(pref) and len(tok) > len(pref) + 3:
+                stem = tok[len(pref):]
+                if stem in merged:
+                    _add(stem, merged[stem])
+                    break
 
     if not pairs:
-        # Fallback: tampilkan 5 kata override dialek terpenting
         for k, v in list(overrides.items())[:5]:
-            pairs.append(f"{k}={v}")
+            _add(k, v)
     return ", ".join(pairs)
 
 
@@ -66,11 +84,14 @@ def build_scene_user_prompt(
     kato_type: str,
     mood: str,
     glossary_str: str,
+    must_keep_names: list = None,
 ) -> str:
     sig_vocab = ", ".join(d_info.get("signature_vocab", [])[:8])
+    names_str = ", ".join(must_keep_names) if must_keep_names else "-"
     return (
         f"Ubah narasi adegan berikut ke Baso Minangkabau dialek {d_info['name']} ({dialect_key}) "
         f"gaya Tukang Kaba (etika: {kato_type}, mood: {mood}) dalam JSON valid TANPA mengubah nama tokoh atau jalan cerita.\n"
+        f"Nama Tokoh (JANGAN UBAH): {names_str}\n"
         f"Kosakata Khas Dialek: {sig_vocab}\n"
         f"Referensi Kamus Mini (RAG): {glossary_str}\n"
         f"Narasi Indonesia: {narration_indo}\n"
@@ -869,6 +890,470 @@ SCENE_BANK = [
             "pesisir": "Iniek manasehati cucunyo supayo rajin baraja, sopan di rantau, jo jangan malupokan kampung asal.",
         },
     },
+
+    # --- 13. Tambahan Terarah: Malin Kundang Lengkap & Imbuhan ---
+    {
+        "indo": "Mande Rubayah mencari kayu bakar setiap pagi di kaki Gunung Padang untuk menghidupi anaknya.",
+        "names": ["Mande Rubayah"],
+        "kato": "Kato Manurun", "mood": "syahdu",
+        "idioms": [{"word": "Mande", "meaning": "Panggilan sayang dan hormat untuk ibu di Minangkabau."}],
+        "d": {
+            "agam": "Mande Rubayah mancari kayu baka pagi bana di kaki Gunuang Padang untuak rasaki anaknyo.",
+            "tanah_datar": "Bundo Mande Rubayah mancari kayu baka tiok pagi di kaki Gunuang Padang demi manafkahi anak kanduangnyo.",
+            "limapuluh_kota": "Mande Rubayah pai mancari kayu baka tiok pagi di kaki Gunuang Padang, elok bana usaho baliau untuak anaknyo.",
+            "pesisir": "Mande Rubayah mancari kayu baka di kaki Gunuang Padang tapi pantai untuak maiduiki anaknyo surang diri.",
+        },
+    },
+    {
+        "indo": "Setelah terdampar di pantai asing, Malin Kundang bekerja keras hingga menjadi saudagar kaya.",
+        "names": ["Malin Kundang"],
+        "kato": "Kato Mandata", "mood": "ceria",
+        "idioms": [{"word": "rantau", "meaning": "Wilayah luar Luhak tempat perantau menimba ilmu dan pengalaman."}],
+        "d": {
+            "agam": "Sasudah tadampar di pantai urang, Malin Kundang bakarajo kareh bana sampai manjadi padagang kayo.",
+            "tanah_datar": "Sasudah tadampar di tapian rantau, Malin Kundang bajariah kuek hinggo manjadi saudagar kayo raya.",
+            "limapuluh_kota": "Sasudah tadampar di pantai jauh, Malin Kundang lai bakarajo kuaik sampai jadi saudagar kayo bana.",
+            "pesisir": "Sasudah tadampar di pantai asing, Malin Kundang badagang kareh sampai sukses manjadi saudagar kayo.",
+        },
+    },
+    {
+        "indo": "Istri Malin Kundang terkejut melihat ibu tua berpakaian lusuh datang memeluk suaminya.",
+        "names": ["Malin Kundang"],
+        "kato": "Kato Malereang", "mood": "tegang",
+        "idioms": [{"word": "bundo", "meaning": "Sosok ibu bijaksana penjaga nilai adat dan marwah keluarga."}],
+        "d": {
+            "agam": "Bini Malin Kundang takajuik bana maliek mande tuo babaju lusuah datang mamaluak lakinyo ko.",
+            "tanah_datar": "Istri Malin Kundang takajuik manampak bundo tuo babaju sederhana datang marangkuah suaminyo di tapian.",
+            "limapuluh_kota": "Bini Malin Kundang takajuik lai maliek mande tuo babaju lusuah datang mamaluak lakinyo tu.",
+            "pesisir": "Bini Malin Kundang takajuik bana maliek mande tuo babaju lusuah balari mamaluak suaminyo di dermaga.",
+        },
+    },
+    {
+        "indo": "Mande Rubayah mengenali bekas luka lama di lengan Malin Kundang saat mendekat di dermaga.",
+        "names": ["Mande Rubayah", "Malin Kundang"],
+        "kato": "Kato Manurun", "mood": "syahdu",
+        "idioms": [{"word": "tapian", "meaning": "Tepi pantai atau dermaga tempat perahu bersandar."}],
+        "d": {
+            "agam": "Mande Rubayah kanal bana bakeh luko lamo di langan Malin Kundang wakatu madakek ka dermaga tu.",
+            "tanah_datar": "Mande Rubayah mangenali tando luko lamo di langan Malin Kundang tatkalo marapek di tapian nagari.",
+            "limapuluh_kota": "Mande Rubayah lai kanal bakeh luko di langan Malin Kundang wakatu mandakek ka tapian dermaga.",
+            "pesisir": "Mande Rubayah mangenali bakeh luko di langan Malin Kundang katiko balari dakek kapa di tapian.",
+        },
+    },
+    {
+        "indo": "Malin Kundang marah-marah dan menolak mengakui ibunya di hadapan awak kapal.",
+        "names": ["Malin Kundang"],
+        "kato": "Kato Mandaki", "mood": "tegang",
+        "idioms": [{"word": "durhako", "meaning": "Sikap menolak, menyakiti, atau melanggar bakti kepada orang tua."}],
+        "d": {
+            "agam": "Malin Kundang bangih bana jo manulak mangakui mandenyo di muko awak kapa ko.",
+            "tanah_datar": "Malin Kundang murko sarato anggan mangakui bundo kanduangnyo di hadapan awak kapa dagang.",
+            "limapuluh_kota": "Malin Kundang bangih bana ndak mau mangakui mandenyo di muko awak kapa, sungguah durhako.",
+            "pesisir": "Malin Kundang bangih bana di ateh kapa, manulak mangakui mandenyo surang di hadapan awak kapa.",
+        },
+    },
+    {
+        "indo": "Dengan hati hancur, ibunya berlutut di atas pasir pantai sambil berdoa kepada Tuhan.",
+        "names": [],
+        "kato": "Kato Mandaki", "mood": "syahdu",
+        "idioms": [{"word": "mande", "meaning": "Panggilan sayang dan hormat untuk ibu di Minangkabau."}],
+        "d": {
+            "agam": "Jo hati hancua bana, mandenyo basujuik di ateh pasia pantai sambia badoa ka Tuhan.",
+            "tanah_datar": "Dengan dada pilu, bundonyo basujuik di tapian pantai mambisikkan doa kapado Tuhan Yang Maha Kuaso.",
+            "limapuluh_kota": "Hati mandenyo hancua bana, baliau basujuik di pasia pantai lai badoa khusyuk ka Tuhan.",
+            "pesisir": "Dengan hati remuk, mandenyo basujuik di pasia pantai lauik sambia badoa panuah air mato.",
+        },
+    },
+    {
+        "indo": "Petir menyambar langit yang gelap ketika kapal Malin Kundang diterjang badai di tengah laut.",
+        "names": ["Malin Kundang"],
+        "kato": "Kato Manurun", "mood": "tegang",
+        "idioms": [{"word": "patuih", "meaning": "Petir dan guruh di langit tanda murka alam dalam legenda."}],
+        "d": {
+            "agam": "Patuih manyambar langik kalam katiko kapa Malin Kundang dihantam badai di tangah lauik ko.",
+            "tanah_datar": "Patuih manggagar di langik galok tatkalo kapa Malin Kundang dilando galombang badai nan dahsyat.",
+            "limapuluh_kota": "Patuih manyambar langik nan kalam, kapa Malin Kundang karam dihampeh badai gadang di lauik.",
+            "pesisir": "Patuih manyambar di ateh ombak kalam wakatu kapa dagang Malin Kundang diterjang badai lauik.",
+        },
+    },
+    {
+        "indo": "Malin Kundang akhirnya berubah menjadi batu bersujud di Pantai Air Manis sebagai pengingat abadi.",
+        "names": ["Malin Kundang", "Pantai Air Manis"],
+        "kato": "Kato Manurun", "mood": "syahdu",
+        "idioms": [{"word": "kaba", "meaning": "Tradisi cerita lisan Minangkabau yang sarat pesan moral."}],
+        "d": {
+            "agam": "Malin Kundang akhianyo barubah jadi batu basujuik di Pantai Air Manis sabagai paingek salamo-lamonyo bana.",
+            "tanah_datar": "Malin Kundang akhianyo disumpah manjadi batu basujuik di Pantai Air Manis sabagai tambo pangajaran nagari.",
+            "limapuluh_kota": "Malin Kundang lai barubah jadi batu basujuik di Pantai Air Manis untuak palajaran awak basamo.",
+            "pesisir": "Akhianyo Malin Kundang disumpah manjadi batu basujuik di tapi Pantai Air Manis dek durhako ka mande.",
+        },
+    },
+    {
+        "indo": "Malin Kundang melihat pantai yang tenang sambil memikirkan kapalnya yang rusak.",
+        "names": ["Malin Kundang"],
+        "kato": "Kato Manurun", "mood": "syahdu",
+        "idioms": [{"word": "kapa", "meaning": "Kapal dagang kayu besar penghubung pesisir dengan tanah rantau."}],
+        "d": {
+            "agam": "Malin Kundang maliek pantai tanang bana sambia mangana kapanyo nan lah rusak tu.",
+            "tanah_datar": "Malin Kundang mamandang tapian nan tanang sambia bafikia nasib kapa dagangnyo nan rusak.",
+            "limapuluh_kota": "Malin Kundang maliek pantai elok nan tanang, hatinyo risau mangana kapanyo rusak.",
+            "pesisir": "Malin Kundang maliek ombak pantai nan tanang sambia mangana kapa kayunyo nan rusak di lauik.",
+        },
+    },
+    {
+        "indo": "Malin Kundang berjalan melewati ladang sawah yang hijau sebelum tiba di rumahnya.",
+        "names": ["Malin Kundang"],
+        "kato": "Kato Mandata", "mood": "ceria",
+        "idioms": [{"word": "kampuang", "meaning": "Kampung halaman tempat asal keluarga dan adat berada."}],
+        "d": {
+            "agam": "Malin Kundang bajalan malinteh sawah hijau ko sabalun tibo di rumah mandenyo di kampuang.",
+            "tanah_datar": "Malin Kundang malangkah malinteh sawah nan subua sabalun sampai di halaman rumah nagari.",
+            "limapuluh_kota": "Malin Kundang bajalan malinteh sawah hijau nan elok sabalun baliak ka rumahnyo.",
+            "pesisir": "Malin Kundang bajalan malinteh ladang sawah hijau manuju rumah lamo mandenyo.",
+        },
+    },
+    {
+        "indo": "Malin Kundang bertanya kepada ibunya di Rumah Gadang dengan penuh penyesalan.",
+        "names": ["Malin Kundang"],
+        "kato": "Kato Mandaki", "mood": "syahdu",
+        "idioms": [{"word": "rumah gadang", "meaning": "Rumah adat panggung Minangkabau tempat musyawarah dan keluarga kaum."}],
+        "d": {
+            "agam": "Malin Kundang batanyo ka mandenyo di Rumah Gadang jo hati manyasa bana.",
+            "tanah_datar": "Malin Kundang batanyo santun kapado bundonyo di Rumah Gadang panuah raso khilaf.",
+            "limapuluh_kota": "Malin Kundang batanyo elok-elok ka mandenyo di Rumah Gadang, lai manyasa hatinyo.",
+            "pesisir": "Malin Kundang batanyo lambuik kapado mandenyo di Rumah Gadang sambia manunduak manyasa.",
+        },
+    },
+    {
+        "indo": "Malin Kundang meminta maaf kepada ibunya setelah sadar atas kesalahannya.",
+        "names": ["Malin Kundang"],
+        "kato": "Kato Mandaki", "mood": "syahdu",
+        "idioms": [{"word": "mande", "meaning": "Panggilan sayang dan hormat untuk ibu di Minangkabau."}],
+        "d": {
+            "agam": "Malin Kundang mamintak maaf ka mandenyo sasudah sadar bana ateh kasalahannyo ko.",
+            "tanah_datar": "Malin Kundang mahaturkan maaf kapado bundonyo sasudah insyaf ateh khilafnyo di masa lalu.",
+            "limapuluh_kota": "Malin Kundang mintak maaf elok-elok ka mandenyo sasudah tau salahnyo, hatinyo lai sadiah.",
+            "pesisir": "Malin Kundang basujuik mamintak maaf kapado mandenyo sasudah manyadari kasalahannyo di rantau.",
+        },
+    },
+
+    # --- 14. Tambahan Terarah: Sitti Nurbaya Lengkap ---
+    {
+        "indo": "Baginda Sulaiman mendidik putrinya Sitti Nurbaya dengan kasih sayang di Kota Padang.",
+        "names": ["Baginda Sulaiman", "Sitti Nurbaya"],
+        "kato": "Kato Manurun", "mood": "ceria",
+        "idioms": [{"word": "ilimu", "meaning": "Pengetahuan yang menjadi bekal kebaikan dan kemajuan nagari."}],
+        "d": {
+            "agam": "Baginda Sulaiman mandidiak anaknyo Sitti Nurbaya jo kasiah sayang bana di Kota Padang ko.",
+            "tanah_datar": "Baginda Sulaiman mambimbiang putrinyo Sitti Nurbaya panuah adaik jo kasiah di Kota Padang.",
+            "limapuluh_kota": "Baginda Sulaiman elok bana mandidiak Sitti Nurbaya jo sayang di Kota Padang.",
+            "pesisir": "Baginda Sulaiman mangasuah Sitti Nurbaya jo ilimu jo budi di tapi Kota Padang.",
+        },
+    },
+    {
+        "indo": "Samsulbahri berangkat berlayar menuju Batavia untuk melanjutkan sekolah kedokteran.",
+        "names": ["Samsulbahri", "Batavia"],
+        "kato": "Kato Mandaki", "mood": "syahdu",
+        "idioms": [{"word": "marantau", "meaning": "Tradisi pergi keluar kampung mencari ilmu, pengalaman, dan kemandirian."}],
+        "d": {
+            "agam": "Samsulbahri pai balayia marantau ka Batavia untuak malanjuikan sakolah dokter bana.",
+            "tanah_datar": "Samsulbahri malangkah marantau manuju Batavia demi manuntuik ilimu kadokteran nan tinggi.",
+            "limapuluh_kota": "Samsulbahri balayia marantau ka Batavia, lai nak lanjuik sakolah dokter di sinan.",
+            "pesisir": "Samsulbahri naiak kapa balayia ka Batavia untuak malanjuikan sakolah dokter di rantau.",
+        },
+    },
+    {
+        "indo": "Datuk Maringgih yang licik menyuruh kaki tangannya membakar toko milik Baginda Sulaiman.",
+        "names": ["Datuk Maringgih", "Baginda Sulaiman"],
+        "kato": "Kato Malereang", "mood": "tegang",
+        "idioms": [{"word": "datuak", "meaning": "Gelar kehormatan bagi Penghulu atau pemimpin kaum adat."}],
+        "d": {
+            "agam": "Datuk Maringgih nan culas bana manyuruah anak buahnyo mambaka kadai Baginda Sulaiman tu.",
+            "tanah_datar": "Datuk Maringgih nan licik mamarentahkan urang suruahannyo mambaka kadai dagang Baginda Sulaiman.",
+            "limapuluh_kota": "Datuk Maringgih ndak elok hatinyo, disuruahnyo urang mambaka kadai milik Baginda Sulaiman.",
+            "pesisir": "Datuk Maringgih nan culas manyuruah kaki tangannyo mambaka kadai Baginda Sulaiman malam-malam.",
+        },
+    },
+    {
+        "indo": "Setelah usahanya hancur, Baginda Sulaiman terjerat utang besar kepada Datuk Maringgih.",
+        "names": ["Baginda Sulaiman", "Datuk Maringgih"],
+        "kato": "Kato Malereang", "mood": "tegang",
+        "idioms": [{"word": "budi", "meaning": "Akhlak dan budi pekerti luhur yang lebih berharga dari harta."}],
+        "d": {
+            "agam": "Sasudah usahonyo hancua bana, Baginda Sulaiman tajarek utang gadang ka Datuk Maringgih.",
+            "tanah_datar": "Sasudah parniagaannyo musnah, Baginda Sulaiman tajarat utang barek kapado Datuk Maringgih.",
+            "limapuluh_kota": "Sasudah usahonyo habih, Baginda Sulaiman lai tajarek utang gadang ka Datuk Maringgih.",
+            "pesisir": "Sasudah kadainyo hancua, Baginda Sulaiman tajarek utang gadang di tangan Datuk Maringgih.",
+        },
+    },
+    {
+        "indo": "Sitti Nurbaya menangis di hadapan Datuk Maringgih yang marah-marah di dalam rumah.",
+        "names": ["Sitti Nurbaya", "Datuk Maringgih"],
+        "kato": "Kato Mandaki", "mood": "tegang",
+        "idioms": [{"word": "sumbang kato", "meaning": "Tutur kata kasar atau tidak sopan kepada orang lain."}],
+        "d": {
+            "agam": "Sitti Nurbaya manangih bana di muko Datuk Maringgih nan bangih dalam rumah ko.",
+            "tanah_datar": "Sitti Nurbaya mangaluaan aia mato pilu di muko Datuk Maringgih nan bangih bana di rumah.",
+            "limapuluh_kota": "Sitti Nurbaya manangih sadiah di muko Datuk Maringgih nan bangih bana di rumah.",
+            "pesisir": "Sitti Nurbaya manangih di dapan Datuk Maringgih nan bangih-bangih di ruang dalam rumah.",
+        },
+    },
+    {
+        "indo": "Sitti Nurbaya rela berkorban menikah demi menyelamatkan ayahnya dari penjara.",
+        "names": ["Sitti Nurbaya"],
+        "kato": "Kato Mandaki", "mood": "syahdu",
+        "idioms": [{"word": "bakorban", "meaning": "Merelakan kepentingan diri demi keselamatan dan kehormatan keluarga."}],
+        "d": {
+            "agam": "Sitti Nurbaya rela bakorban manikah demi manyalamaikan apaknyo dari panjaro ko.",
+            "tanah_datar": "Sitti Nurbaya tuluih bakorban demi marwah jo kasalamatan apaknyo dari hukuman panjaro.",
+            "limapuluh_kota": "Sitti Nurbaya lai rela bakorban manikah demi manolong apaknyo lapeh dari panjaro.",
+            "pesisir": "Sitti Nurbaya rela bakorban hati manikah agar apaknyo salamaik dari panjaro.",
+        },
+    },
+    {
+        "indo": "Sitti Nurbaya menulis surat penuh rindu untuk Samsulbahri yang berada jauh di rantau.",
+        "names": ["Sitti Nurbaya", "Samsulbahri"],
+        "kato": "Kato Mandata", "mood": "syahdu",
+        "idioms": [{"word": "surek", "meaning": "Surat atau pesan tertulis yang disampaikan dari jauh."}],
+        "d": {
+            "agam": "Sitti Nurbaya manulih surek taragak bana untuak Samsulbahri nan jauh di rantau tu.",
+            "tanah_datar": "Sitti Nurbaya mangarang surek panuah rindu kapado Samsulbahri nan jauh di tanah rantau.",
+            "limapuluh_kota": "Sitti Nurbaya manulih surek rindu elok untuak Samsulbahri nan jauh di rantau.",
+            "pesisir": "Sitti Nurbaya manulih surek rindu di meja kayu untuak Samsulbahri di sabarang lauik.",
+        },
+    },
+    {
+        "indo": "Sitti Nurbaya dan Samsulbahri berbicara jujur tentang masa depan mereka di rumah.",
+        "names": ["Sitti Nurbaya", "Samsulbahri"],
+        "kato": "Kato Mandata", "mood": "syahdu",
+        "idioms": [{"word": "baso", "meaning": "Bahasa dan sopan santun dalam bertutur kata."}],
+        "d": {
+            "agam": "Sitti Nurbaya jo Samsulbahri basabuik luruih bana soal maso depan mareka di rumah.",
+            "tanah_datar": "Sitti Nurbaya jo Samsulbahri baolah rundiangan luruih soal nasib isuak di rumah nagari.",
+            "limapuluh_kota": "Sitti Nurbaya jo Samsulbahri bacerito elok-elok soal maso depan basamo di rumah.",
+            "pesisir": "Sitti Nurbaya jo Samsulbahri basabuik jujur soal cita-cita mareka di rumah tapi pantai.",
+        },
+    },
+
+    # --- 15. Tambahan Terarah: Tenggelamnya Kapal Van der Wijck ---
+    {
+        "indo": "Zainuddin tiba di desa asal ayahnya di Batipuh untuk belajar adat dan agama.",
+        "names": ["Zainuddin", "Batipuh"],
+        "kato": "Kato Mandaki", "mood": "syahdu",
+        "idioms": [{"word": "adaik", "meaning": "Aturan dan nilai budaya hidup masyarakat Minangkabau."}],
+        "d": {
+            "agam": "Zainuddin tibo di kampuang apaknyo di Batipuh untuak baraja adaik jo agamo bana.",
+            "tanah_datar": "Zainuddin sampai di nagari Batipuh tanah asa apaknyo demi manuntuik ilimu adaik jo syarak.",
+            "limapuluh_kota": "Zainuddin tibo di Batipuh kampuang apaknyo, nak baraja elok soal adaik jo agamo.",
+            "pesisir": "Zainuddin datang dari jauh ka Batipuh untuak mangenal adaik jo agamo di kampung apaknyo.",
+        },
+    },
+    {
+        "indo": "Hayati menuliskan surat perpisahan yang lembut untuk Zainuddin sebelum berangkat ke kota.",
+        "names": ["Hayati", "Zainuddin"],
+        "kato": "Kato Malereang", "mood": "syahdu",
+        "idioms": [{"word": "surek", "meaning": "Surat atau pesan tertulis yang disampaikan dari jauh."}],
+        "d": {
+            "agam": "Hayati manulih surek bapisah lambuik bana untuak Zainuddin sabalun pai ka kota ko.",
+            "tanah_datar": "Hayati manyampaikan surek pamitan nan haluih kapado Zainuddin sabalun malangkah ka kota.",
+            "limapuluh_kota": "Hayati manulih surek bapisah elok untuak Zainuddin sabalun pai marantau ka kota.",
+            "pesisir": "Hayati manulih surek pamit lambuik untuak Zainuddin sabalun naiak kapa ka kota.",
+        },
+    },
+    {
+        "indo": "Zainuddin bangkit dari kesedihan dan menjadi penulis terkenal di kota rantau.",
+        "names": ["Zainuddin"],
+        "kato": "Kato Mandata", "mood": "ceria",
+        "idioms": [{"word": "rantau", "meaning": "Wilayah luar Luhak tempat perantau menimba ilmu dan pengalaman."}],
+        "d": {
+            "agam": "Zainuddin jago dari sadiah bana, sudah tu manjadi panulih tanamo di kota rantau.",
+            "tanah_datar": "Zainuddin bangkik dari duka hati hinggo manjadi pujangga masyhur di tanah rantau.",
+            "limapuluh_kota": "Zainuddin lai bangkik dari sadiah, kini manjadi panulih elok nan tanamo di rantau.",
+            "pesisir": "Zainuddin bangkik gagah dari sadiah sampai tanamo sabagai panulih di kota rantau.",
+        },
+    },
+    {
+        "indo": "Kapal Van der Wijck diterjang gelombang besar di tengah laut gelap hingga miring.",
+        "names": ["Van der Wijck"],
+        "kato": "Kato Manurun", "mood": "tegang",
+        "idioms": [{"word": "kapa", "meaning": "Kapal dagang kayu besar penghubung pesisir dengan tanah rantau."}],
+        "d": {
+            "agam": "Kapa Van der Wijck dihantam ombak gadang bana di tangah lauik kalam sampai miriang.",
+            "tanah_datar": "Kapa Van der Wijck dilando galombang dahsyat di tangah samudera galok hinggo oliang.",
+            "limapuluh_kota": "Kapa Van der Wijck karam dihantam ombak gadang di lauik kalam, miriang nian badannyo.",
+            "pesisir": "Kapa gadang Van der Wijck dihampeh ombak lauik kalam sampai miriang di tangah badai.",
+        },
+    },
+    {
+        "indo": "Dengan hati tulus, Zainuddin memaafkan Hayati dan mengenang persahabatan mereka sepanjang masa.",
+        "names": ["Zainuddin", "Hayati"],
+        "kato": "Kato Mandaki", "mood": "syahdu",
+        "idioms": [{"word": "budi", "meaning": "Akhlak dan budi pekerti luhur yang lebih berharga dari harta."}],
+        "d": {
+            "agam": "Jo hati tuluih bana, Zainuddin mamaafkan Hayati jo mangana kawan mareka salamo-lamonyo.",
+            "tanah_datar": "Dengan kalapangan hati, Zainuddin mamaafkan Hayati sarato mangana budi baiak mareka.",
+            "limapuluh_kota": "Zainuddin lai tuluih mamaafkan Hayati, elok bana dikenang persahabatan mareka.",
+            "pesisir": "Dengan hati lapang di tapi lauik, Zainuddin mamaafkan Hayati tanpa manyimpan dendam.",
+        },
+    },
+
+    # --- 16. Tambahan Terarah: Sabai Nan Aluih, Batu Menangis & Ragam Latar ---
+    {
+        "indo": "Rajo Babanding berpesan kepada Sabai Nan Aluih agar selalu teguh membela kebenaran.",
+        "names": ["Rajo Babanding", "Sabai Nan Aluih"],
+        "kato": "Kato Manurun", "mood": "syahdu",
+        "idioms": [{"word": "pituah", "meaning": "Nasihat adat bernilai luhur dari tetua kepada generasi muda."}],
+        "d": {
+            "agam": "Rajo Babanding bapasan ka Sabai Nan Aluih supayo taguah bana mambela kabanaran ko.",
+            "tanah_datar": "Rajo Babanding malapeh pituah kapado Sabai Nan Aluih agar istiqamah manjago kabanaran.",
+            "limapuluh_kota": "Rajo Babanding bapasan elok ka Sabai Nan Aluih, lai taguah mambela nan bana.",
+            "pesisir": "Rajo Babanding bapasan bijak kapado Sabai Nan Aluih agar barani mambela kabanaran.",
+        },
+    },
+    {
+        "indo": "Rajo Nan Panjang tertawa sombong di tengah lapangan desa sebelum ditantang Sabai.",
+        "names": ["Rajo Nan Panjang", "Sabai"],
+        "kato": "Kato Malereang", "mood": "tegang",
+        "idioms": [{"word": "galanggang", "meaning": "Halaman terbuka tempat latihan silek atau acara adat."}],
+        "d": {
+            "agam": "Rajo Nan Panjang galak angkuh bana di tangah galanggang kampuang sabalun dilawan Sabai.",
+            "tanah_datar": "Rajo Nan Panjang galak congkak di balai galanggang nagari sabalun dihadang Sabai.",
+            "limapuluh_kota": "Rajo Nan Panjang galak sombong di galanggang, ndak tau Sabai lai maju malawan.",
+            "pesisir": "Rajo Nan Panjang galak angkuh di tangah lapangan desa sabalun Sabai tampil mambela.",
+        },
+    },
+    {
+        "indo": "Di pasar nagari yang ramai, Darmi bersikap sombong dan malu mengakui ibunya yang sederhana.",
+        "names": ["Darmi"],
+        "kato": "Kato Mandaki", "mood": "tegang",
+        "idioms": [{"word": "pakan", "meaning": "Pasar tradisional mingguan tempat berdagang dan bersilaturahmi."}],
+        "d": {
+            "agam": "Di pakan rami ko, Darmi basikap angkuh bana jo malu mangakui mandenyo nan sederhana.",
+            "tanah_datar": "Di pakan nagari nan rami, Darmi sombong sarato malu mangakui bundo kanduangnyo.",
+            "limapuluh_kota": "Di pakan rami, Darmi ndak elok sikapnyo, malu mangakui mandenyo nan sederhana.",
+            "pesisir": "Di pakan tapi pantai nan rami, Darmi angkuh bana jo malu mangakui mandenyo surang.",
+        },
+    },
+    {
+        "indo": "Warga pasar terkejut melihat Darmi menangis menyesal saat kakinya mulai menjadi batu.",
+        "names": ["Darmi"],
+        "kato": "Kato Manurun", "mood": "tegang",
+        "idioms": [{"word": "durhako", "meaning": "Sikap menolak, menyakiti, atau melanggar bakti kepada orang tua."}],
+        "d": {
+            "agam": "Warga pakan takajuik bana maliek Darmi manangih manyasa katiko kakinyo mulai jadi batu.",
+            "tanah_datar": "Isi pakan takajuik manampak Darmi manangih pilu tatkalo kakinyo barubah manjadi batu.",
+            "limapuluh_kota": "Urang pakan takajuik maliek Darmi manangih manyasa, kakinyo lai mulai jadi batu.",
+            "pesisir": "Warga pakan takajuik maliek Darmi manangih manyasa wakatu kakinyo barubah jadi batu.",
+        },
+    },
+    {
+        "indo": "Pada malam hari di dalam surau, para murid duduk melingkar mendengarkan cerita guru.",
+        "names": [],
+        "kato": "Kato Mandaki", "mood": "syahdu",
+        "idioms": [{"word": "surau", "meaning": "Pusat pendidikan agama, adat, dan budi pekerti anak laki-laki Minang."}],
+        "d": {
+            "agam": "Malam hari di dalam surau ko, para murid duduak malingka mandanga kaba guru bana.",
+            "tanah_datar": "Tatkalo malam di surau nagari, anak didik duduak takzim manyimak pituah Angku Guru.",
+            "limapuluh_kota": "Di surau malam hari, murid-murid duduak basamo elok-elok mandanga carito guru.",
+            "pesisir": "Malam nan tanang di surau kampung, para murid duduak malingka mandanga kaba guru.",
+        },
+    },
+    {
+        "indo": "Setelah berjuang bersama, seluruh warga kampung berbahagia merayakan kemenangan di halaman.",
+        "names": [],
+        "kato": "Kato Mandata", "mood": "ceria",
+        "idioms": [{"word": "badunsanak", "meaning": "Hidup rukun dan saling membantu dalam ikatan persaudaraan."}],
+        "d": {
+            "agam": "Sasudah bajuang samo-samo, sadonyo warga kampuang sanang bana marayokan kamanangan di halaman.",
+            "tanah_datar": "Sasudah bajariah basamo, isi nagari bagambira marayokan kamanangan di halaman balairung.",
+            "limapuluh_kota": "Sasudah bajuang basamo, dunsanak sanang bana lai marayokan kamanangan di halaman.",
+            "pesisir": "Sasudah bajuang basamo, warga kampung berbahagia marayokan kamanangan di halaman gadang.",
+        },
+    },
+    {
+        "indo": "Pedagang kain songket menata dagangannya di pasar nagari sambil tersenyum ramah.",
+        "names": [],
+        "kato": "Kato Mandata", "mood": "ceria",
+        "idioms": [{"word": "songket", "meaning": "Kain tenun tangan berbenang emas khas Pandai Sikek."}],
+        "d": {
+            "agam": "Padagang kain songket manato dagangannyo di pakan ko sambia tasanyum ramah bana.",
+            "tanah_datar": "Padagang songket pusako manato kainnyo di pakan nagari dengan budi ramah.",
+            "limapuluh_kota": "Padagang songket elok bana manyusun dagangannyo di pakan sambia tasanyum ka dunsanak.",
+            "pesisir": "Padagang kain songket manato barang di pakan pagi sambia manyapo pembeli jo sanyum.",
+        },
+    },
+    {
+        "indo": "Di ruang sidang balairung yang megah, para penghulu sepakat menjaga kedamaian kaum.",
+        "names": [],
+        "kato": "Kato Malereang", "mood": "syahdu",
+        "idioms": [{"word": "mufakaik", "meaning": "Kesepakatan bersama yang lahir lewat musyawarah adil."}],
+        "d": {
+            "agam": "Di ruang balairung gagah ko, para pangulu saiyo bana manjago kadamaian kaumnyo.",
+            "tanah_datar": "Di balairung Istano nan mulia, niniak mamak bulek mufakaik manjago karukunan kaum.",
+            "limapuluh_kota": "Di balairung gadang, para pangulu duduak basamo sepakat manjago damai dunsanak.",
+            "pesisir": "Di ruang balairung nagari, para datuak bamufakaik menjaga kadamaian warga jo kaum.",
+        },
+    },
+    {
+        "indo": "Dua sahabat itu berjalan kaki melewati jembatan kayu di atas sungai hutan yang jernih.",
+        "names": [],
+        "kato": "Kato Mandata", "mood": "ceria",
+        "idioms": [{"word": "dunsanak", "meaning": "Saudara, kerabat, atau sesama warga yang terikat kekeluargaan."}],
+        "d": {
+            "agam": "Duo kawan tu bajalan malinteh titian kayu di ateh batang aia rimbo nan janiah bana.",
+            "tanah_datar": "Duo sahabaik itu malangkah malinteh jambatan kayu di ateh sungai rimbo nan janiah.",
+            "limapuluh_kota": "Duo dunsanak bajalan malinteh jambatan kayu elok di ateh sungai rimbo nan janiah.",
+            "pesisir": "Duo kawan bajalan malinteh titian kayu di ateh batang aia rimbo nan barasiah.",
+        },
+    },
+    {
+        "indo": "Pagi-pagi sekali, para nelayan menyiapkan perahu kayu di dermaga sebelum melaut.",
+        "names": [],
+        "kato": "Kato Mandata", "mood": "ceria",
+        "idioms": [{"word": "biduak", "meaning": "Perahu kayu tradisional masyarakat pesisir dan sungai."}],
+        "d": {
+            "agam": "Pagi-pagi bana, nalayan manyiapkan biduak kayu di dermaga sabalun pai ka lauik.",
+            "tanah_datar": "Fajar menyingsing, nalayan marapikan biduak kayu di tapian sabalun malayia mancari rasaki.",
+            "limapuluh_kota": "Pagi hari lai, nalayan basamo manyiapkan biduak di dermaga sabalun pai malaut.",
+            "pesisir": "Pagi-pagi di tapian lauik, nalayan manyiapkan biduak kayu jo jalo sabalun balayia.",
+        },
+    },
+    {
+        "indo": "Anak-anak berkumpul di halaman kampung mendengarkan kakek bercerita tentang asal-usul nagari.",
+        "names": [],
+        "kato": "Kato Manurun", "mood": "ceria",
+        "idioms": [{"word": "tambo", "meaning": "Kisah sejarah dan asal-usul adat istiadat Minangkabau."}],
+        "d": {
+            "agam": "Anak-anak bakumpua di halaman kampuang mandanga iniek bakaba soal asal-usul nagari bana.",
+            "tanah_datar": "Anak-anak duduak rapi di halaman nagari manyimak tambo pusako dari iniek tuo.",
+            "limapuluh_kota": "Anak-anak rami bakumpua di halaman, elok mandanga iniek bacerito asal nagari.",
+            "pesisir": "Anak-anak bakumpua di halaman kampung mandanga iniek bakaba tambo masa lalu.",
+        },
+    },
+    {
+        "indo": "Sang ibu tersenyum terharu saat anaknya berhasil menyelesaikan pendidikan dengan nilai baik.",
+        "names": [],
+        "kato": "Kato Manurun", "mood": "ceria",
+        "idioms": [{"word": "ilimu", "meaning": "Pengetahuan yang menjadi bekal kebaikan dan kemajuan nagari."}],
+        "d": {
+            "agam": "Mandehnyo tasanyum haru bana katiko anaknyo tamat baraja jo nilai rancak.",
+            "tanah_datar": "Bundo tasanyum syukur tatkalo anak kanduangnyo manyalasaian ilimu jo prestasi mulia.",
+            "limapuluh_kota": "Mande sanang haru bana, anaknyo lai tamat sakolah jo nilai nan elok.",
+            "pesisir": "Mandehnyo tasanyum barair mato haru wakatu anaknyo sukses tamat baraja tinggi.",
+        },
+    },
+    {
+        "indo": "Setiap masalah keluarga dapat diselesaikan dengan kepala dingin, kejujuran, dan saling memaafkan.",
+        "names": [],
+        "kato": "Kato Malereang", "mood": "syahdu",
+        "idioms": [{"word": "mufakaik", "meaning": "Kesepakatan bersama yang lahir lewat musyawarah adil."}],
+        "d": {
+            "agam": "Satiap masalah kaluarga dapek salasai jo kapalo dingin, jujur bana, jo saliang mamaafkan.",
+            "tanah_datar": "Sagalo sangketo kaum dapek dirungkai jo mufakaik, amanah, sarato lapang dado.",
+            "limapuluh_kota": "Tiok masalah kaluarga elok disalasaian jo sabar, jujur, jo saliang mamaafkan basamo.",
+            "pesisir": "Satiap persoalan rumah dapek salasai jo kato tanang, jujur, jo saling mamaafkan.",
+        },
+    },
 ]
 
 # 10 dilema cabang Kato Nan Ampek x 4 dialek berbeda nyata = 40 sampel
@@ -1181,6 +1666,7 @@ def build_and_validate():
                 kato_type=sc["kato"],
                 mood=sc["mood"],
                 glossary_str=gloss,
+                must_keep_names=sc.get("names", []),
             )
             ast_obj = {
                 "narration_minang": minang_txt,
