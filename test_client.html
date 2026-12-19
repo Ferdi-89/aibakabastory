@@ -6,6 +6,7 @@
   <style>
     /* Minimal layout hanya untuk overlay pin X-Ray tepat di atas <video> (tanpa styling dekoratif) */
     .video-stage { position: relative; display: inline-block; max-width: 896px; width: 100%; background: #000; }
+    .video-stage.vertical { max-width: 360px; }
     .video-stage video { width: 100%; display: block; }
     .hotspot-layer { position: absolute; inset: 0 0 42px 0; pointer-events: none; }
     .pin {
@@ -46,6 +47,21 @@
       <textarea id="storyInput" rows="3" cols="80">Kisah Malin Kundang dari pesisir Sumatera Barat yang merantau menjadi saudagar kaya lalu diuji baktinya kepada Mande Rubayah.</textarea>
     </div>
     <br />
+    <label>Tipe Animasi:
+      <select id="animationType">
+        <option value="cartoon_edukasi" selected>Kartun Edukasi Viral (Lip-Sync + Subtitle Kuning + Infografis)</option>
+        <option value="ai_video_ltx">AI Motion Video (Lightricks LTX-Video — Khusus A100!)</option>
+        <option value="storybook_slide">Storybook Slide (Ken Burns Cepat)</option>
+      </select>
+    </label>
+    &nbsp;
+    <label>Rasio Video:
+      <select id="aspectRatio">
+        <option value="9:16" selected>9:16 (Vertical TikTok / Reels)</option>
+        <option value="16:9">16:9 (Landscape Edukasi / YouTube)</option>
+      </select>
+    </label>
+    <br /><br />
     <label>Dialek:
       <select id="dialect">
         <option value="pesisir" selected>Pesisir (Padang / Air Manis)</option>
@@ -104,7 +120,7 @@
     <div id="sceneJumpBar" style="margin-bottom:8px;"></div>
 
     <!-- Video MP4 dengan Layer Hotspot X-Ray di Atasnya -->
-    <div class="video-stage">
+    <div class="video-stage" id="videoStage">
       <video id="storyVideo" controls playsinline></video>
       <div class="hotspot-layer" id="hotspotLayer"></div>
     </div>
@@ -218,6 +234,8 @@
           dialect: document.getElementById("dialect").value,
           kato_mode: "auto",
           voice_engine: document.getElementById("voiceEngine").value,
+          animation_type: document.getElementById("animationType").value,
+          aspect_ratio: document.getElementById("aspectRatio").value,
           num_scenes: parseInt(document.getElementById("numScenes").value, 10),
           enable_branching: document.getElementById("enableBranching").checked,
           auto_render_video: true,
@@ -251,6 +269,14 @@
       document.getElementById("inspectBox").style.display = "none";
       document.getElementById("moralBox").style.display = "none";
       document.getElementById("rawJson").textContent = JSON.stringify(currentStory, null, 2);
+
+      // Sesuaikan ukuran kontainer untuk 9:16 (vertical) vs 16:9 (landscape)
+      const stage = document.getElementById("videoStage");
+      if (currentStory.aspect_ratio === "9:16") {
+        stage.classList.add("vertical");
+      } else {
+        stage.classList.remove("vertical");
+      }
 
       // Set video MP4 URL & tombol download
       const video = document.getElementById("storyVideo");
@@ -384,6 +410,8 @@
             story_id: currentStory.story_id,
             choice_id: choiceId,
             voice_engine: document.getElementById("voiceEngine").value,
+            animation_type: currentStory.animation_type || document.getElementById("animationType").value,
+            aspect_ratio: currentStory.aspect_ratio || document.getElementById("aspectRatio").value,
             auto_render_video: true,
           }),
         });

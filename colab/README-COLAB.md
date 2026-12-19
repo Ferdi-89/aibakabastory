@@ -1,45 +1,36 @@
-# Panduan Cepat Menjalankan Google Colab Pro (Malam Ini & Saat Demo)
+# Panduan Cepat Menjalankan Google Colab (Auto A100 PRO / T4)
 
-## 1. File yang Perlu Di-upload ke Google Drive
-Buat folder **`MyDrive/KabaAI/data/`** di Google Drive kamu, lalu upload 2 file ini dari folder `data/` laptop:
+## 1. File yang Perlu Di-upload ke Google Drive (Akun yang Menjalankan A100)
+Buat folder **`MyDrive/KabaAI/data/`** di Google Drive, lalu upload 2 file ini dari folder `data/`:
 - `data/minang_kb.json`
 - `data/dataset_bakaba.jsonl`
 
-*(Catatan: kedua notebook Colab juga punya sel upload otomatis jika file belum ditaruh di Drive).*
+*(Catatan: kedua notebook juga otomatis memunculkan tombol upload jika file belum ada di Drive).*
 
 ---
 
-## 2. Jalankan Notebook 1 — Fine-Tuning QLoRA (~6–10 Menit di GPU T4)
+## 2. Jalankan Notebook 1 — Fine-Tuning QLoRA (~4–6 Menit di A100!)
 1. Buka `colab/01_finetune_bakaba_unsloth.ipynb` di Google Colab.
-2. Pilih **Runtime -> Change runtime type -> GPU T4** -> klik **Simpan**.
+2. Pilih **Runtime -> Change runtime type -> A100 GPU** *(T4 juga otomatis didukung)*.
 3. Klik **Runtime -> Run all**.
-4. Tunggu ~6–10 menit hingga selesai. Hasil otomatis tersimpan di Drive:
-   - Adapter QLoRA: `MyDrive/KabaAI/adapters/qwen25_vl_3b_bakaba_lora/`
-   - Bukti grafik loss untuk slide presentasi: `MyDrive/KabaAI/training_loss_curve.png`
+   - **Di A100:** Otomatis melatih **`Qwen2.5-VL-7B-Instruct`** (`bf16`, ~4–6 menit) -> tersimpan ke `MyDrive/KabaAI/adapters/qwen25_vl_7b_bakaba_lora/`.
+   - **Di T4:** Otomatis melatih **`Qwen2.5-VL-3B-Instruct`** (~6–10 menit) -> tersimpan ke `MyDrive/KabaAI/adapters/qwen25_vl_3b_bakaba_lora/`.
+   - Grafik bukti training otomatis tersimpan di `MyDrive/KabaAI/training_loss_curve.png`.
+4. Setelah selesai, **Runtime -> Putuskan sambungan dan hapus runtime** sebelum lanjut ke Notebook 2.
 
 ---
 
-## 3. Jalankan Notebook 2 — Backend Server FastAPI (~3–5 Menit Startup)
-1. Buka `colab/02_serve_kaba_backend.ipynb` di Google Colab.
-2. Pilih **Runtime -> Change runtime type -> GPU T4** -> klik **Simpan**.
-3. Klik **Runtime -> Run all**.
-4. Notebook akan otomatis:
-   - Memuat **Qwen2.5-VL-3B + Adapter QLoRA Bakaba** (~2.8 GB VRAM) — *jika belum fine-tune, otomatis fallback ke base model + RAG*.
-   - Memuat **SDXL-Lightning 4-Step FP16 + CPU Offload** (puncak ~9–10 GB / 15 GB T4, aman tanpa OOM).
-   - Memuat **facebook/mms-tts-min** & **edge-tts** di CPU (0 GB VRAM).
-   - Men-generate 2 cerita backup otomatis ke `/api/presets`.
-   - Menyalakan **Cloudflare Tunnel** dan mencetak:
-     ```text
-     API BASE URL : https://xxxx-xxxx.trycloudflare.com
-     SWAGGER DOCS : https://xxxx-xxxx.trycloudflare.com/docs
-     HEALTH CHECK : https://xxxx-xxxx.trycloudflare.com/api/health
-     ```
-5. Buka link `/docs` di browser untuk tes cepat `POST /api/generate` malam ini!
-6. Besok saat sesi offline, tinggal masukkan `API BASE URL` itu ke file `.env` Frontend (`VITE_API_BASE_URL`).
-
----
-
-## 4. Tips Anti-Gagal Saat Demo Besok
-- Nyalakan Notebook 2 **15–20 menit sebelum giliran presentasi**.
-- Cek `GET /api/health` -> pastikan `"status": "ok"` dan `"presets_ready": 2`.
-- Simpan hasil gambar & audio dari `presets` ke folder `frontend/public/` juga, supaya kalau WiFi ruangan mendadak mati total, mode demo lokal tetap jalan 100%!
+## 3. Jalankan Notebook 2 — Backend Server v3 (3 Mode Animasi + 9:16 & 16:9!)
+1. Buka `colab/02_serve_kaba_backend.ipynb` di Google Colab (**A100 GPU**).
+2. Klik **Runtime -> Run all**.
+3. Notebook otomatis memuat:
+   - **`Qwen2.5-VL-7B + QLoRA Bakaba`** (otomatis deteksi adapter dari Drive)
+   - **`SDXL-Lightning 4-Step LoRA`** (mendukung rasio `9:16` dan `16:9`)
+   - **`Lightricks/LTX-Video` (`bfloat16`)** *(aktif otomatis di A100 untuk mode `ai_video_ltx`!)*
+   - **Engine `cartoon_edukasi`** *(gaya `@Cerita_Bangry` & `@logika.kampung`: karakter kartun Minang lip-sync suara + auto-blink + subtitle highlight kuning/merah per kata + slide infografis adat!)*
+   - **Dual CPU TTS** (`edge_warm` & `mms_min` fixed spasi)
+   - **2 Preset Demo Otomatis** (Malin Kundang Kartun 9:16 + Malin Kundang LTX AI-Video / Storybook 16:9)
+   - **Pinggy.io Port 443 HTTPS Tunnel** -> cetak `API BASE URL : https://xxxx.run.pinggy-free.link` (atau `.free.pinggy.net`)
+4. Di laptop klien/frontend:
+   - Jalankan `python local_proxy.py` lalu buka `http://localhost:5500/test_client.html` (bebas CORS & bebas layar peringatan Pinggy).
+   - Atau gunakan proxy Vite (`server.proxy` dengan header `X-Pinggy-No-Screen: true`) pada Frontend React!
