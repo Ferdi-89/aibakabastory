@@ -232,12 +232,32 @@
       box.style.display = box.style.display === "none" ? "block" : "none";
     }
 
+    function selectSuggestedStory(title) {
+      document.getElementById("storyTitleInput").value = title;
+      document.getElementById("storyInput").value = "";
+      document.getElementById("manualStoryBox").style.display = "none";
+      researchStory();
+    }
+
+    function renderNonMinangRejection(box, data) {
+      box.style.display = "block";
+      box.style.background = "#fef2f2";
+      const list = Array.isArray(data.suggested_stories) ? data.suggested_stories : [];
+      const btns = list
+        .map((t) => `<button type="button" style="margin:3px 4px 0 0;" onclick="selectSuggestedStory('${String(t).replace(/'/g, "\\'")}')">${t}</button>`)
+        .join("");
+      box.innerHTML =
+        `<b>[DITOLAK — BUKAN CERITA MINANGKABAU]</b> ${data.message || "Cerita tidak terkait budaya Minangkabau."}` +
+        (btns ? `<br /><small>Pilih contoh kisah asli Minangkabau:</small><br />${btns}` : "");
+      document.getElementById("manualStoryBox").style.display = "none";
+    }
+
     async function researchStory() {
       const q = document.getElementById("storyTitleInput").value.trim();
       const box = document.getElementById("researchBox");
       box.style.display = "block";
       box.style.background = "#f8fafc";
-      box.innerHTML = "Mencari cerita publik di Wikipedia Indonesia & Minangkabau...";
+      box.innerHTML = "Memeriksa arsip cerita asli Minangkabau & Wikipedia...";
       try {
         const res = await fetch(apiEndpoint("/api/research-story"), {
           method: "POST",
@@ -247,13 +267,17 @@
         const data = await res.json();
         if (data.status === "found") {
           box.style.background = "#ecfdf5";
+          const srcLink = data.source_url
+            ? ` — <a href="${data.source_url}" target="_blank">Buka Sumber</a>`
+            : "";
           box.innerHTML =
-            `<b>[DITEMUKAN] ${data.matched_title}</b> (${data.source_name}) — ` +
-            `<a href="${data.source_url}" target="_blank">Buka Sumber</a><br />` +
+            `<b>[DITEMUKAN] ${data.matched_title}</b> (${data.source_name})${srcLink}<br />` +
             `<small>${(data.summary || "").slice(0, 320)}...</small><br />` +
             `<i>Siap langsung klik "Generate Video Edukasi MP4"!</i>`;
           document.getElementById("manualStoryBox").style.display = "none";
           document.getElementById("storyInput").value = "";
+        } else if (data.status === "not_minangkabau" || data.rejected_non_minang) {
+          renderNonMinangRejection(box, data);
         } else {
           box.style.background = "#fef2f2";
           box.innerHTML = `<b>[DATA PUBLIK TIDAK CUKUP]</b> ${data.message}`;
@@ -366,6 +390,11 @@
         });
         if (!res.ok) throw new Error("HTTP " + res.status + " " + await res.text());
         const initData = await res.json();
+        if (initData.status === "not_minangkabau" || initData.rejected_non_minang) {
+          renderNonMinangRejection(document.getElementById("researchBox"), initData);
+          status.textContent = " Ditolak — KabaAI khusus menyajikan cerita asli Minangkabau.";
+          return;
+        }
         if (initData.status === "insufficient_data" || initData.need_manual_story) {
           const rbox = document.getElementById("researchBox");
           rbox.style.display = "block";
