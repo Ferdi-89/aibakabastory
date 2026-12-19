@@ -40,13 +40,12 @@
 
   <!-- 2. Form Cari Nama Cerita / Generate Video Panjang -->
   <fieldset>
-    <legend>2. Input Nama Cerita (Auto Riset Publik Wikipedia -> Fallback Manual)</legend>
+    <legend>2. Pilih Cerita Asli Minangkabau (5 Cerita Unggulan • Aset Lengkap & Tersinkronisasi)</legend>
     <div>
       <label><b>Nama / Judul Cerita:</b>
-        <input id="storyTitleInput" type="text" size="42" value="Malin Kundang" placeholder="Contoh: Malin Kundang, Sabai Nan Aluih, Siti Nurbaya..." />
+        <input id="storyTitleInput" type="text" size="42" value="Malin Kundang" placeholder="Pilih salah satu dari 5 cerita unggulan Minangkabau..." />
       </label>
-      <button type="button" onclick="researchStory()">Cari Cerita Publik</button>
-      <button type="button" onclick="toggleManualBox()">Tulis Alur Manual</button>
+      <button type="button" onclick="researchStory()">Validasi Cerita</button>
     </div>
     <div style="margin-top:6px;">
       <small><b>5 Cerita Unggulan (Aset Lengkap):</b></small>
@@ -56,6 +55,7 @@
       <button type="button" onclick="selectSuggestedStory('Asal Usul Minangkabau (Adu Kerbau)')">Sejarah Minangkabau</button>
       <button type="button" onclick="selectSuggestedStory('Tuanku Imam Bonjol')">Tuanku Imam Bonjol</button>
     </div>
+    <div style="margin-top:4px;"><small><i>Catatan: Cerita di luar 5 judul unggulan otomatis ditolak agar alur cerita, kostum, latar, dan properti tetap 100% akurat &amp; sinkron.</i></small></div>
     <div id="researchBox" style="margin-top:8px; padding:8px; border:1px solid #888; display:none;"></div>
 
     <div id="manualStoryBox" style="margin-top:8px; display:none;">

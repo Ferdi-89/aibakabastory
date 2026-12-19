@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "version": "2.4",
+    "version": "2.5",
     "project": "KabaAI — Interactive Minang Storyteller",
     "description": "Basis pengetahuan budaya Minangkabau, kamus mini RAG Indonesia-Minang, dan peta fonetik TTS."
   },
@@ -1235,7 +1235,58 @@
         "Nakhoda"
       ],
       "summary": "Di pesisir Pantai Air Manis, Padang, hidup seorang ibu sederhana bernama Mande Rubayah yang membesarkan putra tunggalnya, Malin Kundang, dengan penuh kasih sayang. Ketika beranjak dewasa, Malin Kundang berpamitan kepada Mande Rubayah untuk berlayar merantau menaiki kapal dagang demi mengubah nasib keluarga. Di rantau, Malin Kundang bekerja keras dan selamat dari terpaan badai serta bajak laut hingga menjadi saudagar kaya raya dan menikahi seorang gadis terpandang. Bertahun-tahun kemudian, kapal dagang mewah Malin Kundang berlabuh di Pantai Air Manis, Padang. Mendengar kabar itu, Mande Rubayah yang telah renta berlari ke tepi pantai sambil menangis haru dan mengenali bekas luka di lengan Malin Kundang. Namun Malin Kundang merasa malu mengakui ibunya yang miskin di hadapan istrinya, lalu membentak dan mengusir Mande Rubayah dengan kasar. Dengan hati hancur, Mande Rubayah bersujud berdoa kepada Tuhan atas kedurhakaan anaknya. Seketika langit gelap, badai dahsyat dan petir menghancurkan kapal dagang itu di lautan, lalu Malin Kundang tersungkur menjadi batu di Pantai Air Manis.",
-      "scene_assets_guide": "Panduan Aset Babak: awal=pondok_pesisir + kayu_bakar (Mande Rubayah=ibu, Malin=pemuda_minang); pamit=dermaga + buku_surat; merantau=kapal_besar_dek + bajak_laut; kaya=kapal_besar_dek + peti_harta (Malin=saudagar); pulang_penolakan=pantai + peti_harta (Mande mengenali bekas luka di lengan Malin); badai=badai_laut + kapal_karam; akhir=pantai + batu_malin."
+      "scene_assets_guide": "Panduan Aset Babak: awal=pondok_pesisir + kayu_bakar (Mande Rubayah=ibu, Malin=pemuda_minang); pamit=dermaga + buku_surat; merantau=kapal_besar_dek + bajak_laut; kaya=kapal_besar_dek + peti_harta (Malin=saudagar); pulang_penolakan=pantai + peti_harta (Mande mengenali bekas luka di lengan Malin); badai=badai_laut + kapal_karam; akhir=pantai + batu_malin.",
+      "preferred_proverb_id": "pp_06",
+      "ending_keywords": [
+        "batu",
+        "kutuk",
+        "dikutuk",
+        "tersungkur",
+        "air manis"
+      ],
+      "allowed_settings": [
+        "pondok_pesisir",
+        "dermaga",
+        "kapal_besar_dek",
+        "pasar_nagari",
+        "pantai",
+        "badai_laut"
+      ],
+      "allowed_cast": [
+        {
+          "id": "malin",
+          "name": "Malin Kundang",
+          "costume": "pemuda_minang",
+          "color_theme": "emerald"
+        },
+        {
+          "id": "mande",
+          "name": "Mande Rubayah",
+          "costume": "ibu",
+          "color_theme": "crimson"
+        },
+        {
+          "id": "istri",
+          "name": "Istri Malin",
+          "costume": "gadis",
+          "color_theme": "amber"
+        },
+        {
+          "id": "bajak",
+          "name": "Bajak Laut",
+          "costume": "bajak_laut",
+          "color_theme": "charcoal"
+        }
+      ],
+      "key_plot_points": [
+        "Mande Rubayah membesarkan Malin Kundang dengan sederhana di pondok pesisir Pantai Air Manis.",
+        "Malin Kundang berpamitan kepada Mande Rubayah untuk berlayar merantau dari dermaga.",
+        "Di tengah pelayaran, Malin Kundang selamat dari serangan bajak laut dan bekerja keras.",
+        "Malin Kundang berhasil menjadi saudagar kaya raya berharta melimpah dan menikahi gadis terpandang.",
+        "Kapal mewah berlabuh kembali di Pantai Air Manis; Mande Rubayah mengenali bekas luka di lengan Malin namun dibentak dan diusir.",
+        "Mande Rubayah bersujud berdoa dengan hati hancur lalu badai dahsyat menghancurkan kapal di laut.",
+        "Malin Kundang tersungkur menjadi batu di tepi Pantai Air Manis."
+      ]
     },
     {
       "id": "sitti_nurbaya",
@@ -1255,7 +1306,58 @@
         "Datuk Maringgih"
       ],
       "summary": "Di Kota Padang, Sitti Nurbaya dan Samsulbahri menjalin kasih yang tulus sejak remaja sambil giat menuntut ilmu. Saudagar kaya yang licik bernama Datuk Maringgih merasa iri terhadap keberhasilan usaha dagang Baginda Sulaiman, ayah Sitti Nurbaya. Anak buah Datuk Maringgih membakar toko dan kebun milik Baginda Sulaiman sehingga ia jatuh bangkrut dan terlilit utang besar kepada Datuk Maringgih. Demi menyelamatkan ayahnya dari ancaman penjara, Sitti Nurbaya terpaksa mengorbankan masa depannya dan menikah dengan Datuk Maringgih. Mengetahui kabar itu, Samsulbahri patah hati dan terpaksa pergi merantau ke Batavia. Karena tidak tahan atas perlakuan kasar Datuk Maringgih, Sitti Nurbaya melarikan diri ke rumah ayahnya yang kemudian meninggal dunia. Kaki tangan Datuk Maringgih meracuni kue lemang hingga Sitti Nurbaya wafat dengan tenang. Samsulbahri kembali ke Padang untuk menghadapi Datuk Maringgih dalam pertempuran sengit hingga keduanya gugur, lalu Sitti Nurbaya dan Samsulbahri dimakamkan berdampingan di puncak Gunung Padang.",
-      "scene_assets_guide": "Panduan Aset Babak: awal=kampung_kota + buku_surat (Sitti Nurbaya=gadis, Samsulbahri=pemuda_minang); iri_licik=pasar_nagari + carano_adat (Datuk Maringgih=saudagar, Baginda Sulaiman=datuak); kebakaran=kebakaran_toko + api_kebakaran; utang_paksa=dalam_rumah + gulungan_utang; racun=dalam_rumah + kue_lemang; duel=dermaga + senjata_duel; akhir=puncak_gunung_padang + bunga_duka."
+      "scene_assets_guide": "Panduan Aset Babak: awal=kampung_kota + buku_surat (Sitti Nurbaya=gadis, Samsulbahri=pemuda_minang); iri_licik=pasar_nagari + carano_adat (Datuk Maringgih=saudagar, Baginda Sulaiman=datuak); kebakaran=kebakaran_toko + api_kebakaran; utang_paksa=dalam_rumah + gulungan_utang; racun=dalam_rumah + kue_lemang; duel=dermaga + senjata_duel; akhir=puncak_gunung_padang + bunga_duka.",
+      "preferred_proverb_id": "pp_12",
+      "ending_keywords": [
+        "gunung padang",
+        "makam",
+        "dimakamkan",
+        "gugur",
+        "wafat"
+      ],
+      "allowed_settings": [
+        "kampung_kota",
+        "pasar_nagari",
+        "kebakaran_toko",
+        "dalam_rumah",
+        "dermaga",
+        "puncak_gunung_padang"
+      ],
+      "allowed_cast": [
+        {
+          "id": "nurbaya",
+          "name": "Sitti Nurbaya",
+          "costume": "gadis",
+          "color_theme": "teal"
+        },
+        {
+          "id": "samsul",
+          "name": "Samsulbahri",
+          "costume": "pemuda_minang",
+          "color_theme": "emerald"
+        },
+        {
+          "id": "sulaiman",
+          "name": "Baginda Sulaiman",
+          "costume": "datuak",
+          "color_theme": "charcoal"
+        },
+        {
+          "id": "maringgih",
+          "name": "Datuk Maringgih",
+          "costume": "saudagar",
+          "color_theme": "amber"
+        }
+      ],
+      "key_plot_points": [
+        "Sitti Nurbaya dan Samsulbahri menjalin kasih tulus sambil belajar di Kota Padang.",
+        "Datuk Maringgih saudagar licik iri pada keberhasilan usaha Baginda Sulaiman, ayah Sitti Nurbaya.",
+        "Kaki tangan Datuk Maringgih membakar toko dan kebun Baginda Sulaiman hingga bangkrut.",
+        "Terjerat surat utang besar, Sitti Nurbaya terpaksa menikah dengan Datuk Maringgih demi menyelamatkan ayahnya.",
+        "Samsulbahri patah hati dan pergi merantau meninggalkan Padang melalui dermaga.",
+        "Tidak tahan perlakuan kasar, Sitti Nurbaya kabur lalu wafat karena kue lemang beracun.",
+        "Samsulbahri dan Datuk Maringgih gugur dalam pertarungan; Sitti Nurbaya dan Samsulbahri dimakamkan berdampingan di puncak Gunung Padang."
+      ]
     },
     {
       "id": "sabai_nan_aluih",
@@ -1314,7 +1416,58 @@
         "Aziz"
       ],
       "summary": "Zainuddin, pemuda yatim piatu berdarah Minang dan Makassar, pulang ke kampung ayahnya di Batipuh, dekat Padang Panjang, untuk mengenal adat dan kerabatnya. Di Batipuh ia bertemu Hayati, gadis lembut berakhlak mulia yang menerima kehadirannya dengan tulus sehingga tumbuh kasih sayang di antara mereka. Namun lamaran Zainuddin ditolak oleh mamak dan ninik mamak karena ia dianggap tidak bersuku di kampung itu dan tidak berharta. Hayati pun dipaksa menikah dengan Aziz, pemuda kaya yang tampan namun berperangai buruk. Patah hati, Zainuddin bangkit dari keterpurukan, merantau ke tanah Jawa, dan berhasil menjadi penulis terkenal di Surabaya. Sementara itu rumah tangga Hayati hancur karena kesombongan Aziz hingga Aziz wafat. Saat Hayati pulang ke Padang menumpang kapal Van der Wijck, badai besar menerjang hingga kapal karam di laut. Zainuddin menolong Hayati di saat-saat terakhir dengan penuh keikhlasan, menjadi pengingat bahwa adab dan ketulusan lebih mulia daripada kasta harta.",
-      "scene_assets_guide": "Panduan Aset Babak: awal=rumah_gadang + buku_surat (Zainuddin=pemuda_minang, Hayati=gadis); pertemuan=dalam_rumah + buku_surat; penolakan=istano_balairung + carano_adat; bangkit_surabaya=kampung_kota + buku_surat; kapal_karam=badai_laut + kapal_karam; akhir=pantai + bunga_duka."
+      "scene_assets_guide": "Panduan Aset Babak: awal=rumah_gadang + buku_surat (Zainuddin=pemuda_minang, Hayati=gadis); pertemuan=dalam_rumah + buku_surat; penolakan=istano_balairung + carano_adat; bangkit_surabaya=kampung_kota + buku_surat; kapal_karam=badai_laut + kapal_karam; akhir=pantai + bunga_duka.",
+      "preferred_proverb_id": "pp_09",
+      "ending_keywords": [
+        "karam",
+        "tenggelam",
+        "adab",
+        "ketulusan",
+        "menolong",
+        "terakhir"
+      ],
+      "allowed_settings": [
+        "rumah_gadang",
+        "dalam_rumah",
+        "istano_balairung",
+        "kampung_kota",
+        "badai_laut",
+        "pantai"
+      ],
+      "allowed_cast": [
+        {
+          "id": "zainuddin",
+          "name": "Zainuddin",
+          "costume": "pemuda_minang",
+          "color_theme": "emerald"
+        },
+        {
+          "id": "hayati",
+          "name": "Hayati",
+          "costume": "gadis",
+          "color_theme": "amber"
+        },
+        {
+          "id": "datuak",
+          "name": "Datuak",
+          "costume": "datuak",
+          "color_theme": "charcoal"
+        },
+        {
+          "id": "aziz",
+          "name": "Aziz",
+          "costume": "saudagar",
+          "color_theme": "blue"
+        }
+      ],
+      "key_plot_points": [
+        "Zainuddin pemuda yatim piatu pulang ke kampung ayahnya di Batipuh untuk mengenal adat Minangkabau.",
+        "Zainuddin bertemu Hayati di rumah kayu dan mereka menjalin kasih sayang tulus.",
+        "Lamaran Zainuddin ditolak ninik mamak karena dianggap tidak bersuku dan tidak berharta, lalu Hayati dipaksa menikah dengan Aziz.",
+        "Patah hati, Zainuddin merantau ke tanah Jawa dan bangkit menjadi penulis terkenal di Surabaya.",
+        "Saat Hayati pulang ke Padang menumpang kapal Van der Wijck, badai besar menerjang hingga kapal tenggelam.",
+        "Zainuddin menolong Hayati di saat terakhir sebagai pengingat bahwa adab dan ketulusan lebih mulia daripada kasta harta."
+      ]
     },
     {
       "id": "danau_maninjau",
@@ -1370,7 +1523,50 @@
         "Panglima Tamu"
       ],
       "summary": "Pada zaman dahulu, pasukan besar dari kerajaan luar berlayar hendak menaklukkan ranah Minangkabau di sekitar Pagaruyung. Menghindari perang besar yang dapat menimbulkan banyak korban jiwa, Bundo Kanduang dan para ninik mamak bermusyawarah mencari jalan damai dengan kecerdikan. Mereka mengusulkan pertandingan adu kerbau sebagai penentu kemenangan tanpa pertumpahan darah. Pihak tamu membawa seekor kerbau jantan raksasa yang garang, sedangkan para cerdik pandai Minangkabau menyiapkan seekor anak kerbau yang dipisahkan dari induknya dan diberi besi runcing pada tanduknya. Begitu dilepas di gelanggang, anak kerbau yang haus itu berlari menyeruduk perut kerbau besar mengira induknya hingga kerbau besar itu tumbang kalah. Rakyat pun bersorak gembira mengucapkan Manang Kabau yang artinya menang kerbau, asal mula nama Minangkabau dan inspirasi bentuk atap gonjong Rumah Gadang.",
-      "scene_assets_guide": "Panduan Aset Babak: ancaman=dermaga + kapal_besar_dek (Panglima Tamu=bajak_laut); musyawarah=istano_balairung + carano_adat (Bundo Kanduang=bundo, Datuak=datuak); persiapan=rumah_gadang + senjata_duel; adu_kerbau=gelanggang_adu + kerbau_adu; kemenangan=ladang_sawah + panji_marapalam."
+      "scene_assets_guide": "Panduan Aset Babak: ancaman=dermaga + kapal_besar_dek (Panglima Tamu=bajak_laut); musyawarah=istano_balairung + carano_adat (Bundo Kanduang=bundo, Datuak=datuak); persiapan=rumah_gadang + senjata_duel; adu_kerbau=gelanggang_adu + kerbau_adu; kemenangan=ladang_sawah + panji_marapalam.",
+      "preferred_proverb_id": "pp_19",
+      "ending_keywords": [
+        "manang kabau",
+        "minangkabau",
+        "gonjong",
+        "menang",
+        "kerbau"
+      ],
+      "allowed_settings": [
+        "dermaga",
+        "istano_balairung",
+        "rumah_gadang",
+        "ladang_sawah",
+        "gelanggang_adu"
+      ],
+      "allowed_cast": [
+        {
+          "id": "bundo",
+          "name": "Bundo Kanduang",
+          "costume": "bundo",
+          "color_theme": "crimson"
+        },
+        {
+          "id": "datuak",
+          "name": "Datuak",
+          "costume": "datuak",
+          "color_theme": "charcoal"
+        },
+        {
+          "id": "panglima",
+          "name": "Panglima Tamu",
+          "costume": "bajak_laut",
+          "color_theme": "blue"
+        }
+      ],
+      "key_plot_points": [
+        "Pasukan besar dari kerajaan luar datang ke dermaga hendak menaklukkan ranah Pagaruyung.",
+        "Bundo Kanduang dan para ninik mamak bermusyawarah di Balairung mencari jalan damai tanpa perang.",
+        "Mereka mengusulkan pertandingan adu kerbau sebagai penentu kemenangan tanpa pertumpahan darah.",
+        "Pihak tamu membawa kerbau raksasa, sedangkan cerdik pandai Minangkabau menyiapkan anak kerbau bertanduk besi runcing.",
+        "Di gelanggang adu, anak kerbau lapar menyeruduk perut kerbau besar hingga tumbang kalah.",
+        "Rakyat bersorak Manang Kabau yang melahirkan nama Minangkabau dan inspirasi atap gonjong Rumah Gadang."
+      ]
     },
     {
       "id": "rancak_di_labuah",
@@ -1425,7 +1621,51 @@
         "Warga Nagari"
       ],
       "summary": "Di nagari Bonjol, Pasaman, seorang ulama sekaligus pemimpin berani bernama Muhammad Shahab yang bergelar Tuanku Imam Bonjol membangun persatuan rakyat di Benteng Bukit Tajadi. Ketika menghadapi politik adu domba penjajah Belanda, kaum adat dan kaum ulama di Minangkabau menyadari bahwa perpecahan hanya melemahkan bangsa. Kedua golongan pun bersatu dan mengikrarkan Sumpah Sati Bukit Marapalam dengan semboyan Adaik basandi syarak, syarak basandi Kitabullah. Berbekal persatuan iman dan adat itu, Tuanku Imam Bonjol bersama seluruh rakyat nagari berjuang gagah mempertahankan tanah air, kemerdekaan, dan kehormatan budaya Minangkabau.",
-      "scene_assets_guide": "Panduan Aset Babak: persatuan_awal=surau_malam + buku_surat (Tuanku Imam Bonjol=ulama, Datuak=datuak); sumpah_sati=istano_balairung + panji_marapalam; membangun_benteng=benteng_bukit + benteng_bonjol; perjuangan=hutan_sungai + senjata_duel; akhir=benteng_bukit + panji_marapalam."
+      "scene_assets_guide": "Panduan Aset Babak: persatuan_awal=surau_malam + buku_surat (Tuanku Imam Bonjol=ulama, Datuak=datuak); sumpah_sati=istano_balairung + panji_marapalam; membangun_benteng=benteng_bukit + benteng_bonjol; perjuangan=hutan_sungai + senjata_duel; akhir=benteng_bukit + panji_marapalam.",
+      "preferred_proverb_id": "pp_02",
+      "ending_keywords": [
+        "marapalam",
+        "persatuan",
+        "benteng",
+        "syarak",
+        "kehormatan",
+        "dikenang"
+      ],
+      "allowed_settings": [
+        "surau_malam",
+        "istano_balairung",
+        "benteng_bukit",
+        "hutan_sungai",
+        "rumah_gadang"
+      ],
+      "allowed_cast": [
+        {
+          "id": "imam",
+          "name": "Tuanku Imam Bonjol",
+          "costume": "ulama",
+          "color_theme": "amber"
+        },
+        {
+          "id": "datuak",
+          "name": "Datuak",
+          "costume": "datuak",
+          "color_theme": "charcoal"
+        },
+        {
+          "id": "pendekar",
+          "name": "Pendekar Nagari",
+          "costume": "pendekar",
+          "color_theme": "crimson"
+        }
+      ],
+      "key_plot_points": [
+        "Tuanku Imam Bonjol mengajak masyarakat bersatu dan memperkuat ilmu agama dari surau di Bonjol.",
+        "Menghadapi politik adu domba penjajah, kaum adat dan kaum ulama bermusyawarah menyatukan barisan.",
+        "Kedua pihak mengikrarkan Sumpah Sati Bukit Marapalam berbunyi Adaik basandi syarak, syarak basandi Kitabullah.",
+        "Rakyat membangun pertahanan kokoh di Benteng Bukit Tajadi demi melindungi nagari.",
+        "Tuanku Imam Bonjol bersama para pendekar nagari berjuang gagah mempertahankan tanah air di perbukitan.",
+        "Persatuan adat, iman, dan perjuangan di Bukit Marapalam dikenang sepanjang masa sebagai kehormatan Minangkabau."
+      ]
     },
     {
       "id": "lembah_harau",
@@ -1445,5 +1685,12 @@
       ],
       "summary": "Di Lembah Harau, Luhak Limapuluh Kota, yang dikelilingi tebing batu tinggi dan air terjun jernih, hidup seorang gadis santun bernama Puti Sari Banilai bersama kedua orang tuanya. Ia sangat disayangi warga karena tutur katanya yang lembut sesuai Kato Nan Ampek serta kesigapannya menolong sesama dunsanak. Ketika musim kemarau panjang melanda sehingga sawah mengering, warga mulai cemas dan kehilangan semangat. Puti Sari Banilai mengajak seluruh warga bermusyawarah lalu bergotong royong menjaga hutan dan membersihkan mata air di puncak bukit. Berkat persatuan warga dan penghormatan terhadap alam, air terjun Sarasah kembali mengalir deras menyuburkan ladang serta kehidupan di Lembah Harau."
     }
+  ],
+  "supported_flagship_ids": [
+    "malin_kundang",
+    "sitti_nurbaya",
+    "van_der_wijck",
+    "asal_usul_minangkabau",
+    "tuanku_imam_bonjol"
   ]
 }
