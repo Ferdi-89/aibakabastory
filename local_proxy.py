@@ -42,7 +42,7 @@ class ProxyHandler(http.server.SimpleHTTPRequestHandler):
 
         req = urllib.request.Request(target, data=body, headers=headers, method=method)
         try:
-            with urllib.request.urlopen(req, timeout=180) as resp:
+            with urllib.request.urlopen(req, timeout=600) as resp:
                 data = resp.read()
                 self.send_response(resp.status)
                 for h in ("Content-Type", "Content-Range", "Accept-Ranges"):

@@ -25,11 +25,11 @@ Buat folder **`MyDrive/KabaAI/data/`** di Google Drive, lalu upload:
    - `MyDrive/KabaAI/visual_lora_before_after.png` *(bukti komparasi SDXL Biasa vs SDXL + Minang LoRA untuk juri!)*
 4. Setelah selesai, **Disconnect and delete runtime**.
 
-### Langkah C — Server Backend v4 (`colab/02_serve_kaba_backend.ipynb`) — Aktif Saat Demo
+### Langkah C — Server Backend v5 (`colab/02_serve_kaba_backend.ipynb`) — Full 2D AI Animation di A100!
 1. Buka di Colab -> **Runtime -> A100 GPU** -> **Run all**.
 2. Notebook otomatis memuat:
-   - **`Qwen2.5-VL-7B + QLoRA Bakaba`**
-   - **`SDXL 20-step (CFG=7.5 Anti-Jawa) + Minang Visual LoRA`**
-   - **`Lightricks/LTX-Video` (`bfloat16`)** untuk mode `ai_video_ltx`
-   - **Full 2D/2.5D Living Cartoon Engine (`cartoon_edukasi`)**: karakter berjalan, membungkuk *Kato Mandaki*, berlayar di kapal berayun, berdialog aktif, lip-sync suara, awan/ombak/Marawa bergerak, subtitle highlight kuning/merah, + Kartu Infografis Adat!
-   - **Pinggy.io Port 443 HTTPS Tunnel** -> salin `API BASE URL` ke `test_client.html` (via `python local_proxy.py`) atau Frontend!
+   - **`Qwen2.5-VL-7B + QLoRA Bakaba`** (sekaligus *Scene Director*: membuat `visual_prompt_en` + `motion_prompt_en` yang 100% terikat medan area & cerita)
+   - **`SDXL 24-step (CFG=7.5 Anti-Kota & Anti-Jawa) + Minang Visual LoRA`** (gaya lukis tangan 2D Nusantara — bisa manusia, hewan, kapal, Rumah Gadang!)
+   - **`THUDM/CogVideoX1.5-5B-I2V` (`bfloat16`, 16fps)** — animasi gerak 2D penuh di medan area (mendukung native `16:9` `1280×768` & `9:16` `768×1280`!)
+   - **Live Story Research (Wikipedia ID & Minang)** + fallback manual jika cerita publik tidak cukup
+   - **Pinggy.io Port 443 HTTPS Tunnel** -> salin `API BASE URL` ke `test_client.html` (via `python local_proxy.py`, timeout 600s) atau Frontend!

@@ -58,16 +58,15 @@
     <br />
     <label>Tipe Animasi:
       <select id="animationType">
-        <option value="cartoon_edukasi" selected>Kartun Edukasi Viral (Lip-Sync + Subtitle Kuning + Infografis)</option>
-        <option value="ai_video_ltx">AI Motion Video (Lightricks LTX-Video — Khusus A100!)</option>
-        <option value="storybook_slide">Storybook Slide (Ken Burns Cepat)</option>
+        <option value="ai_animation" selected>Full 2D Hand-Drawn AI Animation (CogVideoX1.5 16fps — A100, ~3-5 mnt)</option>
+        <option value="storybook_slide">Storybook 2D Cepat (Ken Burns ~15 dtk)</option>
       </select>
     </label>
     &nbsp;
     <label>Rasio Video:
       <select id="aspectRatio">
-        <option value="9:16" selected>9:16 (Vertical TikTok / Reels)</option>
-        <option value="16:9">16:9 (Landscape Edukasi / YouTube)</option>
+        <option value="16:9" selected>16:9 (Landscape — Rumah Gadang & Medan Luas)</option>
+        <option value="9:16">9:16 (Portrait TikTok / Reels)</option>
       </select>
     </label>
     <br /><br />
@@ -123,7 +122,7 @@
       <a id="downloadLink" href="#" download="kaba_malin_kundang.mp4" target="_blank" style="display:none;">
         <button type="button">Download Video .MP4</button>
       </a>
-      <button type="button" onclick="toggleHotspots()">Tampilkan/Sembunyikan Pin X-Ray</button>
+      <button type="button" id="btnTogglePins" onclick="toggleHotspots()">Tampilkan Pin X-Ray (Saat Ini Disembunyikan)</button>
     </div>
 
     <!-- Lompat ke Adegan Tertentu -->
@@ -172,7 +171,7 @@
   <script>
     let currentStory = null;
     let activeSceneIdx = -1;
-    let showPins = true;
+    let showPins = false; // Default HIDDEN agar video tampil bersih tanpa gangguan pin kuning!
 
     function baseUrl() {
       const el = document.getElementById("apiUrl");
@@ -276,7 +275,7 @@
       const status = document.getElementById("statusText");
       const btn = document.getElementById("btnGen");
       btn.disabled = true;
-      status.textContent = " Memeriksa cerita & generate video MP4 di Colab (~25-55 detik)...";
+      status.textContent = " Memeriksa cerita & merender Full 2D AI Animation di A100 (~3-5 menit untuk 5 adegan, mohon ditunggu)...";
       try {
         const payload = {
           story_title: document.getElementById("storyTitleInput").value.trim(),
@@ -428,6 +427,9 @@
     function toggleHotspots() {
       showPins = !showPins;
       document.getElementById("hotspotLayer").style.display = showPins ? "block" : "none";
+      document.getElementById("btnTogglePins").textContent = showPins
+        ? "Sembunyikan Pin X-Ray"
+        : "Tampilkan Pin X-Ray (Saat Ini Disembunyikan)";
     }
 
     function showInspect(title, category, desc) {
