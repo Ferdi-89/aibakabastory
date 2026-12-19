@@ -1,36 +1,35 @@
-# Panduan Cepat Menjalankan Google Colab (Auto A100 PRO / T4)
+# Panduan Cepat Menjalankan Google Colab A100 (3 Notebook Lengkap)
 
-## 1. File yang Perlu Di-upload ke Google Drive (Akun yang Menjalankan A100)
-Buat folder **`MyDrive/KabaAI/data/`** di Google Drive, lalu upload 2 file ini dari folder `data/`:
+## 1. Upload Data Awal ke Google Drive (Akun A100)
+Buat folder **`MyDrive/KabaAI/data/`** di Google Drive, lalu upload:
 - `data/minang_kb.json`
 - `data/dataset_bakaba.jsonl`
-
-*(Catatan: kedua notebook juga otomatis memunculkan tombol upload jika file belum ada di Drive).*
-
----
-
-## 2. Jalankan Notebook 1 — Fine-Tuning QLoRA (~4–6 Menit di A100!)
-1. Buka `colab/01_finetune_bakaba_unsloth.ipynb` di Google Colab.
-2. Pilih **Runtime -> Change runtime type -> A100 GPU** *(T4 juga otomatis didukung)*.
-3. Klik **Runtime -> Run all**.
-   - **Di A100:** Otomatis melatih **`Qwen2.5-VL-7B-Instruct`** (`bf16`, ~4–6 menit) -> tersimpan ke `MyDrive/KabaAI/adapters/qwen25_vl_7b_bakaba_lora/`.
-   - **Di T4:** Otomatis melatih **`Qwen2.5-VL-3B-Instruct`** (~6–10 menit) -> tersimpan ke `MyDrive/KabaAI/adapters/qwen25_vl_3b_bakaba_lora/`.
-   - Grafik bukti training otomatis tersimpan di `MyDrive/KabaAI/training_loss_curve.png`.
-4. Setelah selesai, **Runtime -> Putuskan sambungan dan hapus runtime** sebelum lanjut ke Notebook 2.
+*(Opsional: jika punya foto pribadi Rumah Gadang / Baju Kurung Basiba / Suntiang, taruh di `MyDrive/KabaAI/visual_dataset_custom/` — Notebook 03 juga otomatis mengambil 20–30 foto autentik CC dari Wikimedia Commons).*
 
 ---
 
-## 3. Jalankan Notebook 2 — Backend Server v3 (3 Mode Animasi + 9:16 & 16:9!)
-1. Buka `colab/02_serve_kaba_backend.ipynb` di Google Colab (**A100 GPU**).
-2. Klik **Runtime -> Run all**.
-3. Notebook otomatis memuat:
-   - **`Qwen2.5-VL-7B + QLoRA Bakaba`** (otomatis deteksi adapter dari Drive)
-   - **`SDXL-Lightning 4-Step LoRA`** (mendukung rasio `9:16` dan `16:9`)
-   - **`Lightricks/LTX-Video` (`bfloat16`)** *(aktif otomatis di A100 untuk mode `ai_video_ltx`!)*
-   - **Engine `cartoon_edukasi`** *(gaya `@Cerita_Bangry` & `@logika.kampung`: karakter kartun Minang lip-sync suara + auto-blink + subtitle highlight kuning/merah per kata + slide infografis adat!)*
-   - **Dual CPU TTS** (`edge_warm` & `mms_min` fixed spasi)
-   - **2 Preset Demo Otomatis** (Malin Kundang Kartun 9:16 + Malin Kundang LTX AI-Video / Storybook 16:9)
-   - **Pinggy.io Port 443 HTTPS Tunnel** -> cetak `API BASE URL : https://xxxx.run.pinggy-free.link` (atau `.free.pinggy.net`)
-4. Di laptop klien/frontend:
-   - Jalankan `python local_proxy.py` lalu buka `http://localhost:5500/test_client.html` (bebas CORS & bebas layar peringatan Pinggy).
-   - Atau gunakan proxy Vite (`server.proxy` dengan header `X-Pinggy-No-Screen: true`) pada Frontend React!
+## 2. Urutan Eksekusi di GPU A100 (40 GB)
+
+### Langkah A — Fine-Tuning LLM *Bakaba* (`colab/01_finetune_bakaba_unsloth.ipynb`) — ~5 Menit
+1. Buka di Colab -> **Runtime -> A100 GPU** -> **Run all**.
+2. Output otomatis tersimpan ke Google Drive:
+   - `MyDrive/KabaAI/adapters/qwen25_vl_7b_bakaba_lora/`
+   - `MyDrive/KabaAI/training_loss_curve.png` *(simpan untuk slide juri!)*
+3. Setelah selesai, **Disconnect and delete runtime**.
+
+### Langkah B — Training Visual LoRA Anti-Halusinasi Jawa (`colab/03_train_minang_visual_lora_a100.ipynb`) — ~8–10 Menit
+1. Buka di Colab -> **Runtime -> A100 GPU** -> **Run all**.
+2. Otomatis mengumpulkan foto autentik Rumah Gadang Bagonjong, Istano Pagaruyung, Baju Kurung Basiba, Suntiang, & Rangkiang lalu melatih **SDXL Minang Cultural LoRA** (`500 steps`, `bf16`).
+3. Output otomatis tersimpan ke Google Drive:
+   - `MyDrive/KabaAI/adapters/minang_visual_lora/pytorch_lora_weights.safetensors`
+   - `MyDrive/KabaAI/visual_lora_before_after.png` *(bukti komparasi SDXL Biasa vs SDXL + Minang LoRA untuk juri!)*
+4. Setelah selesai, **Disconnect and delete runtime**.
+
+### Langkah C — Server Backend v4 (`colab/02_serve_kaba_backend.ipynb`) — Aktif Saat Demo
+1. Buka di Colab -> **Runtime -> A100 GPU** -> **Run all**.
+2. Notebook otomatis memuat:
+   - **`Qwen2.5-VL-7B + QLoRA Bakaba`**
+   - **`SDXL 20-step (CFG=7.5 Anti-Jawa) + Minang Visual LoRA`**
+   - **`Lightricks/LTX-Video` (`bfloat16`)** untuk mode `ai_video_ltx`
+   - **Full 2D/2.5D Living Cartoon Engine (`cartoon_edukasi`)**: karakter berjalan, membungkuk *Kato Mandaki*, berlayar di kapal berayun, berdialog aktif, lip-sync suara, awan/ombak/Marawa bergerak, subtitle highlight kuning/merah, + Kartu Infografis Adat!
+   - **Pinggy.io Port 443 HTTPS Tunnel** -> salin `API BASE URL` ke `test_client.html` (via `python local_proxy.py`) atau Frontend!
