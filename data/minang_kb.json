@@ -378,7 +378,7 @@
       "ingin": "taragak",
       "ada": "ado",
       "semua": "sadonyo",
-      "banyak": "banya",
+      "banyak": "banyak",
       "sedikit": "saketek",
       "besar": "gadang",
       "kecil": "ketek",
@@ -580,7 +580,7 @@
         "kini": "kini ko",
         "itu": "tu",
         "ini": "ko",
-        "tetapi": "nan",
+        "tetapi": "tapi",
         "sekali": "bana"
       },
       "tanah_datar": {
@@ -615,7 +615,7 @@
         "baik": "elok",
         "datang": "datang lai",
         "mau": "nak",
-        "sangat": "nana"
+        "sangat": "nian"
       },
       "pesisir": {
         "saya": "ambo",
@@ -701,9 +701,9 @@
       "galak": "gala'",
       "kok": "ko'",
       "dek": "de'",
-      "luruih": "luruh",
-      "haluih": "haluh",
-      "putuih": "putuh",
+      "luruih": "luru-ih",
+      "haluih": "halu-ih",
+      "putuih": "putu-ih",
       "manangih": "manangih",
       "taragak": "taraga'",
       "manyimak": "manyima'",
@@ -723,7 +723,6 @@
       "bundo": "bundo",
       "marantau": "marantau",
       "gadang": "gadang",
-      "tamba": "tambo",
       "tuanku": "tu-anku",
       "baameh": "ba-ameh",
       "baukia": "ba-ukia",

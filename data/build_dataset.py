@@ -5,6 +5,7 @@ Menghasilkan data/dataset_bakaba.jsonl berbasis data/minang_kb.json:
 - bakaba_branch_stylize: 10 dilema cabang x 4 dialek berbeda (40 sampel)
 """
 
+import difflib
 import json
 import re
 from pathlib import Path
@@ -433,9 +434,9 @@ SCENE_BANK = [
         "idioms": [{"word": "Pucuak Rabuang", "meaning": "Motif tunas bambu yang melambangkan hidup berguna sepanjang masa."}],
         "d": {
             "agam": "Lina saba bana mananun kain Songket banang ameh motif Pucuak Rabuang di rumah gadangnyo ko.",
-            "tanah_datar": "Lina tekun mananun kain Songket pusako Pandai Sikek bamoti Pucuak Rabuang di anjuang rumahnyo.",
+            "tanah_datar": "Lina tekun mananun kain Songket pusako Pandai Sikek bamotif Pucuak Rabuang di anjuang rumahnyo.",
             "limapuluh_kota": "Lina elok bana kasabarannyo mananun Songket banang ameh motif Pucuak Rabuang di rumah.",
-            "pesisir": "Lina saba mananun kain Songket bamoti Pucuak Rabuang untuk kaba kebanggaan urang kampung.",
+            "pesisir": "Lina saba mananun kain Songket bamotif Pucuak Rabuang untuk kaba kebanggaan urang kampung.",
         },
     },
     {
@@ -654,7 +655,7 @@ SCENE_BANK = [
         "kato": "Kato Malereang", "mood": "tegang",
         "idioms": [{"word": "akal budi", "meaning": "Kecerdikan menggunakan pertimbangan matang dalam bertindak."}],
         "d": {
-            "agam": "Roro Jonggrang mamintak Bandung Bondowoso mambangun saribu candi hanyo dalam samalam sajo bana.",
+            "agam": "Roro Jonggrang mamintak Bandung Bondowoso managakkan saribu candi hanyo samalam sajo bana.",
             "tanah_datar": "Roro Jonggrang mangajukan syaraik kapado Bandung Bondowoso mambangun saribu candi dalam satu malam.",
             "limapuluh_kota": "Roro Jonggrang mamintak syarat barek ka Bandung Bondowoso, nak dibuek saribu candi samalam ko.",
             "pesisir": "Roro Jonggrang mamintak Bandung Bondowoso managakkan saribu candi dalam waktu satu malam saja.",
@@ -1045,7 +1046,7 @@ BRANCH_BANK = [
                 "Kok indak paham seni, pai jauh sajo dari siko!",
             ),
             "tanah_datar": (
-                "Padagang mamintak motif pusako Pucuak Rabuang diganti murah. Baa jawabbannyo?",
+                "Padagang mamintak motif pusako Pucuak Rabuang diganti murah. Baa jawabannyo?",
                 "Mohon maaf tuan, pakem motif adaik iko warisan luhua nan indak barubah.",
                 "Indak usah balanjo di nagari kami kalau indak mangarati!",
             ),
@@ -1095,7 +1096,7 @@ BRANCH_BANK = [
         "d": {
             "agam": (
                 "Denai babuek salah ketek sampai guru sadiah. Baa sikap denai?",
-                "Ampun guru, denai manyasa bana jo bajanji mampabainyo.",
+                "Ampun guru, denai manyasa bana jo bajanji mampabaikinyo.",
                 "Itu bukan salah denai, manga guru bangih ka denai?",
             ),
             "tanah_datar": (
@@ -1166,6 +1167,11 @@ def build_and_validate():
                 assert name.lower() in minang_txt.lower(), (
                     f"[Scene #{idx} {dk}] Nama tokoh '{name}' hilang di output: {minang_txt}"
                 )
+
+            sim = difflib.SequenceMatcher(None, sc["indo"].lower(), minang_txt.lower()).ratio()
+            assert sim <= 0.85, (
+                f"[Scene #{idx} {dk}] Kemiripan terlalu tinggi ({sim:.2f}) dengan Indo: {minang_txt}"
+            )
 
             gloss = extract_relevant_glossary(sc["indo"], dk, kb, limit=12)
             usr = build_scene_user_prompt(
