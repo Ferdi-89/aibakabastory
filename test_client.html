@@ -269,11 +269,34 @@
       }
     }
 
+    async function pollJob(jobId, statusEl) {
+      let consecutiveErr = 0;
+      while (true) {
+        await new Promise((r) => setTimeout(r, 2000));
+        try {
+          const r = await fetch(apiEndpoint("/api/jobs/" + encodeURIComponent(jobId)));
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          const job = await r.json();
+          consecutiveErr = 0;
+          statusEl.textContent = ` [${job.progress ?? 0}%] ${job.stage || job.status}`;
+          if (job.status === "done") return job.result;
+          if (job.status === "error") throw new Error(job.error || "Job gagal di server Colab");
+        } catch (err) {
+          if (err.message && !err.message.startsWith("HTTP 502") && !err.message.includes("Failed to fetch")) {
+            throw err;
+          }
+          consecutiveErr++;
+          statusEl.textContent = ` Menunggu respon server (${consecutiveErr}/5)...`;
+          if (consecutiveErr >= 5) throw err;
+        }
+      }
+    }
+
     async function generateStory() {
       const status = document.getElementById("statusText");
       const btn = document.getElementById("btnGen");
       btn.disabled = true;
-      status.textContent = " Memeriksa cerita & merender Kartun 2D FLUX.1-schnell + Character Bible + Tukang Kaba (~45-65 detik di A100)...";
+      status.textContent = " Mengirim permintaan ke Colab (anti-timeout async)...";
       try {
         const payload = {
           story_title: document.getElementById("storyTitleInput").value.trim(),
@@ -287,23 +310,24 @@
           enable_branching: document.getElementById("enableBranching").checked,
           auto_render_video: true,
         };
-        const res = await fetch(apiEndpoint("/api/generate"), {
+        const res = await fetch(apiEndpoint("/api/generate-async"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         });
         if (!res.ok) throw new Error("HTTP " + res.status + " " + await res.text());
-        const data = await res.json();
-        if (data.status === "insufficient_data" || data.need_manual_story) {
+        const initData = await res.json();
+        if (initData.status === "insufficient_data" || initData.need_manual_story) {
           const rbox = document.getElementById("researchBox");
           rbox.style.display = "block";
           rbox.style.background = "#fef2f2";
-          rbox.innerHTML = `<b>[DATA PUBLIK TIDAK CUKUP]</b> ${data.message}`;
+          rbox.innerHTML = `<b>[DATA PUBLIK TIDAK CUKUP]</b> ${initData.message}`;
           document.getElementById("manualStoryBox").style.display = "block";
           document.getElementById("storyInput").focus();
           status.textContent = " Data cerita publik tidak cukup — silakan isi alur manual di atas lalu klik Generate lagi.";
           return;
         }
+        const data = initData.job_id ? await pollJob(initData.job_id, status) : initData;
         status.textContent = ` Selesai dalam ${data.generation_time_sec || "?"} detik! (Durasi video: ${data.total_duration_sec || "?"} dtk)`;
         loadStoryIntoPlayer(data);
       } catch (err) {
@@ -467,9 +491,9 @@
 
     async function chooseBranch(choiceId) {
       const st = document.getElementById("branchStatus");
-      st.textContent = "Generating adegan ending sesuai pilihan Kato Nan Ampek & render ulang MP4 (~15 detik)...";
+      st.textContent = "Memulai render ending cabang Kato Nan Ampek (anti-timeout async)...";
       try {
-        const res = await fetch(apiEndpoint("/api/branch"), {
+        const res = await fetch(apiEndpoint("/api/branch-async"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -482,7 +506,8 @@
           }),
         });
         if (!res.ok) throw new Error("HTTP " + res.status + " " + await res.text());
-        const data = await res.json();
+        const initData = await res.json();
+        const data = initData.job_id ? await pollJob(initData.job_id, st) : initData;
 
         currentStory.scenes = data.all_scenes || currentStory.scenes.concat(data.scenes || []);
         currentStory.video_url = data.video_url || currentStory.video_url;
