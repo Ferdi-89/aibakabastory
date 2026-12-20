@@ -382,8 +382,10 @@ export default function StudioView({
             onClick={() => setOpenMenu((m) => (m === 'ratio' ? null : 'ratio'))}
             className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant shadow-sm hover:bg-light-surface-container-low font-headline font-semibold text-[14px] text-light-on-surface transition-colors"
           >
-            <span className="material-symbols-outlined text-[18px] text-light-primary">aspect_ratio</span>
-            <span>Rasio: {config.aspectRatio}</span>
+            <span className="material-symbols-outlined text-[18px] text-light-primary">
+              {config.aspectRatio === '9:16' ? 'smartphone' : 'crop_16_9'}
+            </span>
+            <span>Rasio: {config.aspectRatio === '9:16' ? '9:16 (Portrait)' : '16:9 (Landscape)'}</span>
             <span className="material-symbols-outlined text-[18px] text-light-on-surface-variant">expand_more</span>
           </button>
           {openMenu === 'ratio' && (

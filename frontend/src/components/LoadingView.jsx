@@ -73,8 +73,10 @@ export default function LoadingView({ loadingState, config, onCancel }) {
             </div>
             <div className="mt-4 flex flex-wrap justify-center gap-2">
               <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-surface-container-low text-[12px] font-bold">
-                <span className="material-symbols-outlined text-[15px] text-light-primary">aspect_ratio</span>
-                {config.aspectRatio}
+                <span className="material-symbols-outlined text-[15px] text-light-primary">
+                  {config.aspectRatio === '9:16' ? 'smartphone' : 'crop_16_9'}
+                </span>
+                {config.aspectRatio === '9:16' ? '9:16 • Portrait' : '16:9 • Landscape'}
               </span>
               <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-surface-container-low text-[12px] font-bold">
                 <span className="material-symbols-outlined text-[15px] text-light-primary">record_voice_over</span>
