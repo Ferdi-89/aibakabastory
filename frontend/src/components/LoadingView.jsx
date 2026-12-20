@@ -1,5 +1,8 @@
+import { DIALECT_OPTIONS } from '../data/catalog';
+
 export default function LoadingView({ loadingState, config, onCancel }) {
   const { percent, stageText, activeStep, excerpt, funFact } = loadingState;
+  const activeDialect = DIALECT_OPTIONS.find((d) => d.value === config.dialect) || DIALECT_OPTIONS[0];
 
   const steps = [
     { num: 1, title: '1. Membaca Cerita', icon: 'menu_book', done: 'Alur cerita siap', run: 'Membaca & menyusun adegan...' },
@@ -28,12 +31,14 @@ export default function LoadingView({ loadingState, config, onCancel }) {
           <img
             src="/images/loading_scene.svg"
             alt=""
+            width="814"
+            height="129"
             className="w-full h-auto block drop-shadow-sm"
           />
         </div>
 
         {/* Parchment Loading Card */}
-        <div className="w-full rounded-3xl bg-light-surface-container-lowest border-2 border-light-secondary shadow-tactile p-6 sm:p-8 flex flex-col items-center gap-6">
+        <div className="w-full rounded-3xl bg-light-surface-container-lowest border-2 border-light-secondary shadow-tactile p-5 sm:p-6 flex flex-col items-center gap-5">
           {/* Animated Pixel Mascot + Golden Sparkle Badge */}
           <div className="relative flex items-center justify-center animate-bob">
             <img
@@ -74,32 +79,36 @@ export default function LoadingView({ loadingState, config, onCancel }) {
             <div className="mt-4 flex flex-wrap justify-center gap-2">
               <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-surface-container-low text-[12px] font-bold">
                 <span className="material-symbols-outlined text-[15px] text-light-primary">aspect_ratio</span>
-                {config.aspectRatio}
+                <span>Rasio: {config.aspectRatio}</span>
               </span>
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-surface-container-low text-[12px] font-bold">
-                <span className="material-symbols-outlined text-[15px] text-light-primary">record_voice_over</span>
-                Dialek {config.dialectLabel}
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-low text-[12px] font-bold">
+                <img
+                  src={activeDialect.logo}
+                  alt=""
+                  className="w-4 h-4 object-contain shrink-0"
+                />
+                <span>Dialek: {config.dialectLabel}</span>
               </span>
               <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-surface-container-low text-[12px] font-bold">
                 <span className="material-symbols-outlined text-[15px] text-light-primary">movie_filter</span>
-                {config.style}
+                <span>{config.style}</span>
               </span>
               <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-surface-container-low text-[12px] font-bold">
-                <span className="material-symbols-outlined text-[15px] text-light-primary">diversity_3</span>
-                {config.narratorLabel}
+                <span className="material-symbols-outlined text-[15px] text-light-primary">interpreter_mode</span>
+                <span>{config.narratorLabel}</span>
               </span>
             </div>
           </div>
 
           {/* 4 Progress Steps */}
-          <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="w-full grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
             {steps.map((s) => {
               const isDone = s.num < activeStep;
               const isCurrent = s.num === activeStep;
               return (
                 <div
                   key={s.num}
-                  className={`rounded-2xl border p-3.5 ${
+                  className={`rounded-2xl border p-3.5 flex flex-col justify-between ${
                     isDone
                       ? 'border-light-tertiary/40 bg-pastel-teal/40'
                       : isCurrent
@@ -107,9 +116,9 @@ export default function LoadingView({ loadingState, config, onCancel }) {
                       : 'border-light-outline-variant bg-light-background'
                   }`}
                 >
-                  <div className="flex items-center gap-2 font-headline font-semibold text-[14px]">
+                  <div className="flex items-start gap-2 font-headline font-semibold text-[14px] leading-snug">
                     <span
-                      className={`material-symbols-outlined text-[20px] ${
+                      className={`material-symbols-outlined text-[20px] shrink-0 mt-0.5 ${
                         isDone
                           ? 'filled text-light-tertiary'
                           : isCurrent
@@ -121,7 +130,7 @@ export default function LoadingView({ loadingState, config, onCancel }) {
                     </span>
                     <span>{s.title}</span>
                   </div>
-                  <p className="text-[12px] text-light-on-surface-variant mt-1">
+                  <p className="text-[12px] text-light-on-surface-variant mt-1.5">
                     {isDone ? s.done : isCurrent ? s.run : 'Menunggu tahap sebelumnya'}
                   </p>
                 </div>
@@ -133,16 +142,16 @@ export default function LoadingView({ loadingState, config, onCancel }) {
             {excerpt}
           </blockquote>
 
-          <div className="w-full flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pastel-teal text-on-pastel-teal text-[13px] font-bold">
-              <span className="material-symbols-outlined text-[18px]">lightbulb</span>
+          <div className="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pastel-teal text-on-pastel-teal text-[13px] font-bold min-w-0">
+              <span className="material-symbols-outlined text-[18px] shrink-0">lightbulb</span>
               <span>{funFact}</span>
             </div>
             <button
               id="btnCancelLoading"
               type="button"
               onClick={onCancel}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-low hover:bg-pastel-rose hover:text-on-pastel-rose border border-light-outline-variant text-[13px] font-bold transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-low hover:bg-pastel-rose hover:text-on-pastel-rose border border-light-outline-variant text-[13px] font-bold transition-colors shrink-0 self-end sm:self-center"
             >
               <span className="material-symbols-outlined text-[18px]">close</span>
               <span>Batalkan</span>

@@ -46,6 +46,10 @@
   --shadow-popover: 0 14px 32px -6px rgba(43, 38, 37, 0.14), 0 4px 10px -2px rgba(43, 38, 37, 0.06);
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   font-family: "Nunito", sans-serif;
   background-color: #FAF7F2;

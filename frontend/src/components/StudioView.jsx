@@ -150,6 +150,7 @@ export default function StudioView({
   const activeRejection =
     rejectionData ||
     (searchError?.type === 'rejected' ? { message: searchError.message, suggested: searchError.suggested } : null);
+  const activeDialect = DIALECT_OPTIONS.find((d) => d.value === config.dialect) || DIALECT_OPTIONS[0];
 
   return (
     <main id="viewStudio" className="flex-1 w-full max-w-4xl mx-auto px-5 sm:px-8 pb-16 pt-2 flex flex-col items-center">
@@ -172,42 +173,14 @@ export default function StudioView({
 
       {/* Hero Story Input Box crowned with Rumah Gadang (Atap Bagonjong) Roof */}
       <section aria-label="Kotak Cerita Utama" className="w-full flex flex-col items-center">
-        <div className="w-full max-w-lg px-4 -mb-1 relative z-10" aria-hidden="true">
-          <svg viewBox="0 0 520 118" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-auto drop-shadow-sm">
-            {/* Outer Left & Right Tall Gonjong Spires */}
-            <path d="M44 14C66 64 118 82 178 86L156 106H46C38 78 36 44 44 14Z" fill="#7A1315" stroke="#5C0D0F" strokeWidth="3" strokeLinejoin="round" />
-            <path d="M476 14C454 64 402 82 342 86L364 106H474C482 78 484 44 476 14Z" fill="#7A1315" stroke="#5C0D0F" strokeWidth="3" strokeLinejoin="round" />
-
-            {/* Inner Left & Right Gonjong Spires */}
-            <path d="M132 28C152 66 196 80 260 82V106H122C120 78 124 50 132 28Z" fill="#8E191B" stroke="#5C0D0F" strokeWidth="3" strokeLinejoin="round" />
-            <path d="M388 28C368 66 324 80 260 82V106H398C400 78 396 50 388 28Z" fill="#8E191B" stroke="#5C0D0F" strokeWidth="3" strokeLinejoin="round" />
-
-            {/* Center Peak Gonjong */}
-            <path d="M260 12C242 46 218 68 188 86L212 106H308L332 86C302 68 278 46 260 12Z" fill="#7A1315" stroke="#5C0D0F" strokeWidth="3" strokeLinejoin="round" />
-
-            {/* Golden Roof Ridge Trim */}
-            <path d="M44 14C78 72 138 86 260 86C382 86 442 72 476 14" stroke="#E5A93C" strokeWidth="4.5" strokeLinecap="round" />
-
-            {/* Golden Finials on Spires */}
-            <circle cx="44" cy="14" r="5" fill="#E5A93C" stroke="#5C0D0F" strokeWidth="2" />
-            <circle cx="132" cy="28" r="4.5" fill="#E5A93C" stroke="#5C0D0F" strokeWidth="2" />
-            <circle cx="260" cy="12" r="6" fill="#E5A93C" stroke="#5C0D0F" strokeWidth="2" />
-            <circle cx="388" cy="28" r="4.5" fill="#E5A93C" stroke="#5C0D0F" strokeWidth="2" />
-            <circle cx="476" cy="14" r="5" fill="#E5A93C" stroke="#5C0D0F" strokeWidth="2" />
-
-            {/* Warm Wood Fascia Beam Sitting Seamlessly on the Input Box */}
-            <rect x="28" y="96" width="464" height="20" rx="10" fill="#8C5A3C" stroke="#5C0D0F" strokeWidth="2.5" />
-            {/* Carved Gold Ukiran Dots on Wood Beam */}
-            <circle cx="64" cy="106" r="3" fill="#E5A93C" />
-            <circle cx="110" cy="106" r="3" fill="#E5A93C" />
-            <circle cx="156" cy="106" r="3" fill="#E5A93C" />
-            <circle cx="208" cy="106" r="3" fill="#E5A93C" />
-            <rect x="242" y="101" width="36" height="10" rx="5" fill="#E5A93C" />
-            <circle cx="312" cy="106" r="3" fill="#E5A93C" />
-            <circle cx="364" cy="106" r="3" fill="#E5A93C" />
-            <circle cx="410" cy="106" r="3" fill="#E5A93C" />
-            <circle cx="456" cy="106" r="3" fill="#E5A93C" />
-          </svg>
+        <div className="w-full max-w-2xl px-2 -mb-0.5 relative z-10" aria-hidden="true">
+          <img
+            src="/images/loading_scene.svg"
+            alt=""
+            width="814"
+            height="129"
+            className="w-full h-auto block drop-shadow-sm"
+          />
         </div>
 
         <div className="w-full rounded-3xl bg-light-surface-container-lowest border-2 border-light-secondary shadow-tactile p-5 sm:p-6">
@@ -425,7 +398,11 @@ export default function StudioView({
             onClick={() => setOpenMenu((m) => (m === 'dialect' ? null : 'dialect'))}
             className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant shadow-sm hover:bg-light-surface-container-low font-headline font-semibold text-[14px] text-light-on-surface transition-colors"
           >
-            <span className="material-symbols-outlined text-[18px] text-light-primary">record_voice_over</span>
+            <img
+              src={activeDialect.logo}
+              alt=""
+              className="w-5 h-5 object-contain shrink-0"
+            />
             <span id="labelDialect">Dialek: {config.dialectLabel}</span>
             <span className="material-symbols-outlined text-[18px] text-light-on-surface-variant">expand_more</span>
           </button>
@@ -445,7 +422,11 @@ export default function StudioView({
                   }}
                   className="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-light-secondary-container text-left"
                 >
-                  <span className="material-symbols-outlined text-light-primary">{opt.icon}</span>
+                  <img
+                    src={opt.logo}
+                    alt={`Logo ${opt.label}`}
+                    className="w-7 h-7 object-contain shrink-0"
+                  />
                   <span className="flex-1 font-bold text-[14px]">{opt.label}</span>
                   {config.dialect === opt.value && (
                     <span className="material-symbols-outlined filled text-[18px] text-light-primary">check_circle</span>

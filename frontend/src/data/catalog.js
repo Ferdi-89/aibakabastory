@@ -251,10 +251,10 @@ export const OFFICIAL_MINANG_STORIES = [
 ];
 
 export const DIALECT_OPTIONS = [
-  { value: 'pesisir', label: 'Pesisir', icon: 'waves' },
-  { value: 'agam', label: 'Agam', icon: 'landscape' },
-  { value: 'tanah_datar', label: 'Tanah Datar', icon: 'fort' },
-  { value: 'limapuluh_kota', label: 'Lima Puluh Kota', icon: 'park' },
+  { value: 'pesisir', label: 'Pesisir', icon: 'waves', logo: '/images/Pesisir%20Selatan.svg' },
+  { value: 'agam', label: 'Agam', icon: 'landscape', logo: '/images/Agam.svg' },
+  { value: 'tanah_datar', label: 'Tanah Datar', icon: 'fort', logo: '/images/Tanah%20Datar.svg' },
+  { value: 'limapuluh_kota', label: 'Lima Puluh Kota', icon: 'park', logo: '/images/Lima%20Puluh%20Kota.svg' },
 ];
 
 /**
