@@ -19,7 +19,7 @@ import {
   pollJob,
   buildDemoStoryResult,
 } from './services/kabaApi';
-import { cacheVideoFromUrl, deleteCachedVideo } from './services/videoCache';
+import { deleteCachedVideo } from './services/videoCache';
 import { fetchStoriesFromDb, saveStoryToDb, deleteStoryFromDb } from './services/localDb';
 
 function loadStorage(key, fallback) {
@@ -139,7 +139,7 @@ export default function App() {
     navigate('studio');
   };
 
-  const upsertSavedStory = (storyObj, fallbackCover) => {
+  const upsertSavedStory = async (storyObj, fallbackCover) => {
     const firstImg = storyObj.scenes?.[0]?.image_url
       ? fullAssetUrl(apiBaseUrl, storyObj.scenes[0].image_url)
       : fallbackCover || '/images/gen_pantai_air_manis.jpg';
@@ -161,17 +161,7 @@ export default function App() {
       fullStory: storyObj,
     };
 
-    setSavedStories((prev) => {
-      const idx = prev.findIndex(
-        (s) => s.id === entry.id || s.title.toLowerCase() === entry.title.toLowerCase()
-      );
-      const next = idx >= 0 ? prev.map((s, i) => (i === idx ? entry : s)) : [entry, ...prev];
-      const trimmed = next.slice(0, 20);
-      saveStorage('bakaba_saved_stories', trimmed);
-      return trimmed;
-    });
-
-    // Persist to local SQLite DB + download MP4 to local disk storage/videos/
+    // Persist to local SQLite DB + download MP4 ONCE to local disk storage/videos/
     const rawVideo = storyObj.video_url || '';
     const remoteVideoUrl =
       rawVideo && !rawVideo.startsWith('/local-api/') && !rawVideo.startsWith('blob:')
@@ -182,19 +172,28 @@ export default function App() {
           : ''
         : '';
 
-    saveStoryToDb(entry, remoteVideoUrl).then((res) => {
-      if (res?.localVideoUrl) {
-        setSavedStories((prev) => {
-          const next = prev.map((s) =>
-            s.id === entry.id && s.fullStory
-              ? { ...s, videoFile: res.videoFile, fullStory: { ...s.fullStory, video_url: res.localVideoUrl } }
-              : s
-          );
-          saveStorage('bakaba_saved_stories', next);
-          return next;
-        });
-      }
+    const dbRes = await saveStoryToDb(entry, remoteVideoUrl);
+    const finalStory =
+      dbRes?.localVideoUrl && entry.fullStory
+        ? { ...entry.fullStory, video_url: dbRes.localVideoUrl }
+        : entry.fullStory;
+    const finalEntry = {
+      ...entry,
+      videoFile: dbRes?.videoFile || entry.videoFile || null,
+      fullStory: finalStory,
+    };
+
+    setSavedStories((prev) => {
+      const idx = prev.findIndex(
+        (s) => s.id === finalEntry.id || s.title.toLowerCase() === finalEntry.title.toLowerCase()
+      );
+      const next = idx >= 0 ? prev.map((s, i) => (i === idx ? finalEntry : s)) : [finalEntry, ...prev];
+      const trimmed = next.slice(0, 20);
+      saveStorage('bakaba_saved_stories', trimmed);
+      return trimmed;
     });
+
+    return finalStory;
   };
 
   const openPlayer = (storyObj, isDemo) => {
@@ -314,11 +313,14 @@ export default function App() {
           };
         }
 
-        upsertSavedStory(result, override?.coverImage);
-        if (result.video_url && result.story_id) {
-          cacheVideoFromUrl(result.story_id, fullAssetUrl(apiBaseUrl, result.video_url));
-        }
-        openPlayer(result, false);
+        setLoadingState((prev) => ({
+          ...prev,
+          percent: 98,
+          stageText: 'Menyimpan video ke penyimpanan lokal...',
+          activeStep: 4,
+        }));
+        const savedStory = await upsertSavedStory(result, override?.coverImage);
+        openPlayer(savedStory || result, false);
         return;
       } catch (_err) {
         showToast('Studio AI sedang tidak terhubung — beralih ke Mode Pratinjau.');
@@ -385,11 +387,9 @@ export default function App() {
           total_duration_sec: data.total_duration_sec || currentStory.total_duration_sec,
           branch_choice: null,
         };
-        setCurrentStory(updated);
-        upsertSavedStory(updated); // Sync updated ending video into Cerita Tersimpan!
-        if (updated.video_url && updated.story_id) {
-          cacheVideoFromUrl(updated.story_id, fullAssetUrl(apiBaseUrl, updated.video_url));
-        }
+        setBranchStatus('Menyimpan video penutup ke penyimpanan lokal...');
+        const savedUpdated = await upsertSavedStory(updated);
+        setCurrentStory(savedUpdated || updated);
         setActiveSceneIdx(allScenes.length - 1);
         setJumpToTime(lastSceneStart);
         setMoralFeedback(data.moral_feedback || null);
@@ -467,11 +467,8 @@ export default function App() {
         return;
       }
       if (job.status === 'done' && job.result) {
-        upsertSavedStory(job.result);
-        if (job.result.video_url && job.result.story_id) {
-          cacheVideoFromUrl(job.result.story_id, fullAssetUrl(apiBaseUrl, job.result.video_url));
-        }
-        openPlayer(job.result, false);
+        const savedStory = await upsertSavedStory(job.result);
+        openPlayer(savedStory || job.result, false);
       } else if (job.status === 'error') {
         showToast(`Proses terakhir gagal: ${job.error || 'unknown'}`);
       } else {
@@ -485,11 +482,8 @@ export default function App() {
           cancelLoadingRef
         );
         if (result) {
-          upsertSavedStory(result);
-          if (result.video_url && result.story_id) {
-            cacheVideoFromUrl(result.story_id, fullAssetUrl(apiBaseUrl, result.video_url));
-          }
-          openPlayer(result, false);
+          const savedStory = await upsertSavedStory(result);
+          openPlayer(savedStory || result, false);
         }
       }
     } catch (err) {

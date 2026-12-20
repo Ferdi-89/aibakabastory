@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState } from 'react';
 import { fullAssetUrl } from '../services/kabaApi';
-import { getCachedVideoBlobUrl, cacheVideoFromUrl } from '../services/videoCache';
+import { getCachedVideoBlobUrl } from '../services/videoCache';
 
 export default function PlayerView({
   story,
@@ -23,7 +23,7 @@ export default function PlayerView({
   const [resolvedVideoUrl, setResolvedVideoUrl] = useState('');
   const [videoError, setVideoError] = useState(false);
 
-  // Prefer locally cached IndexedDB Blob so Cerita Tersimpan stays playable offline!
+  // Prefer local disk URL (/local-api/videos/...) or IndexedDB Blob; avoid redundant parallel Pinggy downloads
   useEffect(() => {
     let active = true;
     let createdBlobUrl = null;
@@ -34,7 +34,11 @@ export default function PlayerView({
       return () => {};
     }
 
-    const remoteUrl = fullAssetUrl(apiBaseUrl, story.video_url);
+    const directUrl = fullAssetUrl(apiBaseUrl, story.video_url);
+    if (directUrl.startsWith('/local-api/')) {
+      setResolvedVideoUrl(directUrl);
+      return () => {};
+    }
 
     (async () => {
       const cached = await getCachedVideoBlobUrl(story.story_id);
@@ -46,9 +50,7 @@ export default function PlayerView({
         createdBlobUrl = cached;
         setResolvedVideoUrl(cached);
       } else {
-        setResolvedVideoUrl(remoteUrl);
-        // Opportunistically cache in background while live
-        cacheVideoFromUrl(story.story_id, remoteUrl);
+        setResolvedVideoUrl(directUrl);
       }
     })();
 
@@ -189,10 +191,20 @@ export default function PlayerView({
           ) : videoError ? (
             <div className="w-full h-full flex flex-col items-center justify-center text-center p-6 bg-light-surface-container-low text-light-on-surface">
               <span className="material-symbols-outlined text-[42px] text-light-primary mb-2">videocam_off</span>
-              <div className="font-headline font-bold text-[18px]">Video dari Sesi Sebelumnya Sudah Berakhir</div>
+              <div className="font-headline font-bold text-[18px]">Video Belum Berhasil Dimuat</div>
               <p className="text-[13px] text-light-on-surface-variant max-w-md mt-1.5 leading-relaxed">
-                Video ini dibuat pada sesi Studio AI sebelumnya yang sudah terputus. Mulai sesi baru lalu buat ulang cerita ini — video berikutnya akan otomatis tersimpan di perangkatmu agar tetap bisa ditonton kapan saja.
+                Koneksi sempat terputus atau sesi video sebelumnya sudah berakhir. Coba muat ulang video terlebih dahulu.
               </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setVideoError(false);
+                  setResolvedVideoUrl((prev) => (prev ? `${prev.split('#')[0]}#t=0` : prev));
+                }}
+                className="mt-4 px-5 py-2 rounded-full bg-light-primary text-white font-headline font-semibold text-[13px] hover:opacity-95"
+              >
+                Coba Muat Ulang Video
+              </button>
             </div>
           ) : (
             <img
