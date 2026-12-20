@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bakaba Storytelling — Studio Cerita &amp; Animasi Minang</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237A1315'/%3E%3Cpath d='M12 42 L24 18 L32 30 L40 18 L52 42 Z' fill='%23E5A93C'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'marawa-maroon': '#7A1315',
+            'marawa-gold': '#E5A93C',
+            'marawa-charcoal': '#2B2625',
+            'warm-wood': '#8C5A3C',
+            'pastel-amber': '#FFF3D6',
+            'on-pastel-amber': '#5C3D00',
+            'pastel-rose': '#FDECEC',
+            'on-pastel-rose': '#6E1416',
+            'pastel-teal': '#E6F5F0',
+            'on-pastel-teal': '#134E3A',
+            'light-primary': '#7A1315',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#FDE8E8',
+            'light-on-primary-container': '#5C0D0F',
+            'light-secondary': '#E5A93C',
+            'light-on-secondary': '#2B2625',
+            'light-secondary-container': '#FFF4D9',
+            'light-on-secondary-container': '#5A3D00',
+            'light-tertiary': '#2D6A5B',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#E2F4EE',
+            'light-on-tertiary-container': '#134237',
+            'light-background': '#FAF7F2',
+            'light-surface': '#FAF7F2',
+            'light-surface-bright': '#FFFDF8',
+            'light-surface-container-lowest': '#FFFDF8',
+            'light-surface-container-low': '#F5F0E8',
+            'light-surface-container': '#EFE9DF',
+            'light-surface-container-high': '#E8E0D4',
+            'light-on-surface': '#2B2625',
+            'light-on-surface-variant': '#5D524F',
+            'light-outline': '#9E8F8A',
+            'light-outline-variant': '#E4D8CC',
+          },
+          fontFamily: {
+            display: ['"Fredoka"', 'sans-serif'],
+            headline: ['"Fredoka"', 'sans-serif'],
+            body: ['"Nunito"', 'sans-serif'],
+          },
+          boxShadow: {
+            tactile: '0 6px 20px -4px rgba(43, 38, 37, 0.08), 0 2px 6px -1px rgba(43, 38, 37, 0.05)',
+            'cta-primary': '0 4px 0 0 #530C0E, 0 10px 22px -6px rgba(122, 19, 21, 0.35)',
+            'cta-gold': '0 4px 0 0 #C48A20, 0 8px 18px -6px rgba(229, 169, 60, 0.35)',
+            popover: '0 14px 32px -6px rgba(43, 38, 37, 0.14), 0 4px 10px -2px rgba(43, 38, 37, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --marawa-maroon: #7A1315;
+      --marawa-gold: #E5A93C;
+      --marawa-charcoal: #2B2625;
+      --cream-bg: #FAF7F2;
+    }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #FAF7F2;
+      color: #2B2625;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(229, 169, 60, 0.09) 0%, transparent 32%),
+        radial-gradient(circle at 88% 82%, rgba(122, 19, 21, 0.06) 0%, transparent 36%);
+    }
+    .ukiran-border {
+      background-image: repeating-linear-gradient(
+        90deg,
+        #7A1315 0px, #7A1315 18px,
+        #E5A93C 18px, #E5A93C 36px,
+        #2B2625 36px, #2B2625 54px
+      );
+    }
+    .sidebar-shell {
+      width: 264px;
+      transition: width 200ms cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    .sidebar-shell.collapsed {
+      width: 76px;
+    }
+    .sidebar-shell.collapsed .sidebar-label,
+    .sidebar-shell.collapsed .sidebar-extra {
+      display: none;
+    }
+    .sidebar-shell.collapsed .sidebar-center-collapsed {
+      justify-content: center;
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .btn-press:active {
+      transform: translateY(2px);
+    }
+    .popover-panel {
+      animation: popIn 180ms cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .xray-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+    }
+    @keyframes pulsePin {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(229, 169, 60, 0.55); }
+      50% { box-shadow: 0 0 0 10px rgba(229, 169, 60, 0); }
+    }
+    .xray-pin-btn {
+      animation: pulsePin 2s infinite;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .material-symbols-outlined.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-light-background text-light-on-surface selection:bg-pastel-amber selection:text-on-pastel-amber">
+
+  <!-- Marawa Top Accent Strip -->
+  <div class="h-1.5 w-full ukiran-border shrink-0"></div>
+
+  <div class="flex flex-1 min-h-0 relative">
+    <!-- =========================================================
+         LEFT NAVIGATION SIDEBAR (264px expanded / 76px collapsed)
+    ========================================================== -->
+    <aside id="sidebar" class="sidebar-shell shrink-0 bg-light-surface-container-low border-r border-light-outline-variant flex flex-col justify-between p-4 z-30">
+      <div class="flex flex-col gap-5">
+        <!-- Brand & Collapse Toggle -->
+        <div class="flex items-center justify-between gap-2">
+          <a href="?view=studio" data-nav="studio" class="flex items-center gap-2.5 min-w-0 group">
+            <div class="w-10 h-10 rounded-2xl bg-light-primary text-white flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+              <span class="material-symbols-outlined filled text-[22px] text-light-secondary">auto_awesome</span>
+            </div>
+            <div class="sidebar-label min-w-0">
+              <div class="font-headline font-bold text-[17px] leading-tight text-light-primary truncate">Bakaba</div>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-light-secondary-container text-light-on-secondary-container">Studio Anak</span>
+            </div>
+          </a>
+          <button id="btnToggleSidebar" type="button" aria-label="Toggle sidebar menu" title="Buka/Tutup Sidebar"
+            class="w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex items-center justify-center hover:bg-light-surface-container transition-colors shrink-0">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+        </div>
+
+        <!-- Primary CTA: Cerita Baru -->
+        <button id="btnNewStory" type="button"
+          class="sidebar-center-collapsed btn-press w-full min-h-[48px] px-4 py-2.5 rounded-full bg-light-secondary text-light-on-secondary font-headline font-semibold text-[15px] shadow-cta-gold flex items-center gap-2.5 hover:brightness-105 transition-all">
+          <span class="material-symbols-outlined text-[20px]">edit</span>
+          <span class="sidebar-label">Cerita Baru</span>
+        </button>
+
+        <!-- Pustaka Navigation Group -->
+        <nav aria-label="Pustaka" class="flex flex-col gap-1.5">
+          <div class="sidebar-label px-3 text-[11px] font-extrabold uppercase tracking-wider text-light-on-surface-variant">Pustaka</div>
+          <button type="button" data-nav="pustaka-cerita"
+            class="nav-item sidebar-center-collapsed w-full px-3.5 py-2.5 rounded-full flex items-center gap-3 text-[14px] font-bold text-light-on-surface hover:bg-light-surface-container transition-colors">
+            <span class="material-symbols-outlined text-[20px] text-light-primary">menu_book</span>
+            <span class="sidebar-label truncate">Pustaka Cerita</span>
+          </button>
+          <button type="button" data-nav="pustaka-gambar"
+            class="nav-item sidebar-center-collapsed w-full px-3.5 py-2.5 rounded-full flex items-center gap-3 text-[14px] font-bold text-light-on-surface hover:bg-light-surface-container transition-colors">
+            <span class="material-symbols-outlined text-[20px] text-light-tertiary">photo_library</span>
+            <span class="sidebar-label truncate">Pustaka Gambar</span>
+          </button>
+        </nav>
+
+        <!-- Cerita Tersimpan List -->
+        <div class="flex flex-col gap-1.5">
+          <div class="sidebar-label px-3 text-[11px] font-extrabold uppercase tracking-wider text-light-on-surface-variant">Cerita Tersimpan</div>
+          <ul id="savedStoriesList" class="flex flex-col gap-1"></ul>
+        </div>
+      </div>
+
+      <!-- Bottom Cultural Fun Fact Card -->
+      <div class="sidebar-extra mt-6 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant p-3.5 shadow-tactile">
+        <div class="flex items-start gap-2.5">
+          <img src="images/mascot_ide.png" alt="Maskot Bakaba memberi ide" class="w-12 h-12 rounded-xl object-cover shrink-0 bg-pastel-amber" />
+          <div class="min-w-0">
+            <div class="font-headline font-semibold text-[13px] text-light-primary">Tahukah Kamu?</div>
+            <p class="text-[12px] leading-snug text-light-on-surface-variant mt-0.5">
+              Bakaba artinya bercerita dengan irama khas Minangkabau!
+            </p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- =========================================================
+         MAIN WORKSPACE STAGE
+    ========================================================== -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Utility Bar (Clean & Subtle Backend Connection Popover) -->
+      <header class="w-full px-6 py-3 flex items-center justify-end gap-2.5 relative z-20">
+        <button id="btnResumeJob" type="button" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-pastel-amber text-on-pastel-amber border border-light-outline-variant text-[13px] font-bold hover:brightness-95 transition">
+          <span class="material-symbols-outlined text-[18px]">history</span>
+          <span>Ambil Job Terakhir</span>
+        </button>
+
+        <div class="relative">
+          <button id="btnServerPopover" type="button"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant shadow-sm hover:bg-light-surface-container-low text-[13px] font-bold text-light-on-surface transition-colors">
+            <span id="serverDot" class="w-2.5 h-2.5 rounded-full bg-light-outline"></span>
+            <span id="serverBadgeLabel">Mode Demo</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant">tune</span>
+          </button>
+
+          <!-- Server Config Popover -->
+          <div id="serverPopover" class="hidden popover-panel absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant shadow-popover p-4 z-40">
+            <div class="flex items-center justify-between mb-2">
+              <div class="font-headline font-semibold text-[15px] text-light-on-surface flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[19px] text-light-primary">dns</span>
+                <span>Koneksi Backend Colab (KabaAI v9.2)</span>
+              </div>
+              <button type="button" id="btnCloseServerPopover" class="w-7 h-7 rounded-full hover:bg-light-surface-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]">close</span>
+              </button>
+            </div>
+            <p class="text-[12px] text-light-on-surface-variant mb-3">
+              Kosongkan untuk Mode Demo offline, atau masukkan URL Pinggy Colab untuk generate video AI real (FLUX + Wan2.2 24fps).
+            </p>
+            <label class="block text-[12px] font-bold text-light-on-surface mb-1" for="apiBaseUrlInput">URL Backend Colab (Pinggy.io)</label>
+            <input id="apiBaseUrlInput" type="url" placeholder="https://xxxx.free.pinggy.net"
+              class="w-full rounded-xl border-light-outline-variant bg-light-background text-[13px] px-3 py-2 focus:border-light-secondary focus:ring-light-secondary" />
+            <div class="flex items-center gap-2 mt-3">
+              <button id="btnCheckHealth" type="button"
+                class="flex-1 px-3 py-2 rounded-full bg-light-primary text-white font-headline text-[13px] font-semibold hover:opacity-95 transition">
+                Cek Koneksi
+              </button>
+              <button id="btnFetchLatestJob" type="button"
+                class="px-3 py-2 rounded-full bg-light-surface-container text-light-on-surface font-bold text-[12px] hover:bg-light-surface-container-high transition">
+                Ambil Job Terakhir
+              </button>
+            </div>
+            <div id="serverHealthMsg" class="mt-2.5 text-[12px] text-light-on-surface-variant bg-light-surface-container-low rounded-xl p-2.5 hidden"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- =======================================================
+           VIEW 1: STUDIO UTAMA (?view=studio)
+      ======================================================== -->
+      <main id="viewStudio" class="view-section flex-1 w-full max-w-4xl mx-auto px-5 sm:px-8 pb-16 pt-2 flex flex-col items-center">
+        <!-- Hero Header -->
+        <div class="w-full flex flex-col sm:flex-row items-center justify-center gap-4 text-center sm:text-left mb-6">
+          <img src="images/mascot_studio.png" alt="Maskot Kucing Minang Bakaba"
+            class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl object-cover shadow-tactile border-2 border-light-secondary bg-pastel-amber shrink-0" />
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-headline font-semibold text-[12px] tracking-wide mb-2">
+              <span class="material-symbols-outlined filled text-[15px]">auto_awesome</span>
+              <span>BAKABA STORYTELLING</span>
+            </div>
+            <h1 class="font-display font-bold text-[28px] sm:text-[38px] leading-tight text-light-on-surface tracking-tight">
+              Tulis ceritamu, jadikan animasi Minang!
+            </h1>
+            <p class="text-[14px] sm:text-[15px] text-light-on-surface-variant mt-1">
+              Tulis sendiri atau cari cerita dari internet, lalu pilih dialek &amp; tokoh pencerita favoritmu.
+            </p>
+          </div>
+        </div>
+
+        <!-- Hero Story Input Box (Signature Warm Gold Border) -->
+        <section class="w-full rounded-3xl bg-light-surface-container-lowest border-2 border-light-secondary shadow-tactile p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <label for="storyTextarea" class="font-headline font-semibold text-[16px] text-light-on-surface flex items-center gap-2">
+              <span class="material-symbols-outlined text-light-primary text-[20px]">edit_note</span>
+              <span>Ceritakan kisah petualanganmu</span>
+            </label>
+            <span id="selectedImageBadge" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pastel-teal text-on-pastel-teal text-[12px] font-bold">
+              <span class="material-symbols-outlined text-[15px]">image</span>
+              <span id="selectedImageName"></span>
+              <button type="button" id="btnClearSelectedImage" aria-label="Hapus referensi gambar" class="hover:opacity-70">
+                <span class="material-symbols-outlined text-[14px]">close</span>
+              </button>
+            </span>
+          </div>
+
+          <textarea id="storyTextarea" rows="4"
+            placeholder="Ceritakan kisah petualanganmu di sini... Contoh: Pada suatu pagi yang cerah di Pantai Air Manis, Si Malin kecil berpamitan kepada Ibu Mande..."
+            class="w-full rounded-2xl border border-light-outline-variant bg-light-background/60 p-4 text-[15px] leading-relaxed text-light-on-surface placeholder:text-light-outline focus:border-light-secondary focus:ring-2 focus:ring-light-secondary/30 resize-y"></textarea>
+
+          <!-- Action Row inside Hero Box -->
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="btnTogglePublicSearch" type="button" aria-expanded="false"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-light-surface-container-low hover:bg-light-secondary-container text-light-on-surface border border-light-outline-variant font-headline font-semibold text-[14px] transition-colors">
+                <span class="material-symbols-outlined text-[19px] text-light-primary">travel_explore</span>
+                <span>Cari Cerita Publik</span>
+              </button>
+              <span id="publicStatusHint" class="text-[13px] text-light-on-surface-variant">
+                Tulis sendiri atau cari cerita dari internet!
+              </span>
+            </div>
+
+            <button id="btnGenerateAnimation" type="button"
+              class="btn-press inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[48px] rounded-full bg-light-primary text-white font-headline font-semibold text-[15px] shadow-cta-primary hover:brightness-110 transition-all">
+              <span>Buat Animasi ✨</span>
+            </button>
+          </div>
+
+          <!-- Collapsible Inline Panel: Cari Cerita Publik di Internet (Screen: cariceritapublikopen) -->
+          <div id="publicSearchPanel" class="hidden mt-5 pt-5 border-t border-dashed border-light-outline-variant">
+            <div class="rounded-2xl bg-light-background border border-light-outline-variant p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                  <img src="images/mascot_baca.png" alt="Maskot Kucing Minang Bakaba membaca cerita" class="w-10 h-10 rounded-xl object-cover bg-pastel-amber shrink-0" />
+                  <div>
+                    <h2 class="font-headline font-semibold text-[16px] text-light-on-surface flex items-center gap-1.5">
+                      <span class="material-symbols-outlined text-[19px] text-light-primary">public</span>
+                      <span>Cari Cerita Publik di Internet</span>
+                    </h2>
+                    <p class="text-[12px] text-light-on-surface-variant">Cari dongeng Nusantara atau Wikipedia Minangkabau lalu langsung pakai ke studio.</p>
+                  </div>
+                </div>
+                <button id="btnClosePublicSearch" type="button" aria-label="Tutup panel cari cerita publik"
+                  class="w-8 h-8 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container">
+                  <span class="material-symbols-outlined text-[18px]">close</span>
+                </button>
+              </div>
+
+              <!-- Search input -->
+              <div class="flex gap-2">
+                <div class="relative flex-1">
+                  <span class="material-symbols-outlined text-[19px] text-light-outline absolute left-3.5 top-1/2 -translate-y-1/2">search</span>
+                  <input id="publicSearchInput" type="text" placeholder="Kata kunci cerita publik (misal: Malin Kundang, Sabai Nan Aluih)..."
+                    class="w-full pl-10 pr-4 py-2.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-[14px] focus:border-light-secondary focus:ring-light-secondary" />
+                </div>
+                <button id="btnRunPublicSearch" type="button"
+                  class="px-5 py-2.5 rounded-full bg-light-primary text-white font-headline font-semibold text-[14px] hover:opacity-95 transition">
+                  Cari
+                </button>
+              </div>
+
+              <!-- Category Filter Pills -->
+              <div class="mt-3 flex flex-wrap items-center gap-2">
+                <span class="text-[12px] font-bold text-light-on-surface-variant">Kategori:</span>
+                <button type="button" data-pub-cat="Semua" class="pub-cat-chip px-3 py-1 rounded-full text-[12px] font-bold bg-light-primary text-white">Semua</button>
+                <button type="button" data-pub-cat="Legenda Minang" class="pub-cat-chip px-3 py-1 rounded-full text-[12px] font-bold bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-secondary-container">Legenda Minang</button>
+                <button type="button" data-pub-cat="Fabel Anak" class="pub-cat-chip px-3 py-1 rounded-full text-[12px] font-bold bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-secondary-container">Fabel Anak</button>
+                <button type="button" data-pub-cat="Cerita Rakyat" class="pub-cat-chip px-3 py-1 rounded-full text-[12px] font-bold bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-secondary-container">Cerita Rakyat</button>
+              </div>
+
+              <!-- Live Wikipedia Research Result Banner (when Colab connected) -->
+              <div id="liveResearchResult" class="hidden mt-3 rounded-2xl border p-3.5 text-[13px]"></div>
+
+              <!-- Public Story Results Grid -->
+              <div id="publicStoriesGrid" class="mt-3.5 grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Ide Cerita Chips Row -->
+        <section class="w-full mt-5 flex flex-wrap items-center justify-center gap-2.5">
+          <span class="text-[13px] font-extrabold text-light-on-surface-variant mr-1">Ide Cerita:</span>
+          <button type="button" data-starter="malin"
+            class="starter-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-pastel-amber text-on-pastel-amber border border-light-outline-variant/80 shadow-sm hover:-translate-y-0.5 transition-transform text-[13px] font-bold">
+            <span class="material-symbols-outlined text-[17px]">sailing</span>
+            <span>Petualangan Si Malin</span>
+          </button>
+          <button type="button" data-starter="maninjau"
+            class="starter-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-pastel-rose text-on-pastel-rose border border-light-outline-variant/80 shadow-sm hover:-translate-y-0.5 transition-transform text-[13px] font-bold">
+            <span class="material-symbols-outlined text-[17px]">water</span>
+            <span>Legenda Danau Maninjau</span>
+          </button>
+          <button type="button" data-starter="kancil"
+            class="starter-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-pastel-teal text-on-pastel-teal border border-light-outline-variant/80 shadow-sm hover:-translate-y-0.5 transition-transform text-[13px] font-bold">
+            <span class="material-symbols-outlined text-[17px]">forest</span>
+            <span>Kancil di Rumah Gadang</span>
+          </button>
+          <button id="btnOpenTemplates" type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-sm hover:bg-light-secondary-container hover:-translate-y-0.5 transition-all text-[13px] font-bold">
+            <span class="material-symbols-outlined text-[17px] text-light-primary">auto_stories</span>
+            <span>Template Cerita</span>
+          </button>
+        </section>
+
+        <!-- 5 Studio Selector Controls Toolbar (Rasio | Dialek | Animasi | Model Suara | Narrator) -->
+        <section class="w-full mt-5 flex flex-wrap items-center justify-center gap-2.5 relative z-20">
+          <!-- 1. Rasio -->
+          <div class="relative" data-dropdown="ratio">
+            <button type="button" class="dropdown-trigger inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant shadow-sm hover:bg-light-surface-container-low font-headline font-semibold text-[14px] text-light-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[18px] text-light-primary">aspect_ratio</span>
+              <span id="labelRatio">Rasio: 16:9</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant">expand_more</span>
+            </button>
+            <div class="dropdown-menu hidden popover-panel absolute left-0 mt-2 w-60 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant shadow-popover p-2.5 z-30">
+              <div class="px-2.5 py-1.5 text-[12px] font-extrabold text-light-on-surface-variant">Pilih Ukuran Layar Video</div>
+              <button type="button" data-set-ratio="16:9" class="ratio-opt w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-light-secondary-container text-left">
+                <span class="material-symbols-outlined text-light-primary">crop_16_9</span>
+                <div class="flex-1"><div class="font-headline font-semibold text-[14px]">16:9</div><div class="text-[12px] text-light-on-surface-variant">Layar Lebar</div></div>
+                <span class="check-icon material-symbols-outlined filled text-[18px] text-light-primary">check_circle</span>
+              </button>
+              <button type="button" data-set-ratio="9:16" class="ratio-opt w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-light-secondary-container text-left">
+                <span class="material-symbols-outlined text-light-primary">smartphone</span>
+                <div class="flex-1"><div class="font-headline font-semibold text-[14px]">9:16</div><div class="text-[12px] text-light-on-surface-variant">Layar HP / Vertikal</div></div>
+                <span class="check-icon hidden material-symbols-outlined filled text-[18px] text-light-primary">check_circle</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Pilih Dialek -->
+          <div class="relative" data-dropdown="dialect">
+            <button type="button" class="dropdown-trigger inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant shadow-sm hover:bg-light-surface-container-low font-headline font-semibold text-[14px] text-light-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[18px] text-light-primary">record_voice_over</span>
+              <span id="labelDialect">Dialek: Pesisir</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant">expand_more</span>
+            </button>
+            <div class="dropdown-menu hidden popover-panel absolute left-0 mt-2 w-64 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant shadow-popover p-2.5 z-30">
+              <div class="px-2.5 py-1.5 text-[12px] font-extrabold text-light-on-surface-variant">Pilih Dialek Daerah Minangkabau</div>
+              <button type="button" data-set-dialect="pesisir" data-label="Pesisir" class="dialect-opt w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-light-secondary-container text-left">
+                <span class="material-symbols-outlined text-light-primary">waves</span>
+                <span class="flex-1 font-bold text-[14px]">Pesisir</span>
+                <span class="check-icon material-symbols-outlined filled text-[18px] text-light-primary">check_circle</span>
+              </button>
+              <button type="button" data-set-dialect="agam" data-label="Agam" class="dialect-opt w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-light-secondary-container text-left">
+                <span class="material-symbols-outlined text-light-primary">landscape</span>
+                <span class="flex-1 font-bold text-[14px]">Agam</span>
+                <span class="check-icon hidden material-symbols-outlined filled text-[18px] text-light-primary">check_circle</span>
+              </button>
+              <button type="button" data-set-dialect="tanah_datar" data-label="Tanah Datar" class="dialect-opt w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-light-secondary-container text-left">
+                <span class="material-symbols-outlined text-light-primary">fort</span>
+                <span class="flex-1 font-bold text-[14px]">Tanah Datar</span>
+                <span class="check-icon hidden material-symbols-outlined filled text-[18px] text-light-primary">check_circle</span>
+              </button>
+              <button type="button" data-set-dialect="limapuluh_kota" data-label="Lima Puluh Kota" class="dialect-opt w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-light-secondary-container text-left">
+                <span class="material-symbols-outlined text-light-primary">park</span>
+                <span class="flex-1 font-bold text-[14px]">Lima Puluh Kota</span>
+                <span class="check-icon hidden material-symbols-outlined filled text-[18px] text-light-primary">check_circle</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. Pilih Animasi -->
+          <div class="relative" data-dropdown="style">
+            <button type="button" class="dropdown-trigger inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant shadow-sm hover:bg-light-surface-container-low font-headline font-semibold text-[14px] text-light-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[18px] text-light-primary">movie_filter</span>
+              <span id="labelStyle">Kartun Edukasi</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant">expand_more</span>
+            </button>
+            <div class="dropdown-menu hidden popover-panel absolute left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 mt-2 w-[310px] sm:w-[440px] rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant shadow-popover p-3.5 z-30">
+              <div class="flex items-center justify-between px-1 mb-2.5">
+                <span class="font-headline font-semibold text-[14px] text-light-on-surface">Pilih Gaya Visual Animasi</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-pastel-amber text-on-pastel-amber">3 gaya tersedia</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2.5">
+                <button type="button" data-set-style="Kartun Edukasi" data-api-anim="wan22_animation"
+                  class="style-opt rounded-2xl border-2 border-light-secondary bg-light-surface-container-lowest p-2 text-left hover:-translate-y-0.5 transition-all">
+                  <img src="images/style_kartun_edukasi.jpg" alt="Ilustrasi gaya Kartun Edukasi Minangkabau" class="w-full h-20 rounded-xl object-cover mb-1.5" />
+                  <div class="font-headline font-semibold text-[13px] leading-tight">Kartun Edukasi</div>
+                  <div class="text-[11px] text-light-on-surface-variant">Ceria &amp; Penuh Warna</div>
+                </button>
+                <button type="button" data-set-style="AI Motion" data-api-anim="wan22_animation"
+                  class="style-opt rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest p-2 text-left hover:border-light-secondary hover:-translate-y-0.5 transition-all">
+                  <img src="images/style_ai_motion.jpg" alt="Ilustrasi gaya AI Motion Danau Maninjau" class="w-full h-20 rounded-xl object-cover mb-1.5" />
+                  <div class="font-headline font-semibold text-[13px] leading-tight">AI Motion</div>
+                  <div class="text-[11px] text-light-on-surface-variant">Gerak Halus Magis</div>
+                </button>
+                <button type="button" data-set-style="Storybook Size" data-api-anim="fast_cartoon"
+                  class="style-opt rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest p-2 text-left hover:border-light-secondary hover:-translate-y-0.5 transition-all">
+                  <img src="images/style_storybook_size.jpg" alt="Ilustrasi gaya Storybook Size buku dongeng" class="w-full h-20 rounded-xl object-cover mb-1.5" />
+                  <div class="font-headline font-semibold text-[13px] leading-tight">Storybook Size</div>
+                  <div class="text-[11px] text-light-on-surface-variant">Gaya Buku Dongeng</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Model Suara -->
+          <div class="relative" data-dropdown="voice">
+            <button type="button" class="dropdown-trigger inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant shadow-sm hover:bg-light-surface-container-low font-headline font-semibold text-[14px] text-light-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[18px] text-light-primary">graphic_eq</span>
+              <span id="labelVoice">EDGE WARM</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant">expand_more</span>
+            </button>
+            <div class="dropdown-menu hidden popover-panel absolute right-0 sm:left-0 mt-2 w-60 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant shadow-popover p-2.5 z-30">
+              <div class="px-2.5 py-1.5 text-[12px] font-extrabold text-light-on-surface-variant">Pilih Suara Pencerita</div>
+              <button type="button" data-set-voice="EDGE WARM" class="voice-opt w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-light-secondary-container text-left">
+                <span class="material-symbols-outlined text-light-primary">volume_up</span>
+                <div class="flex-1"><div class="font-headline font-semibold text-[14px]">EDGE WARM</div><div class="text-[12px] text-light-on-surface-variant">Hangat &amp; Ramah Anak</div></div>
+                <span class="check-icon material-symbols-outlined filled text-[18px] text-light-primary">check_circle</span>
+              </button>
+              <button type="button" data-set-voice="META" class="voice-opt w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-light-secondary-container text-left">
+                <span class="material-symbols-outlined text-light-primary">volume_up</span>
+                <div class="flex-1"><div class="font-headline font-semibold text-[14px]">META</div><div class="text-[12px] text-light-on-surface-variant">Jernih &amp; Ekspresif</div></div>
+                <span class="check-icon hidden material-symbols-outlined filled text-[18px] text-light-primary">check_circle</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 5. Pilih Narrator -->
+          <div class="relative" data-dropdown="narrator">
+            <button type="button" class="dropdown-trigger inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant shadow-sm hover:bg-light-surface-container-low font-headline font-semibold text-[14px] text-light-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[18px] text-light-primary">interpreter_mode</span>
+              <span id="labelNarrator">Niniak Mamak (Pria)</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant">expand_more</span>
+            </button>
+            <div class="dropdown-menu hidden popover-panel absolute right-0 mt-2 w-68 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant shadow-popover p-2.5 z-30">
+              <div class="flex items-center justify-between px-2.5 py-1.5">
+                <span class="text-[12px] font-extrabold text-light-on-surface-variant">Pilih Tokoh Narrator Cerita</span>
+                <span class="text-[11px] font-bold text-light-primary">2 tokoh Minang</span>
+              </div>
+              <button type="button" data-set-narrator="datuak" data-label="Niniak Mamak (Pria)" class="narrator-opt w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-light-secondary-container text-left">
+                <span class="material-symbols-outlined text-light-primary">man</span>
+                <div class="flex-1"><div class="font-headline font-semibold text-[14px]">Niniak Mamak (Pria)</div><div class="text-[12px] text-light-on-surface-variant">Bijaksana &amp; Berwibawa</div></div>
+                <span class="check-icon material-symbols-outlined filled text-[18px] text-light-primary">check_circle</span>
+              </button>
+              <button type="button" data-set-narrator="bundo" data-label="Bundo Kanduang (Wanita)" class="narrator-opt w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-light-secondary-container text-left">
+                <span class="material-symbols-outlined text-light-primary">woman</span>
+                <div class="flex-1"><div class="font-headline font-semibold text-[14px]">Bundo Kanduang (Wanita)</div><div class="text-[12px] text-light-on-surface-variant">Lembut &amp; Penuh Kasih</div></div>
+                <span class="check-icon hidden material-symbols-outlined filled text-[18px] text-light-primary">check_circle</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- =======================================================
+           VIEW 2: LOADING PEMBUATAN ANIMASI (Screen 4)
+      ======================================================== -->
+      <main id="viewLoading" class="view-section hidden flex-1 w-full max-w-4xl mx-auto px-5 sm:px-8 pb-16 pt-2 flex flex-col items-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pastel-amber text-on-pastel-amber font-headline font-semibold text-[13px] mb-3">
+          <span class="material-symbols-outlined text-[18px] animate-spin">autorenew</span>
+          <span>Sedang Memproses Animasi</span>
+        </div>
+        <h2 class="font-display font-bold text-[26px] sm:text-[34px] text-center text-light-on-surface">
+          Sedang Merangkai Animasi Minangmu...
+        </h2>
+        <p id="loadingSubtitle" class="text-[15px] text-light-on-surface-variant text-center mt-1 max-w-xl">
+          Niniak Mamak &amp; Si Kaba sedang menggambar adegan dan mengisi suara ceritamu.
+        </p>
+
+        <!-- Main Progress Card -->
+        <section class="w-full mt-6 rounded-3xl bg-light-surface-container-lowest border-2 border-light-secondary shadow-tactile p-6">
+          <div class="flex flex-col sm:flex-row items-center gap-6">
+            <div class="relative shrink-0">
+              <img src="images/loading_scene.svg" alt="Ilustrasi panggung animasi Minang" class="w-40 h-28 object-contain" />
+              <img src="images/mascot_baca.png" alt="Maskot Kucing Minang sedang menyiapkan cerita" class="w-16 h-16 rounded-2xl object-cover border-2 border-light-secondary shadow-md absolute -bottom-2 -right-2 bg-pastel-amber" />
+            </div>
+            <div class="flex-1 w-full">
+              <div class="flex items-center justify-between mb-2">
+                <span id="loadingEta" class="text-[13px] font-bold text-light-on-surface-variant">Estimasi: ~12 detik lagi</span>
+                <span id="loadingPercent" class="font-display font-bold text-[24px] text-light-primary">0%</span>
+              </div>
+              <div class="w-full h-4 rounded-full bg-light-surface-container overflow-hidden">
+                <div id="loadingProgressBar" class="h-full rounded-full bg-gradient-to-r from-light-primary to-light-secondary transition-all duration-300" style="width: 10%"></div>
+              </div>
+              <!-- Active Config Badges -->
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span id="loadBadgeRatio" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-surface-container-low text-[12px] font-bold"><span class="material-symbols-outlined text-[15px] text-light-primary">aspect_ratio</span>16:9</span>
+                <span id="loadBadgeDialect" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-surface-container-low text-[12px] font-bold"><span class="material-symbols-outlined text-[15px] text-light-primary">record_voice_over</span>Dialek Pesisir</span>
+                <span id="loadBadgeStyle" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-surface-container-low text-[12px] font-bold"><span class="material-symbols-outlined text-[15px] text-light-primary">movie_filter</span>Kartun Edukasi</span>
+                <span id="loadBadgeNarrator" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-surface-container-low text-[12px] font-bold"><span class="material-symbols-outlined text-[15px] text-light-primary">diversity_3</span>Niniak Mamak (Pria)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Progress Steps -->
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div id="stepCard1" class="step-card rounded-2xl border border-light-outline-variant bg-light-background p-3.5">
+              <div class="flex items-center gap-2 font-headline font-semibold text-[14px]">
+                <span class="step-icon material-symbols-outlined text-[20px] text-light-primary">menu_book</span>
+                <span>1. Membaca Cerita</span>
+              </div>
+              <p class="step-desc text-[12px] text-light-on-surface-variant mt-1">Menyusun alur cerita...</p>
+            </div>
+            <div id="stepCard2" class="step-card rounded-2xl border border-light-outline-variant bg-light-background p-3.5">
+              <div class="flex items-center gap-2 font-headline font-semibold text-[14px]">
+                <span class="step-icon material-symbols-outlined text-[20px] text-light-outline">record_voice_over</span>
+                <span>2. Menyiapkan Suara</span>
+              </div>
+              <p class="step-desc text-[12px] text-light-on-surface-variant mt-1">Menunggu cerita siap</p>
+            </div>
+            <div id="stepCard3" class="step-card rounded-2xl border border-light-outline-variant bg-light-background p-3.5">
+              <div class="flex items-center gap-2 font-headline font-semibold text-[14px]">
+                <span class="step-icon material-symbols-outlined text-[20px] text-light-outline">palette</span>
+                <span>3. Menggambar Adegan</span>
+              </div>
+              <p class="step-desc text-[12px] text-light-on-surface-variant mt-1">Menunggu tahap sebelumnya</p>
+            </div>
+            <div id="stepCard4" class="step-card rounded-2xl border border-light-outline-variant bg-light-background p-3.5">
+              <div class="flex items-center gap-2 font-headline font-semibold text-[14px]">
+                <span class="step-icon material-symbols-outlined text-[20px] text-light-outline">movie</span>
+                <span>4. Musik &amp; Video Final</span>
+              </div>
+              <p class="step-desc text-[12px] text-light-on-surface-variant mt-1">Menunggu adegan selesai</p>
+            </div>
+          </div>
+
+          <!-- Scene Excerpt Preview -->
+          <blockquote id="loadingExcerpt" class="mt-5 rounded-2xl bg-pastel-amber/60 border border-light-secondary/40 px-4 py-3 text-[14px] italic text-on-pastel-amber">
+            “Adegan 1 (Pembuka): Pada suatu pagi yang cerah di Pantai Air Manis, Si Malin kecil berpamitan kepada Ibu Mande untuk berlayar dengan perahu kayu bercat emas...”
+          </blockquote>
+
+          <!-- Info Minang & Cancel -->
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pastel-teal text-on-pastel-teal text-[13px] font-bold">
+              <span class="material-symbols-outlined text-[18px]">lightbulb</span>
+              <span id="loadingFunFact">Info Minang: Atap Gonjong melambangkan tanduk kerbau yang menjulang ke langit!</span>
+            </div>
+            <button id="btnCancelLoading" type="button"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-low hover:bg-pastel-rose hover:text-on-pastel-rose border border-light-outline-variant text-[13px] font-bold transition-colors">
+              <span class="material-symbols-outlined text-[18px]">close</span>
+              <span>Batalkan</span>
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <!-- =======================================================
+           VIEW 3: PLAYER VIDEO MP4 + CULTURAL X-RAY + KATO NAN AMPEK
+      ======================================================== -->
+      <main id="viewPlayer" class="view-section hidden flex-1 w-full max-w-5xl mx-auto px-5 sm:px-8 pb-16 pt-2 flex flex-col gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pastel-teal text-on-pastel-teal text-[12px] font-extrabold mb-1">
+              <span class="material-symbols-outlined filled text-[15px]">check_circle</span>
+              <span id="playerModeTag">Animasi Siap Diputar</span>
+            </div>
+            <h2 id="playerTitle" class="font-display font-bold text-[26px] sm:text-[32px] text-light-on-surface">Petualangan Si Malin</h2>
+            <p id="playerMeta" class="text-[13px] text-light-on-surface-variant"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnToggleXrayPins" type="button"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant shadow-sm hover:bg-pastel-amber text-[13px] font-bold">
+              <span class="material-symbols-outlined text-[18px] text-light-primary">visibility</span>
+              <span id="labelTogglePins">Tampilkan Pin X-Ray</span>
+            </button>
+            <a id="btnDownloadMp4" href="#" download="bakaba_video.mp4" class="hidden inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-light-secondary text-light-on-secondary font-headline font-semibold text-[13px] shadow-sm hover:brightness-105">
+              <span class="material-symbols-outlined text-[18px]">download</span>
+              <span>Download .MP4</span>
+            </a>
+            <button id="btnBackToStudio" type="button"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-light-primary text-white font-headline font-semibold text-[13px] hover:opacity-95">
+              <span class="material-symbols-outlined text-[18px]">edit</span>
+              <span>Edit di Studio</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Stage: Video MP4 (Live Colab) OR Interactive Illustrated Storyboard (Demo Mode) -->
+        <section class="rounded-3xl bg-light-surface-container-lowest border-2 border-light-secondary shadow-tactile p-4 sm:p-5">
+          <div id="videoStageWrapper" class="relative mx-auto w-full max-w-4xl rounded-2xl overflow-hidden bg-marawa-charcoal aspect-video">
+            <video id="storyVideoEl" class="hidden w-full h-full object-contain bg-black" controls playsinline></video>
+            <img id="demoSceneImg" src="images/gen_pantai_air_manis.jpg" alt="Adegan cerita Bakaba" class="w-full h-full object-cover" />
+            <!-- Hotspot X-Ray Layer (default hidden per HANDOFF-AI-CONTEXT.md) -->
+            <div id="xrayHotspotLayer" class="hidden absolute inset-0 bottom-10 pointer-events-none"></div>
+          </div>
+
+          <!-- Scene Jump Pills -->
+          <div id="sceneJumpContainer" class="mt-4 flex flex-wrap items-center gap-2"></div>
+
+          <!-- Synchronized Subtitles + Idiom Chips -->
+          <div class="mt-4 rounded-2xl bg-light-background border border-light-outline-variant p-4">
+            <div class="text-[12px] font-extrabold uppercase tracking-wider text-light-primary mb-1" id="playerActiveSceneLabel">Adegan 1</div>
+            <p id="playerSubMinang" class="font-headline font-semibold text-[17px] text-light-on-surface"></p>
+            <p id="playerSubIndo" class="text-[14px] text-light-on-surface-variant mt-1"></p>
+            <div id="playerIdiomRow" class="mt-3 flex flex-wrap items-center gap-2"></div>
+          </div>
+
+          <!-- Kato Nan Ampek Branching Card -->
+          <div id="branchCard" class="hidden mt-4 rounded-2xl bg-pastel-amber/70 border-2 border-light-secondary p-4 sm:p-5">
+            <div class="font-headline font-bold text-[17px] text-light-primary flex items-center gap-2">
+              <span class="material-symbols-outlined">fork_right</span>
+              <span>Pilih Alur Adat (Kato Nan Ampek)</span>
+            </div>
+            <p id="branchPromptMinang" class="font-bold text-[15px] text-light-on-surface mt-1.5"></p>
+            <p id="branchPromptIndo" class="text-[13px] text-light-on-surface-variant"></p>
+            <div id="branchOptionsContainer" class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            <div id="branchStatusText" class="mt-2 text-[13px] font-bold text-light-primary"></div>
+          </div>
+
+          <!-- Moral Feedback -->
+          <div id="moralFeedbackCard" class="hidden mt-4 rounded-2xl bg-pastel-teal border border-light-tertiary/40 p-4">
+            <div id="moralBadgeTitle" class="font-headline font-bold text-[16px] text-on-pastel-teal"></div>
+            <p id="moralBadgeDesc" class="text-[14px] text-on-pastel-teal/90 mt-1"></p>
+          </div>
+        </section>
+      </main>
+
+      <!-- =======================================================
+           VIEW 4: PUSTAKA CERITA (?view=pustaka-cerita — Screen 5)
+      ======================================================== -->
+      <main id="viewPustakaCerita" class="view-section hidden flex-1 w-full max-w-5xl mx-auto px-5 sm:px-8 pb-16 pt-2">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div class="flex items-center gap-4">
+            <img src="images/mascot_baca.png" alt="Maskot Kucing Minang membaca buku cerita" class="w-16 h-16 rounded-2xl object-cover border-2 border-light-secondary bg-pastel-amber shrink-0" />
+            <div>
+              <span class="text-[12px] font-extrabold uppercase tracking-wider text-light-primary">PUSTAKA CERITA</span>
+              <h1 class="font-display font-bold text-[26px] sm:text-[32px] leading-tight text-light-on-surface">Koleksi Dongeng Minang</h1>
+              <p class="text-[14px] text-light-on-surface-variant">Kumpulan dongeng dan cerita rakyat Minangkabau siap diputar atau diedit ulang.</p>
+            </div>
+          </div>
+          <button id="btnWriteFromLibrary" type="button"
+            class="btn-press inline-flex items-center gap-2 px-5 py-3 rounded-full bg-light-primary text-white font-headline font-semibold text-[14px] shadow-cta-primary shrink-0 self-start sm:self-center">
+            <span class="material-symbols-outlined text-[19px]">add</span>
+            <span>Tulis Cerita Baru</span>
+          </button>
+        </div>
+
+        <!-- Search + Counter + Category Chips -->
+        <div class="rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant p-4 shadow-sm mb-6 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="relative flex-1 min-w-[220px]">
+              <span class="material-symbols-outlined text-[19px] text-light-outline absolute left-3.5 top-1/2 -translate-y-1/2">search</span>
+              <input id="storyLibSearch" type="text" placeholder="Cari judul cerita..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-full border border-light-outline-variant bg-light-background text-[14px] focus:border-light-secondary focus:ring-light-secondary" />
+            </div>
+            <div class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-pastel-amber text-on-pastel-amber font-headline font-semibold text-[13px]">
+              <span class="material-symbols-outlined text-[18px]">library_books</span>
+              <span id="storyLibCount">6 Cerita Tersedia</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-story-cat="Semua" class="story-cat-chip px-4 py-1.5 rounded-full text-[13px] font-bold bg-light-primary text-white">Semua</button>
+            <button type="button" data-story-cat="Cerita Saya" class="story-cat-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[13px] font-bold bg-light-surface-container-low border border-light-outline-variant hover:bg-light-secondary-container"><span class="material-symbols-outlined text-[16px]">bookmark</span>Cerita Saya</button>
+            <button type="button" data-story-cat="Legenda Minang" class="story-cat-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[13px] font-bold bg-light-surface-container-low border border-light-outline-variant hover:bg-light-secondary-container"><span class="material-symbols-outlined text-[16px]">castle</span>Legenda Minang</button>
+            <button type="button" data-story-cat="Fabel Anak" class="story-cat-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[13px] font-bold bg-light-surface-container-low border border-light-outline-variant hover:bg-light-secondary-container"><span class="material-symbols-outlined text-[16px]">pets</span>Fabel Anak</button>
+          </div>
+        </div>
+
+        <!-- Story Cards Grid -->
+        <div id="storyLibraryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </main>
+
+      <!-- =======================================================
+           VIEW 5: PUSTAKA HASIL GAMBAR (?view=pustaka-gambar — Screen 6)
+      ======================================================== -->
+      <main id="viewPustakaGambar" class="view-section hidden flex-1 w-full max-w-5xl mx-auto px-5 sm:px-8 pb-16 pt-2">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div class="flex items-center gap-4">
+            <img src="images/mascot_rayakan.png" alt="Maskot Kucing Minang merayakan hasil gambar" class="w-16 h-16 rounded-2xl object-cover border-2 border-light-secondary bg-pastel-amber shrink-0" />
+            <div>
+              <span class="text-[12px] font-extrabold uppercase tracking-wider text-light-tertiary">PUSTAKA HASIL GAMBAR</span>
+              <h1 class="font-display font-bold text-[26px] sm:text-[32px] leading-tight text-light-on-surface">Galeri Ilustrasi Bakaba</h1>
+              <p class="text-[14px] text-light-on-surface-variant">Galeri adegan &amp; ilustrasi hasil generate Bakaba yang siap dipakai ulang ke cerita baru.</p>
+            </div>
+          </div>
+          <button id="btnGenFromImageLib" type="button"
+            class="btn-press inline-flex items-center gap-2 px-5 py-3 rounded-full bg-light-secondary text-light-on-secondary font-headline font-semibold text-[14px] shadow-cta-gold shrink-0 self-start sm:self-center">
+            <span class="material-symbols-outlined text-[19px]">auto_awesome</span>
+            <span>Generate Gambar Baru</span>
+          </button>
+        </div>
+
+        <!-- Search + Counter + Style Chips -->
+        <div class="rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant p-4 shadow-sm mb-6 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="relative flex-1 min-w-[220px]">
+              <span class="material-symbols-outlined text-[19px] text-light-outline absolute left-3.5 top-1/2 -translate-y-1/2">search</span>
+              <input id="imageLibSearch" type="text" placeholder="Cari ilustrasi hasil generate..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-full border border-light-outline-variant bg-light-background text-[14px] focus:border-light-secondary focus:ring-light-secondary" />
+            </div>
+            <div class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-pastel-teal text-on-pastel-teal font-headline font-semibold text-[13px]">
+              <span class="material-symbols-outlined text-[18px]">collections</span>
+              <span id="imageLibCount">6 Ilustrasi Tersimpan</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-img-style="Semua Gaya" class="img-style-chip px-4 py-1.5 rounded-full text-[13px] font-bold bg-light-primary text-white">Semua Gaya</button>
+            <button type="button" data-img-style="Kartun Edukasi" class="img-style-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[13px] font-bold bg-light-surface-container-low border border-light-outline-variant hover:bg-light-secondary-container"><span class="material-symbols-outlined text-[16px]">palette</span>Kartun Edukasi</button>
+            <button type="button" data-img-style="AI Motion" class="img-style-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[13px] font-bold bg-light-surface-container-low border border-light-outline-variant hover:bg-light-secondary-container"><span class="material-symbols-outlined text-[16px]">movie_filter</span>AI Motion</button>
+            <button type="button" data-img-style="Storybook Size" class="img-style-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[13px] font-bold bg-light-surface-container-low border border-light-outline-variant hover:bg-light-secondary-container"><span class="material-symbols-outlined text-[16px]">auto_stories</span>Storybook Size</button>
+          </div>
+        </div>
+
+        <!-- Images Grid -->
+        <div id="imageLibraryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: TEMPLATE CERITA / IDE CERITA INTERNET
+  ========================================================== -->
+  <div id="templateModal" class="hidden fixed inset-0 bg-marawa-charcoal/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="popover-panel w-full max-w-lg rounded-3xl bg-light-surface-container-lowest border-2 border-light-secondary shadow-popover p-6 max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-2 font-headline font-bold text-[19px] text-light-on-surface">
+          <span class="material-symbols-outlined text-light-primary">public</span>
+          <span>Ide Cerita Internet</span>
+        </div>
+        <button type="button" id="btnCloseTemplateModal" class="w-9 h-9 rounded-full hover:bg-light-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <p class="text-[13px] text-light-on-surface-variant mb-3">
+        Pilih dongeng dan cerita rakyat populer dari internet untuk langsung dijadikan animasi.
+      </p>
+      <div class="relative mb-3">
+        <span class="material-symbols-outlined text-[18px] text-light-outline absolute left-3.5 top-1/2 -translate-y-1/2">search</span>
+        <input id="templateFilterInput" type="text" placeholder="Filter ide cerita internet..."
+          class="w-full pl-10 pr-4 py-2 rounded-full border border-light-outline-variant bg-light-background text-[14px] focus:border-light-secondary focus:ring-light-secondary" />
+      </div>
+      <div id="templateList" class="flex-1 overflow-y-auto flex flex-col gap-2 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: PRATINJAU ILUSTRASI (Pustaka Gambar)
+  ========================================================== -->
+  <div id="imagePreviewModal" class="hidden fixed inset-0 bg-marawa-charcoal/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="popover-panel w-full max-w-2xl rounded-3xl bg-light-surface-container-lowest border-2 border-light-secondary shadow-popover overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-light-outline-variant">
+        <div class="font-headline font-bold text-[17px] text-light-on-surface">Pratinjau Ilustrasi</div>
+        <button type="button" id="btnCloseImagePreview" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div class="p-5">
+        <img id="previewModalImg" src="" alt="Pratinjau ilustrasi Bakaba" class="w-full max-h-[55vh] object-cover rounded-2xl border border-light-outline-variant" />
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 id="previewModalTitle" class="font-headline font-bold text-[18px] text-light-on-surface"></h3>
+            <p id="previewModalMeta" class="text-[13px] text-light-on-surface-variant"></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btnDismissImagePreview" class="px-4 py-2 rounded-full bg-light-surface-container text-light-on-surface font-bold text-[13px] hover:bg-light-surface-container-high">Tutup</button>
+            <button type="button" id="btnUsePreviewImage" class="px-5 py-2 rounded-full bg-light-primary text-white font-headline font-semibold text-[13px] hover:opacity-95">Gunakan di Cerita</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: CULTURAL X-RAY / IDIOM FILOSOFI
+  ========================================================== -->
+  <div id="xrayModal" class="hidden fixed inset-0 bg-marawa-charcoal/55 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="popover-panel w-full max-w-md rounded-3xl bg-light-surface-container-lowest border-2 border-light-secondary shadow-popover p-6">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pastel-amber text-on-pastel-amber text-[12px] font-extrabold mb-2" id="xrayModalCat">Objek Adat</div>
+      <h3 id="xrayModalTitle" class="font-display font-bold text-[22px] text-light-primary"></h3>
+      <p id="xrayModalDesc" class="text-[14px] leading-relaxed text-light-on-surface mt-2"></p>
+      <div class="mt-5 flex justify-end">
+        <button id="btnCloseXrayModal" type="button" class="px-5 py-2.5 rounded-full bg-light-primary text-white font-headline font-semibold text-[14px] hover:opacity-95">
+          Tutup &amp; Lanjut Putar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl bg-marawa-charcoal text-light-background font-bold text-[13px] shadow-popover flex items-center gap-2">
+    <span class="material-symbols-outlined text-light-secondary text-[18px]">auto_awesome</span>
+    <span id="toastMsg"></span>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
