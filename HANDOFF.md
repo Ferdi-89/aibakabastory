@@ -70,6 +70,8 @@ Backend CORS terbuka (`allow_origins=["*"]`), siap dihubungkan langsung dari fro
 | `GET` | `/api/jobs/{job_id}` | Polling progres job (`progress`, `stage`, `status`: `queued`/`running`/`done`/`error`, `result`). |
 | `GET` | `/api/jobs/latest` | Mengambil status/hasil job terakhir untuk fitur resume saat koneksi sempat putus. |
 | `POST` | `/api/branch-async` | Render ending tambahan sesuai pilihan *Kato Nan Ampek* untuk `story_id` aktif. |
+| `GET` | `/api/bg-cache` | Daftar latar terkurasi yang sudah ter-cache di Drive (`bg_cache/`). |
+| `POST` | `/api/bg-cache/prewarm` | Pre-generate latar `setting × mood` ke Drive sebelum demo (`0 dtk` saat live generate). |
 
 ### Payload `POST /api/generate-async`
 ```json
@@ -128,6 +130,7 @@ Backend CORS terbuka (`allow_origins=["*"]`), siap dihubungkan langsung dari fro
 │   ├── minang_kb.json          # Auto-upgrade ke v2.8 dari branch 'training'
 │   ├── dataset_bakaba.jsonl    # Auto-upgrade jika masih memuat Mangkudun/basabuik
 │   └── bgm_minang.mp3          # Opsional: BGM instrumen Minang custom (override sintesis)
+├── bg_cache/                   # Cache permanen latar FLUX (.webp) + depth (.depth.npy)
 └── adapters/
     └── qwen25_vl_7b_bakaba_lora/   # Adapter LoRA 7B (otomatis terdeteksi NB02)
 ```
